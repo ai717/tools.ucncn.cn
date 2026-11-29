@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>子工具开发规范与 AI 提示词契约 — 不烧心免费工具箱 (tools.ucncn.cn)</title>
+  <meta name="description" content="面向开发者与 AI Agent（Gemini / Claude / ChatGPT / MuseAI）的 tools.ucncn.cn 子工具标准化开发规范。提供零返工骨架模板、样式隔离约束与一键提示词。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tools.ucncn.cn/dev.html">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <style>
+    .dev-container { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    .dev-hero { margin-bottom: 36px; }
+    .dev-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(56,102,65,0.08); color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+    .dev-title { font-size: 2.2rem; font-weight: 800; color: var(--text-main); margin: 0 0 12px 0; letter-spacing: -0.02em; }
+    .dev-desc { font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+    
+    .spec-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .spec-card h2 { font-size: 1.35rem; font-weight: 700; color: var(--text-main); margin: 0 0 16px 0; display: flex; align-items: center; gap: 10px; }
+    .spec-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin: 20px 0 10px 0; }
+    .spec-card p, .spec-card li { font-size: 0.95rem; line-height: 1.65; color: var(--text-main); }
+    .spec-card ul { padding-left: 20px; margin: 8px 0; }
+    .spec-card li { margin-bottom: 6px; }
+
+    .rule-badge-red { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .rule-badge-green { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+
+    .prompt-box-wrapper { position: relative; margin: 16px 0; }
+    .code-box { background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; word-break: break-all; border: 1px solid #334155; }
+    .copy-btn { position: absolute; top: 12px; right: 12px; background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .copy-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .step-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 0.8rem; font-weight: 700; margin-right: 6px; }
+  </style>
+</head>
+<body>
+  <!-- 统一标准页头 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="header-badge" title="安全沙盒运作中：数据绝不上传服务器">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 工具大厅</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dev-container">
+    <div class="dev-hero">
+      <span class="dev-tag">⚡ 开发与接入协议 (v2.0)</span>
+      <h1 class="dev-title">子工具标准化开发指南与 AI 生产契约</h1>
+      <p class="dev-desc">
+        直接将本页面链接提供给 <strong>Gemini、ChatGPT、Claude、MuseAI</strong> 等线上 AI 模型，即可一次性生成零返工、100% 契合本站工程标准的单页子工具。
+      </p>
+    </div>
+
+    <!-- 核心一键提示词卡片 -->
+    <div class="spec-card" style="border: 2px solid var(--primary); background: #fdfefe;">
+      <h2>🤖 线上 AI 一键启动提示词（直接复制使用）</h2>
+      <p>在任意网页版 AI 聊天框中，发送以下提示词，只需补充第一部分的工具名称与功能即可：</p>
+
+      <div class="prompt-box-wrapper">
+        <button type="button" class="copy-btn" id="copyPromptBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          一键复制完整提示词
+        </button>
+        <pre class="code-box" id="promptContent">你是一名资深全栈与精细化前端架构师。请为开源无广告工具箱站点「tools.ucncn.cn」（不烧心免费在线工具箱）白手编写一个可以直接上线的单页子工具。
+参考官方标准规范链接：https://tools.ucncn.cn/dev.html
+
+【本次开发需求】：
+- 工具名称：[在此输入工具名称，如：图片 EXIF 清除工具 / 正则表达式可视化 / 调色板生成器]
+- 核心功能：[在此输入核心业务逻辑，如：拖入图片纯本地解析 EXIF 元数据并支持一键无损擦除拍摄位置与相机型号]
+- 推荐英文 Slug：[例如：exif-cleaner.html]
+- 所属分类：[常用财务与日常: finance | 效率与内容排版: efficiency | 文件与设备辅助: media]
+
+【必须严格执行的交付契约与红线】：
+1. 100% 纯前端本地运算：绝无任何后端服务器依赖，零数据上传，绝不引入外部未经授权的商业追踪脚本或广告。
+2. 样式严格隔离（生死线）：
+   - 全站已统一引入 assets/css/style.css。
+   - 工具专有 CSS 必须限定在特定的私有容器类名内（如 .tool-workbench），绝对禁止书写全局裸标签选择器（严禁写裸 a { ... }、body { ... }、button { ... }），防止污染全站顶栏和底栏。
+3. 标准化骨架结构（参考 dev.html 标准代码）：
+   - 必须在 head 最顶部紧跟 Google Tag Manager (GTM-W435M5M8)。
+   - 顶部导航 header.site-header 必须完整包含：双行品牌标题、右上角双语切换按钮、带呼吸灯的沙盒徽章（纯本地沙盒已就绪）以及 🏠 工具大厅 导航链接。
+   - 页面标题 div.tool-header 必须包含带 SVG 箭头的“返回工具大厅”，以及带细灰边框浅底胶囊的特性徽章（font-size: 0.8rem; border-radius: 999px;）。
+   - 正文下方的技术科普与 FAQ 必须包裹在带有平滑折叠交互的容器 div.guide-collapse-wrapper.collapsed 内，保证主界面打开即用、无阅读干扰。
+   - 底部必须带有全站统一的 11 个生态友情链接（摸鱼杂货店、Muse实战案例库、免费开源数字资源、搞钱实验室、小游戏大全、AI资源导航、薅羊毛日报、GrokBot实战案例、专注时钟&倒计时、太空偷窥局、AI小微产品雷达）。
+4. 双轨交付要求：
+   - 交付物 1：中文版完整单文件 HTML（保存为 tools/&lt;slug&gt;.html）。
+   - 交付物 2：全量原生英文版单文件 HTML（保存为 tools/en/&lt;slug&gt;.html，除右上角切换按钮保留 🇨🇳 中文 外，正文与 JS 绝无任何中文残留）。
+   - 交付物 3：一段用于大厅卡片的轻量 JSON（slug, title_zh, title_en, desc_zh, desc_en, category, keywords）。
+
+请直接输出两份完整无省略、开箱即用的 HTML 代码和登记 JSON。</pre>
+      </div>
+    </div>
+
+    <!-- 核心四大原则 -->
+    <div class="spec-card">
+      <h2>🛡️ 四大工程生死红线（防踩坑必读）</h2>
+      <ul>
+        <li>
+          <span class="rule-badge-red">红线 1</span> <strong>100% 浏览器客户端运算</strong>：
+          敏感文件（发票、照片、凭证、文本）绝对禁止上传至任何远程服务器。所有业务逻辑必须由 WebAssembly、Canvas、Web Worker、FileReader 或纯 JS 完成。
+        </li>
+        <li>
+          <span class="rule-badge-red">红线 2</span> <strong>CSS 作用域严格沙盒化（防污染）</strong>：
+          禁止向页面注入全局 <code>a { ... }</code>、<code>body { ... }</code>、<code>button { ... }</code> 或覆盖全局 <code>* { ... }</code>。否则会导致顶部 Logo 被强行加下划线、字号错乱。私有样式必须以类选择器隔离（如 <code>.tool-workbench a { ... }</code>）。
+        </li>
+        <li>
+          <span class="rule-badge-green">规范 3</span> <strong>大段技术科普强制折叠</strong>：
+          为了兼顾 Google SEO 收录与极简交互体验，下方的长篇技术科普必须使用 <code>class="guide-collapse-wrapper collapsed"</code> 折叠，只露出少量高度并配渐变半透明遮罩。
+        </li>
+        <li>
+          <span class="rule-badge-green">规范 4</span> <strong>全量原生双语语境</strong>：
+          中文存放在根目录（如 <code>svg.html</code>），英文必须存放在 <code>en/</code> 子目录（如 <code>en/svg.html</code>）。英文版正文及 JS 告警提示禁止机翻生硬腔，除语言切换按钮保留 <code>🇨🇳 中文</code> 外无中文残留。
+        </li>
+      </ul>
+    </div>
+
+    <!-- 极速 10 秒上线流 -->
+    <div class="spec-card">
+      <h2>🚀 极简工作流（如何使用本规范省 Token）</h2>
+      <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 14px;">
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <span class="step-pill">1</span>
+          <div>
+            <strong>线上 AI 生成代码</strong>：
+            把上方的一键提示词输入给 Gemini / Claude，获取中文 HTML 与英文 HTML 两份代码。
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <span class="step-pill">2</span>
+          <div>
+            <strong>存入本地对应目录</strong>：
+            将中文文件保存到 <code>tools/&lt;slug&gt;.html</code>，英文文件保存到 <code>tools/en/&lt;slug&gt;.html</code>。
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start;">
+          <span class="step-pill">3</span>
+          <div>
+            <strong>告诉本地 Agent 一句话即可</strong>：
+            发送指令：<em>“我已经把 tools/&lt;slug&gt;.html 放进去了，帮我注册上线并提交”</em>。本地 Agent 会在 10 秒内自动更新首页卡片、分类计数与 Sitemap 并推送远端，<strong>零 Token 浪费！</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 统一纯净页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">
+          &copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('copyPromptBtn').addEventListener('click', function() {
+      var text = document.getElementById('promptContent').innerText;
+      navigator.clipboard.writeText(text).then(function() {
+        var btn = document.getElementById('copyPromptBtn');
+        btn.innerHTML = '✓ 已复制完整提示词！';
+        btn.style.background = '#15803d';
+        setTimeout(function() {
+          btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> 一键复制完整提示词';
+          btn.style.background = 'var(--primary)';
+        }, 2500);
+      });
+    });
+  </script>
+  <script src="assets/js/common.js"></script>
+</body>
+</html>
