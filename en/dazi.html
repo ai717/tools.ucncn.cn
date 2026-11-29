@@ -144,8 +144,11 @@ section.block .sub{color:var(--ink2);max-width:660px;margin:0 0 20px}
 #stage.th-light{background:#FFFFFF;color:#111}
 #stage.th-brand{background:var(--yellow);color:#141310}
 .stage-text{font-weight:900;line-height:1.16;word-break:normal;overflow-wrap:normal;width:100%;height:100%;display:block;position:relative;overflow:hidden}
-#stageBar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px;align-items:center;background:rgba(20,19,16,.85);color:#fff;border-radius:999px;padding:6px;opacity:0;transition:opacity .25s;max-width:94vw;flex-wrap:wrap;justify-content:center;cursor:default}
-#stage.showbar #stageBar{opacity:1}
+#stageBar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px;align-items:center;background:rgba(20,19,16,.85);color:#fff;border-radius:999px;padding:6px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:94vw;flex-wrap:wrap;justify-content:center;cursor:default;z-index:100000}
+#stage.showbar #stageBar{opacity:1;pointer-events:auto}
+.stage-close-btn{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(20,19,16,.75);color:#fff;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;cursor:pointer;z-index:100000;opacity:0;pointer-events:none;transition:opacity .25s,background .2s,transform .15s}
+.stage-close-btn:hover{background:rgba(255,77,28,.95);transform:scale(1.05)}
+#stage.showbar .stage-close-btn{opacity:1;pointer-events:auto}
 #stageBar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:700;font-size:14px}
 #stageBar button:hover{background:rgba(255,255,255,.28)}
 #stageDots{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:7px}
@@ -366,6 +369,7 @@ I'm over here!</div><button class="btn btn-ghost useit" data-guide-ex="3" type="
   </footer>
 
 <div id="stage" class="th-dark">
+  <button type="button" id="stClose" class="stage-close-btn" title="Exit Fullscreen (Esc)">✕</button>
   <div id="stageDots"></div>
   <div class="stage-text" id="stageText"></div>
   <div id="stageBar">
@@ -852,9 +856,9 @@ $("btnCopy").addEventListener("click", function () {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(ok, fail);
   else { els.linkOut.select(); try { document.execCommand("copy") ? ok() : fail(); } catch (e) { fail(); } }
 });
-$("langZh").addEventListener("click", function () { setLang("zh"); });
-$("langEn").addEventListener("click", function () { setLang("en"); });
-$("logoHome").addEventListener("click", function (e) { e.preventDefault(); closeStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+if ($("langZh")) $("langZh").addEventListener("click", function () { setLang("zh"); });
+if ($("langEn")) $("langEn").addEventListener("click", function () { setLang("en"); });
+if ($("logoHome")) $("logoHome").addEventListener("click", function (e) { e.preventDefault(); closeStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 // stage controls
 $("stPrev").addEventListener("click", function (e) { e.stopPropagation(); stageGo(-1); });
 $("stNext").addEventListener("click", function (e) { e.stopPropagation(); stageGo(1); });
@@ -866,12 +870,18 @@ $("stFs").addEventListener("click", function (e) {
   else if (els.stage.requestFullscreen) els.stage.requestFullscreen().catch(function () {});
 });
 $("stExit").addEventListener("click", function (e) { e.stopPropagation(); closeStage(); });
+if ($("stClose")) $("stClose").addEventListener("click", function (e) { e.stopPropagation(); closeStage(); });
 els.stage.addEventListener("click", toggleBar);
+els.stage.addEventListener("mousemove", toggleBar);
+els.stage.addEventListener("touchstart", toggleBar, { passive: true });
 document.addEventListener("keydown", function (e) {
   if (!els.stage.classList.contains("show")) return;
   if (e.key === "ArrowRight") stageGo(1);
   else if (e.key === "ArrowLeft") stageGo(-1);
-  else if (e.key === "Escape") closeStage();
+  else if (e.key === "Escape" || e.keyCode === 27) {
+    e.preventDefault();
+    closeStage();
+  }
 });
 window.addEventListener("resize", function () {
   if (els.stage.classList.contains("show")) showStagePage(); else renderPreview();
