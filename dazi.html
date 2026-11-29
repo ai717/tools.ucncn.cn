@@ -389,10 +389,7 @@ section.block .sub{color:var(--ink2);max-width:660px;margin:0 0 20px}
 
 "use strict";
 /* ============ i18n ============ */
-var LANG_KEY = "giantsign_lang_v1";
 var lang = "zh";
-try { var sv = localStorage.getItem(LANG_KEY); if (sv === "en" || sv === "zh") lang = sv; } catch (e) {}
-if (!sv && (navigator.language || "").toLowerCase().indexOf("en") === 0) lang = "en";
 
 var I18N = {
 zh: {
@@ -454,69 +451,8 @@ zh: {
     { q: "二维码在哪里生成的？安全吗？", a: "就在你这台设备的浏览器里本地生成，不调用任何外部服务。Wi-Fi、电话、短信、邮件二维码都是标准格式，手机相机扫一扫就能识别。" },
     { q: "链接太长怎么办？", a: "文字越长链接越长。发给别人时建议配合二维码使用；如果内容实在很多，拆成两块牌子、两个链接，展示效果反而更好。" }
   ]
-},
-en: {
-  title: "GiantSign — Turn Any Screen into a Giant Sign",
-  brand: "GiantSign", nav_make: "Make a sign", nav_qr: "QR code", nav_guides: "Guides", nav_faq: "FAQ",
-  hero_h1: 'One line becomes a <em class="hl">full-screen sign</em>',
-  hero_p: "Type a line, get a link. Whoever opens it — on a phone, tablet or TV — sees giant full-screen text. The words live inside the link itself: no account, no app, nothing stored on a server.",
-  lbl_text: "Sign text",
-  hint_md: 'Markdown works: <code>**bold**</code> <code>*italic*</code> <code># Heading</code>. Separate pages with <code>||</code> and insert a live timer with <code>{countdown}</code>.',
-  lbl_theme: "Theme", th_dark: "White on black", th_light: "Black on white", th_brand: "Black on yellow",
-  lbl_interval: "Slide interval (multi-page)", iv_off: "No auto-play",
-  lbl_cd: "Countdown", cd_none: "None", cd_until: "Count down to a time", cd_timer: "Count down a duration",
-  lbl_until: "Target time", lbl_mins: "Duration (minutes)",
-  btn_present: "▶ Present full-screen", btn_link: "Create share link",
-  lbl_link: "Your sign link (everything lives after the #, never sent to a server)", btn_copy: "Copy",
-  lbl_preview: "Live preview", preview_hint: "Type auto-scales to fill the screen, portrait or landscape.",
-  lbl_qr: "QR code (generated locally in your browser, no server involved)",
-  qr_link: "Sign link", qr_tel: "Phone", qr_sms: "SMS", qr_email: "Email",
-  btn_qr: "Generate QR code", qr_dl: "Download PNG",
-  how_h: "Three steps and your sign is up", how_sub: "No design skills, no printing, no waiting for delivery.",
-  guides_h: "Scenario guides", guides_sub: "Six everyday uses for a giant sign — what to write, how to place it, what to avoid. Hit the button in any guide and its sample loads into the editor above.",
-  faq_h: "FAQ",
-  foot_line: "The link is the sign. Content lives only in the link's # fragment, which browsers never send to a server.",
-  sponsor: "☕ Buy us a coffee", ad_slot: "Ad space",
-  foot_small: "Free to use, no sign-up. Tip: keep the screen awake and silence notifications before presenting.",
-  st_prev: "← Prev", st_next: "Next →", st_fs: "Fullscreen", st_exit: "Exit ✕",
-  toast_copied: "Link copied — send it to anyone, it opens as a sign",
-  toast_copy_fail: "Copy failed — select the link and copy it manually",
-  toast_qr_long: "Content is too long for a QR code — shorten it and try again",
-  toast_qr_empty: "Enter some content first, then generate the QR code",
-  use_sample: "Use this sample",
-  f_ssid: "Wi-Fi name (SSID)", f_wifipass: "Wi-Fi password", f_phone: "Phone number", f_smsbody: "Message (optional)",
-  f_email: "Email address", f_subject: "Subject (optional)", f_link_note: "Uses the sign link generated from the current editor content.",
-  default_text: "# Welcome!\nFresh today · Special offer",
-  examples: [
-    { name: "✈️ Airport pickup", text: "# Xiaoyu Chen\nFlight ZH9132 · Waiting at Arrivals" },
-    { name: "💍 Wedding welcome", text: "# Li Xiang & Zhou Ning\nJust Married || Lunch reception · from 12:00\nPlease head to the 2F ballroom" },
-    { name: "🏷️ Today's special", text: "# Today's Special\nFresh croissants **buy 2 get 1 free**\nToday only" },
-    { name: "🚇 Metro meetup", text: "# Auntie Wang\nI'm over here!\nExit 3 · Red coat" },
-    { name: "📋 Meeting agenda", text: "# Product Review\nStarts 14:00 || Agenda 1: Release recap\nAgenda 2: Schedule lock || # Break · 10 min\n{countdown}", cd: "timer", mins: 10 },
-    { name: "📶 Front-desk Wi-Fi", text: "# Guest Wi-Fi\nNetwork: Guest-2026\nPassword: **hello2026**" }
-  ],
-  steps: [
-    { h: "Write one line", p: "Type what the sign should say in the editor, pick a theme, and watch the live preview." },
-    { h: "Get a link or QR code", p: "One click encodes the whole sign into a link's # fragment — or generate a QR code to print or post on site." },
-    { h: "Open it anywhere", p: "Send the link to a TV, tablet or any phone. It opens as giant full-screen text that auto-fits and auto-plays pages." }
-  ],
-  guides: [
-    { tag: "Pickup", h: "Airport pickup signs: get spotted in the arrivals crowd", p1: "Arrivals halls are chaos. Keep line one to just the name, made biggest with #. Line two: the flight number, so the right person knows it's them. If the flight is delayed, add the meeting point — it beats typing back and forth while holding a phone up.", p2: "Tips: white-on-black at full brightness reads furthest. Send the link to a travel companion in advance so whoever has battery becomes the sign. Landscape grip, screen set to never sleep.", sample: "# Xiaoyu Chen\nFlight ZH9132 · Waiting at Arrivals", ex: 0 },
-    { tag: "Wedding", h: "Wedding welcome signs: skip the printed foam board", p1: "A tablet or TV at the entrance makes a perfectly elegant welcome sign. Names as the headline, then a second page rotating reception time and seating directions — no queue of guests asking staff. Table plan changed at the last minute? Edit the link and reopen it; print can't do that.", p2: "Tips: black-on-white or black-on-yellow looks best in photos. Set the slide interval to 8 seconds or more so guests can actually read the seating info.", sample: "# Li Xiang & Zhou Ning\nJust Married", ex: 1 },
-    { tag: "Meetings", h: "Meeting agenda signs: put the agenda on the TV, not in a deck", p1: "Agendas trapped on the organizer's laptop help nobody. Turn the agenda into pages on the meeting-room TV: title and start time first, one topic per page after that, and a {countdown} page for the break so nobody asks how long is left.", p2: "Tips: max three lines per page. 'Count down a duration' is the zero-fuss option — timing starts the moment the link opens. Arrow keys flip pages manually when discussion runs long.", sample: "# Product Review\nStarts 14:00", ex: 4 },
-    { tag: "Retail", h: "Today's-special signs: your shop window TV is free ad space", p1: "That idle window TV or the screen behind the till is free advertising. Keep offers big and few: one headline, one price or deal — everything else is noise. When the deal ends, edit the link; no reprint, no new poster run.", p2: "Tips: black-on-yellow survives daylight glare best. Three offers can rotate through the day, but give each page at least 5 seconds. Double-check prices daily — what's on the sign is a promise.", sample: "# Today's Special\nFresh croissants **buy 2 get 1 free**", ex: 2 },
-    { tag: "Front desk", h: "Front-desk Wi-Fi signs: let guests scan instead of asking", p1: "The most-asked question at any front desk is the Wi-Fi password. Put the network name and password on a big desk sign and add a Wi-Fi QR code generated right here — guests scan once and they're online, no spelling out capitals and symbols.", p2: "Tips: QR codes matter most when passwords contain symbols. Keep the guest network separate from the office one, rotate the password regularly — updating the sign takes a minute.", sample: "# Guest Wi-Fi\nNetwork: Guest-2026", ex: 5 },
-    { tag: "Metro", h: "Metro meetup signs: at a huge exit, text beats waving", p1: "Meeting grandparents, kids, or a friend visiting your city for the first time — waving rarely works in a metro hall. Put their name full-screen, add your exit number and one visual cue (your coat color), and they can spot you the second they clear the gates.", p2: "Tips: send them the link beforehand too — if you get separated, they can open the same sign for you. Two-way signage. Hold the phone overhead; white-on-black carries furthest.", sample: "# Auntie Wang\nI'm over here!", ex: 3 }
-  ],
-  faq: [
-    { q: "Is my content really never uploaded?", a: "Correct. Your text is encoded into the part of the link after # (the fragment). Browsers never send fragments to servers, and the sign is decoded locally on the device that opens it. Don't share secrets this way though — anyone holding the link can read what's in it." },
-    { q: "Does the viewer need an app or an account?", a: "Neither. Any modern browser opens the link as a full-screen sign — phones, tablets, computers and TV browsers all work." },
-    { q: "How do slides and the countdown work?", a: "Separate pages with || in your text; they auto-play at your chosen interval and can also be flipped with arrow keys or buttons. For the countdown, pick a mode in the editor (a target time, or a duration), then write {countdown} wherever the timer should appear." },
-    { q: "Where is the QR code generated?", a: "Locally, in your own browser — no external service is called. Wi-Fi, phone, SMS and email codes use the standard formats any phone camera understands." },
-    { q: "The link looks long. Is that normal?", a: "Yes — longer text means a longer link. Pair it with a QR code when sharing in person. For very long content, two shorter signs usually display better than one huge one." }
-  ]
 }};
-function T() { return I18N[lang]; }
+function T() { return I18N.zh; }
 /* ============ state & elements ============ */
 var $ = function (id) { return document.getElementById(id); };
 var els = {
@@ -744,11 +680,7 @@ function applyLang() {
   renderQrFields();
   renderPreview();
 }
-function setLang(l) {
-  lang = l === "en" ? "en" : "zh";
-  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-  applyLang();
-}
+function setLang(l) {}
 function loadExample(i) {
   var ex = T().examples[i];
   if (!ex) return;
