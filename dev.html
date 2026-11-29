@@ -103,7 +103,9 @@
 - 所属分类：[常用财务与日常: finance | 效率与内容排版: efficiency | 文件与设备辅助: media]
 
 【必须严格执行的交付契约与红线】：
-1. 100% 纯前端本地运算：绝无任何后端服务器依赖，零数据上传，绝不引入外部未经授权的商业追踪脚本或广告。
+1. 100% 纯前端本地运算：绝无任何后端服务器依赖，零数据上传，绝不上云，不调用需 API 密钥的私有接口，绝不引入外部未经授权的商业追踪脚本或广告。
+   - 依赖澄清：完全允许使用成熟可靠的纯前端开源库（如处理 GIF 的 omggif / gifuct-js / gifshot，处理 PDF 的 pdf-lib，处理压缩包的 jszip 等）。
+   - 依赖引入方式：轻量库（<30KB）可直接内联到页面 script 中；较成熟库可通过公信 CDN（如 cdnjs / jsdelivr）引入，或指明存放于 assets/js/<name>.min.js 引入。
 2. 样式严格隔离（生死线）：
    - 全站已统一引入 assets/css/style.css。
    - 工具专有 CSS 必须限定在特定的私有容器类名内（如 .tool-workbench），绝对禁止书写全局裸标签选择器（严禁写裸 a { ... }、body { ... }、button { ... }），防止污染全站顶栏和底栏。
@@ -111,11 +113,11 @@
    - 必须在 head 最顶部紧跟 Google Tag Manager (GTM-W435M5M8)。
    - 顶部导航 header.site-header 必须完整包含：双行品牌标题、右上角双语切换按钮、带呼吸灯的沙盒徽章（纯本地沙盒已就绪）以及 🏠 工具大厅 导航链接。
    - 页面标题 div.tool-header 必须包含带 SVG 箭头的“返回工具大厅”，以及带细灰边框浅底胶囊的特性徽章（font-size: 0.8rem; border-radius: 999px;）。
-   - 正文下方的技术科普与 FAQ 必须包裹在带有平滑折叠交互的容器 div.guide-collapse-wrapper.collapsed 内，保证主界面打开即用、无阅读干扰。
-   - 底部必须带有全站统一的 11 个生态友情链接（摸鱼杂货店、Muse实战案例库、免费开源数字资源、搞钱实验室、小游戏大全、AI资源导航、薅羊毛日报、GrokBot实战案例、专注时钟&倒计时、太空偷窥局、AI小微产品雷达）。
+   - 正文下方的技术科普与 FAQ 必须包裹在带有平滑折叠交互的容器 div.guide-collapse-wrapper.collapsed 内，折叠 max-height 限定在 .guide-article 内以保证底部展开按钮常驻可见。
+   - 底部必须带有全站统一的 11 个生态友情链接（摸鱼杂货店、Muse实战案例库、免费开源数字资源、搞钱实验室、小游戏大全、AI资源导航、今日吃瓜、Grok 商业实战、Gemini 商业实战、Claude 商业实战、ChatGPT 商业实战）。
 4. 双轨交付要求：
-   - 交付物 1：中文版完整单文件 HTML（保存为 tools/&lt;slug&gt;.html）。
-   - 交付物 2：全量原生英文版单文件 HTML（保存为 tools/en/&lt;slug&gt;.html，除右上角切换按钮保留 🇨🇳 中文 外，正文与 JS 绝无任何中文残留）。
+   - 交付物 1：中文版独立 HTML（保存为 tools/&lt;slug&gt;.html）。
+   - 交付物 2：全量原生英文版独立 HTML（保存为 tools/en/&lt;slug&gt;.html，除右上角切换按钮保留 🇨🇳 中文 外，正文与 JS 绝无任何中文残留）。
    - 交付物 3：一段用于大厅卡片的轻量 JSON（slug, title_zh, title_en, desc_zh, desc_en, category, keywords）。
 
 请直接输出两份完整无省略、开箱即用的 HTML 代码和登记 JSON。</pre>
@@ -127,8 +129,8 @@
       <h2>🛡️ 四大工程生死红线（防踩坑必读）</h2>
       <ul>
         <li>
-          <span class="rule-badge-red">红线 1</span> <strong>100% 浏览器客户端运算</strong>：
-          敏感文件（发票、照片、凭证、文本）绝对禁止上传至任何远程服务器。所有业务逻辑必须由 WebAssembly、Canvas、Web Worker、FileReader 或纯 JS 完成。
+          <span class="rule-badge-red">红线 1</span> <strong>100% 浏览器客户端运算（零服务器后端）</strong>：
+          敏感文件（发票、照片、视频、凭证、文本）绝对禁止上传至任何远程服务器。所有业务逻辑必须由 WebAssembly、Canvas、Web Worker、FileReader 或前端开源库完成。完全允许引入成熟的纯前端开源库（如 pdf-lib、hls.js、omggif、jszip 等），微型库可内嵌，较重库可通过公信 CDN 或 assets/js/ 引入。
         </li>
         <li>
           <span class="rule-badge-red">红线 2</span> <strong>CSS 作用域严格沙盒化（防污染）</strong>：

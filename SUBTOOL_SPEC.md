@@ -8,11 +8,12 @@
 
 ## 一、子工具核心原则（生死红线）
 
-1. **100% 浏览器本地运算（纯前端）**：
+1. **100% 浏览器本地运算（纯前端，零后端服务器）**：
    - 严禁任何需要后端 API 或服务器转发的代码。
-   - 绝对零上传、零网络泄密、免登录、免注册、零外部广告代码。
-2. **自包含与样式隔离（禁止全局 CSS 污染）**：
-   - 依赖的外部第三方库必须使用公信 CDN（如 cdnjs / unpkg）或原生内联。
+   - 绝对零上传、零网络泄密、免登录、免注册、零外部商业追踪与广告代码。
+   - **完全允许引入前端开源库**：不设“单文件纯手写”限制！完全允许使用成熟的纯前端开源库（如处理 GIF 编解码的 `omggif` / `gifuct-js` / `gifshot`、处理 PDF 的 `pdf-lib`、处理音视频流的 `hls.js`、解压缩的 `jszip` 等）。
+   - **引入方式**：轻量库（<30KB）可直接内嵌在 script 中；成熟库可通过公信 CDN（如 cdnjs / jsdelivr）引入，或指明存放于 `assets/js/<lib>.min.js`。
+2. **样式隔离（禁止全局 CSS 污染）**：
    - 工具私有 CSS 必须被限定在特定的容器类名下（如 `.tool-workbench` 或带前缀），**严禁直接污染全局标签**（如禁止裸写 `a { text-decoration: underline; }`、`body { ... }`、`button { ... }`）。
 3. **标准双版本规范**：
    - 每个工具需要产出 **中文版（`tools/<slug>.html`）** 与 **英文版（`tools/en/<slug>.html`）**。
@@ -106,15 +107,16 @@
       transition: all 0.3s ease;
       overflow: hidden;
     }
-    .guide-collapse-wrapper.collapsed { max-height: 280px; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
     .guide-collapse-overlay {
       display: none;
       position: absolute;
-      bottom: 58px;
+      bottom: 52px;
       left: 0;
       right: 0;
-      height: 120px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 90%);
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 92%);
       pointer-events: none;
       z-index: 5;
     }
