@@ -49,10 +49,10 @@
   <meta name="theme-color" content="#386641">
 
   <!-- 规范链接与双向 hreflang -->
-  <link rel="canonical" href="https://tools.ucncn.cn/{{slug}}.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/{{slug}}.html">
-  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/{{slug}}.html">
-  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/{{slug}}.html">
+  <link rel="canonical" href="https://tools.ucncn.cn/{{slug}}">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/{{slug}}">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/{{slug}}">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/{{slug}}">
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
@@ -162,7 +162,7 @@
       </a>
 
       <div class="header-actions">
-        <a href="en/{{slug}}.html" class="lang-switch-btn" title="Switch to English version">
+        <a href="en/{{slug}}" class="lang-switch-btn" title="Switch to English version">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <span>English</span>
         </a>
@@ -299,7 +299,7 @@
 
 1. 路径调整：
    - CSS 引用：`href="../assets/css/style.css?v=20261125_2"`
-   - 语言切换链接：`href="../{{slug}}.html"`，文字为 `<span>🇨🇳 中文</span>`
+   - 语言切换链接：`href="../{{slug}}"`，文字为 `<span>🇨🇳 中文</span>`
    - 返回大厅链接：`href="./"`，文字为 `Back to Tools Hub`
    - JS 引用：`src="../assets/js/common.js"`
 2. 页头文字差异：
