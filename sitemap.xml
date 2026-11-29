@@ -416,4 +416,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/dazi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/dazi"/>
   </url>
+  <url>
+    <loc>https://tools.ucncn.cn/shotframe</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/shotframe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/shotframe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/shotframe"/>
+  </url>
+  <url>
+    <loc>https://tools.ucncn.cn/en/shotframe</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/shotframe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/shotframe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/shotframe"/>
+  </url>
 </urlset>

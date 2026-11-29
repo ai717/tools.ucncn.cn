@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<!-- Shotframe Screenshot Beautifier — tools.ucncn.cn sub-tool (dev.html v2 spec)
+     Disk path: tools/en/screenshot-beautifier.html
+     Public URL: https://tools.ucncn.cn/en/screenshot-beautifier
+     Single file, zero backend, all processing local with Canvas. No upload. -->
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Screenshot Beautifier — Frame Screenshots Beautifully in One Click | NoHeartburn Tools</title>
+  <meta name="description" content="Free online screenshot beautifier — drop a screenshot, add gradient backgrounds, padding, rounded corners and shadows, export crisp PNG. 100% in-browser, no upload.">
+  <meta name="keywords" content="screenshot beautifier, screenshot mockup, gradient background screenshot, frame screenshot online, free screenshot tool, export PNG, Shotframe">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+  <link rel="canonical" href="https://tools.ucncn.cn/en/screenshot-beautifier">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/screenshot-beautifier">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/screenshot-beautifier">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/screenshot-beautifier">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Screenshot Beautifier — Frame Screenshots Beautifully in One Click">
+  <meta property="og:description" content="Drop a screenshot, get a beautiful framed image. Gradients, padding, rounded corners, shadows — all in your browser.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/screenshot-beautifier">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Screenshot Beautifier — Frame Screenshots Beautifully in One Click">
+  <meta name="twitter:description" content="Drop a screenshot, get a beautiful framed image. Gradients, padding, rounded corners, shadows — all in your browser.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+
+  <!-- Shared site stylesheet -->
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Screenshot Beautifier",
+      "alternateName": "Shotframe",
+      "url": "https://tools.ucncn.cn/en/screenshot-beautifier",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "inLanguage": "en",
+      "description": "Free online screenshot beautifier — drop a screenshot, add gradient backgrounds, padding, rounded corners and shadows, export crisp PNG. 100% in-browser, no upload.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "Drag & drop / paste screenshot import",
+        "10 one-click color templates",
+        "Gradient / solid / Mesh glow backgrounds",
+        "Padding, corner radius and shadow controls",
+        "macOS-style browser window frame",
+        "Title and subtitle captions",
+        "1× / 2× / 3× PNG export",
+        "One-click copy image"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my screenshot uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Everything is rendered locally with Canvas in your browser. Your image never leaves your device, disappears when you close the tab, and the tool even works offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Free and Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free includes all core features and 6 templates. Pro unlocks every template, Mesh glow backgrounds and 3× exports — one-time purchase, no subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I get when I export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A PNG at a 1200px base width, exported at 1×, 2× or 3×. The canvas can auto-fit your image or use fixed ratios like 4:3, 16:9 or 1:1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The layout is touch-friendly — pick a screenshot from your photo library, style it, and save or share the result."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {--sf-bg: #f3f3f0;
+        --sf-surface: #ffffff;
+        --sf-surface-2: #ececea;
+        --sf-ink: #1d1d1a;
+        --sf-muted: #6f6f68;
+        --sf-line: #e0e0d9;
+        --sf-accent: #e8501e;
+        --sf-accent-soft: #fdeee8;
+        --sf-accent-ink: #ffffff;
+        --sf-gold: #b8860b;
+        --sf-gold-soft: #faf0d7;
+        --sf-ok: #1e8e4f;
+        --sf-radius: 14px;
+        --sf-shadow-ui: 0 1px 2px rgba(20,20,15,.05), 0 8px 24px rgba(20,20,15,.06);}
+    @media (prefers-color-scheme: dark) {
+      :root {--sf-bg: #131311;
+          --sf-surface: #1e1e1b;
+          --sf-surface-2: #282824;
+          --sf-ink: #f1f0ea;
+          --sf-muted: #a5a59c;
+          --sf-line: #33332e;
+          --sf-accent: #ff6a3d;
+          --sf-accent-soft: #3a2118;
+          --sf-gold: #e3b341;
+          --sf-gold-soft: #33290f;
+          --sf-shadow-ui: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);}
+    }
+    .tool-workbench button, .tool-workbench [role="button"], .tool-workbench select, .tool-workbench summary, .tool-workbench input:not([type="checkbox"], [type="radio"]) {min-height: 2.25rem;}
+    .tool-workbench :focus-visible {outline: 2px solid var(--sf-accent); outline-offset: 2px;}
+    .tool-workbench .tool {display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 1rem; align-items: start;}
+    @media (max-width: 920px) {
+      .tool-workbench .tool {display: flex; flex-direction: column;}
+      .tool-workbench .tool .stage {order: -1; width: 100%;}
+      .tool-workbench .tool .controls {width: 100%;}
+    }
+    .tool-workbench .panel {background: var(--sf-surface); border: 1px solid var(--sf-line);
+        border-radius: var(--sf-radius); box-shadow: var(--sf-shadow-ui);}
+    .tool-workbench .stage {padding: 1rem; position: sticky; top: 4.2rem;}
+    @media (max-width: 920px) {
+      .tool-workbench .stage {position: static;}
+    }
+    .tool-workbench .stage-head {display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap;}
+    .tool-workbench .stage-head .fname {font-size: .85rem; color: var(--sf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%;}
+    .tool-workbench .stage-head .spacer {flex: 1;}
+    .tool-workbench .mini-btn {border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        border-radius: 9px; padding: 0 .7rem; font-size: .83rem; font-weight: 600;}
+    .tool-workbench .canvas-box {border-radius: 10px; overflow: hidden;
+        background:
+          repeating-conic-gradient(var(--sf-surface-2) 0% 25%, var(--sf-surface) 0% 50%) 0 0 / 22px 22px;
+        display: flex; align-items: center; justify-content: center; min-height: 300px;}
+    .tool-workbench canvas#cv {display: block; max-width: 100%; height: auto;}
+    .tool-workbench .dropzone {border: 2px dashed var(--sf-line); border-radius: 12px; margin: 0;
+        padding: 2.6rem 1.2rem; text-align: center; cursor: pointer; width: 100%;
+        background: var(--sf-surface);}
+    .tool-workbench .dropzone:hover, .tool-workbench .dropzone:focus-visible {border-color: var(--sf-accent);}
+    .tool-workbench .dropzone .dz-icon {color: var(--sf-accent); margin-bottom: .6rem;}
+    .tool-workbench .dropzone h2 {margin: 0 0 .3rem; font-size: 1.15rem;}
+    .tool-workbench .dropzone p {margin: 0; color: var(--sf-muted); font-size: .9rem;}
+    .tool-workbench .dz-actions {margin-top: 1.1rem; display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap;}
+    .tool-workbench .btn {border-radius: 10px; padding: 0 1.05rem; font-weight: 700; font-size: .92rem;
+        border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem;}
+    .tool-workbench .btn.primary {background: var(--sf-accent); border-color: var(--sf-accent); color: var(--sf-accent-ink);}
+    .tool-workbench .btn.primary:hover {filter: brightness(1.07);}
+    .tool-workbench .btn.gold {background: var(--sf-gold); border-color: var(--sf-gold); color: #fff;}
+    .tool-workbench .btn:disabled {opacity: .45; cursor: not-allowed;}
+    .tool-workbench .export-bar {display: flex; gap: .55rem; margin-top: .9rem; flex-wrap: wrap; align-items: center;}
+    .tool-workbench .export-bar select {border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        border-radius: 10px; padding: 0 .6rem; font: inherit; font-size: .9rem; min-height: 2.75rem;}
+    .tool-workbench .export-meta {font-size: .82rem; color: var(--sf-muted); margin-top: .55rem;}
+    #drop-overlay {position: fixed; inset: 0; z-index: 90; display: none;
+        background: color-mix(in srgb, var(--sf-accent) 14%, transparent);
+        border: 3px dashed var(--sf-accent); border-radius: 18px; margin: 10px;
+        align-items: center; justify-content: center;
+        font-size: 1.3rem; font-weight: 800; color: var(--sf-accent);
+        pointer-events: none; text-align: center; padding: 1rem;}
+    #drop-overlay.show {display: flex;}
+    .tool-workbench .controls {display: flex; flex-direction: column; gap: 1rem;}
+    .tool-workbench .card {padding: 1rem 1.05rem 1.1rem;}
+    .tool-workbench .card h3 {margin: 0 0 .8rem; font-size: .95rem; display: flex; align-items: center; gap: .5rem;}
+    .tool-workbench .card h3 .tag {margin-left: auto;}
+    .tool-workbench .tag {font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+        background: var(--sf-gold-soft); color: var(--sf-gold); border: 1px solid var(--sf-gold);
+        padding: .12rem .45rem; border-radius: 999px;}
+    .tool-workbench .tag.free {background: var(--sf-accent-soft); color: var(--sf-accent); border-color: var(--sf-accent);}
+    .tool-workbench .tpl-grid {display: grid; grid-template-columns: 1fr 1fr; gap: .55rem;}
+    .tool-workbench .tpl {border: 1px solid var(--sf-line); border-radius: 11px; padding: 0; overflow: hidden;
+        background: var(--sf-surface); text-align: left; position: relative; min-height: 0;}
+    .tool-workbench .tpl .sw {height: 46px;}
+    .tool-workbench .tpl .nm {display: block; padding: .42rem .6rem .5rem; font-size: .82rem; font-weight: 650;}
+    .tool-workbench .tpl .lock {position: absolute; top: .35rem; right: .35rem; background: rgba(0,0,0,.55); color: #ffd97a;
+        border-radius: 999px; padding: .14rem .42rem; font-size: .66rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: .2rem;}
+    .tool-workbench .tpl.on {border-color: var(--sf-accent); box-shadow: 0 0 0 1px var(--sf-accent);}
+    .tool-workbench .seg {display: flex; background: var(--sf-surface-2); border-radius: 10px; padding: 3px; gap: 3px;}
+    .tool-workbench .seg button {flex: 1; border: 0; background: transparent; color: var(--sf-muted); border-radius: 8px;
+        font-size: .85rem; font-weight: 650; padding: 0 .4rem; min-height: 2.3rem;}
+    .tool-workbench .seg button.on {background: var(--sf-surface); color: var(--sf-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14);}
+    .tool-workbench .seg.wrap {flex-wrap: wrap;}
+    .tool-workbench .seg.wrap button {flex: 1 1 30%;}
+    .tool-workbench .sw-grid {display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-top: .7rem;}
+    .tool-workbench .swatch {height: 40px; border-radius: 9px; border: 1px solid rgba(0,0,0,.12); padding: 0; position: relative; min-height: 0;}
+    .tool-workbench .swatch.on {box-shadow: 0 0 0 2px var(--sf-surface), 0 0 0 4px var(--sf-accent);}
+    .tool-workbench .swatch .lock {position: absolute; top: 2px; right: 3px; color: #ffd97a; font-size: .62rem; font-weight: 900;
+        text-shadow: 0 1px 2px rgba(0,0,0,.6);}
+    .tool-workbench .custom-colors {display: flex; gap: .8rem; margin-top: .8rem; flex-wrap: wrap; align-items: end;}
+    .tool-workbench .color-field {display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: var(--sf-muted); font-weight: 600;}
+    .tool-workbench .color-field input[type="color"] {width: 64px; height: 40px; border: 1px solid var(--sf-line); border-radius: 9px; padding: 3px; background: var(--sf-surface); cursor: pointer;}
+    .tool-workbench .slider-row {display: grid; grid-template-columns: 4.6rem 1fr 2.6rem; align-items: center; gap: .6rem; margin: .55rem 0;}
+    .tool-workbench .slider-row label {font-size: .85rem; font-weight: 600;}
+    .tool-workbench .slider-row output {font-size: .82rem; color: var(--sf-muted); text-align: right; font-variant-numeric: tabular-nums;}
+    .tool-workbench input[type="range"] {width: 100%; accent-color: var(--sf-accent); min-height: 2.25rem;}
+    .tool-workbench .text-field {display: flex; flex-direction: column; gap: .3rem; margin-bottom: .65rem;}
+    .tool-workbench .text-field label {font-size: .82rem; font-weight: 600; color: var(--sf-muted);}
+    .tool-workbench .text-field input[type="text"] {border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface); color: var(--sf-ink);
+        padding: 0 .7rem; font: inherit; font-size: .95rem; min-height: 2.75rem; width: 100%;}
+    .tool-workbench .switch-row {display: flex; align-items: center; gap: .6rem; padding: .35rem 0;}
+    .tool-workbench .switch-row .lbl {font-size: .9rem; font-weight: 600; flex: 1;}
+    .tool-workbench .switch-row .hint {font-size: .78rem; color: var(--sf-muted); display: block; font-weight: 400;}
+    .tool-workbench .switch {position: relative; display: inline-block; flex: none;}
+    .tool-workbench .switch input {appearance: none; -webkit-appearance: none;
+        width: 50px; height: 30px; min-height: 30px; border-radius: 999px;
+        background: var(--sf-surface-2); border: 1px solid var(--sf-line);
+        display: block; margin: 0; cursor: pointer; position: relative;
+        transition: background .15s;}
+    .tool-workbench .switch input::after {content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+        border-radius: 50%; background: var(--sf-surface); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s;}
+    .tool-workbench .switch input:checked {background: var(--sf-accent); border-color: var(--sf-accent);}
+    .tool-workbench .switch input:checked::after {left: 23px;}
+    .tool-workbench .steps {margin: 0; padding: 0; list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: .75rem;}
+    .tool-workbench .steps li {display: flex; gap: .7rem;}
+    .tool-workbench .steps .n {counter-increment: st; flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--sf-accent); color: var(--sf-accent-ink); font-weight: 800; font-size: .85rem;
+        display: flex; align-items: center; justify-content: center; margin-top: .1rem;}
+    .tool-workbench .steps b {display: block; font-size: .95rem;}
+    .tool-workbench .steps span {color: var(--sf-muted); font-size: .88rem;}
+    .tool-workbench details.faq {border-top: 1px solid var(--sf-line); padding: .55rem 0;}
+    .tool-workbench details.faq:first-of-type {border-top: 0;}
+    .tool-workbench details.faq summary {font-weight: 650; cursor: pointer; padding: .3rem 0; font-size: .95rem;}
+    .tool-workbench details.faq p {margin: .3rem 0 .5rem; color: var(--sf-muted); font-size: .9rem;}
+    dialog#pro-dialog {border: 1px solid var(--sf-line); border-radius: 16px; background: var(--sf-surface); color: var(--sf-ink);
+        padding: 1.5rem; max-width: min(430px, calc(100vw - 2rem)); width: 100%;
+        box-shadow: 0 24px 60px rgba(0,0,0,.3);}
+    dialog#pro-dialog::backdrop {background: rgba(10,10,8,.5);}
+    dialog#pro-dialog h2 {margin: 0 0 .4rem; font-size: 1.2rem;}
+    dialog#pro-dialog p {color: var(--sf-muted); font-size: .9rem; margin: .35rem 0;}
+    dialog#pro-dialog ul {margin: .6rem 0; padding-left: 1.15rem; font-size: .9rem;}
+    .tool-workbench .code-row {display: flex; gap: .5rem; margin-top: .9rem;}
+    .tool-workbench .code-row input {flex: 1; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface);
+        color: var(--sf-ink); padding: 0 .7rem; font: inherit; min-height: 2.75rem; min-width: 0;
+        text-transform: uppercase; letter-spacing: .08em;}
+    .tool-workbench .dialog-actions {display: flex; gap: .5rem; margin-top: 1rem; justify-content: flex-end; flex-wrap: wrap;}
+    #toast {position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 20px);
+        background: var(--sf-ink); color: var(--sf-bg); padding: .65rem 1.1rem; border-radius: 999px;
+        font-size: .9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
+        max-width: calc(100vw - 2rem); text-align: center;}
+    #toast.show {opacity: 1; transform: translate(-50%, 0);}
+    .tool-workbench, .tool-workbench * { box-sizing: border-box; }
+    .tool-workbench .hidden { display: none !important; }
+    #file-input { display: none; }
+    #pro-open { border: 1px solid var(--sf-gold); color: var(--sf-gold); background: var(--sf-gold-soft); border-radius: 999px; padding: 0 .9rem; font-weight: 700; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; }
+    #pro-open.unlocked { background: var(--sf-gold); color: #fff; border-color: var(--sf-gold); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="NoHeartburn Tools Hub">
+        <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path><path d="M12 6v6l4 2"></path></svg></div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="../screenshot-beautifier" class="lang-switch-btn" title="Switch to Chinese">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="Local sandbox active: Files never leave your device">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 Tools Hub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-header">
+      <a href="./" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>Back to Tools Hub</span>
+      </a>
+      <h1 class="tool-page-title">
+        <span>🖼️</span>
+        <span>Screenshot Beautifier — Frame Screenshots Beautifully in One Click</span>
+      </h1>
+      <p class="tool-page-desc">
+        Drop a screenshot, add gradient backgrounds, padding, rounded corners and shadows, plus captions and a browser window frame — export crisp PNG at up to 3×. Everything runs locally in your browser; your image is never uploaded.
+      </p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">100% local processing</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Canvas, works offline</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Free, no watermark</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Up to 3× export</span>
+        <button type="button" id="pro-open">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.4 1.6 6.6L12 16.5 6.4 20 8 13.4 3 9l6.4-.8z"/></svg>
+          <span>Unlock Pro</span>
+        </button>
+      </div>
+    </div>
+      <div class="tool-workbench">
+      <div class="tool">
+        <!-- ======== controls ======== -->
+        <div class="controls">
+          <section class="panel card" aria-labelledby="h-tpl">
+            <h3 id="h-tpl"><span>One-click templates</span><span class="tag free">Pick a look, done</span></h3>
+            <div class="tpl-grid" id="tpl-grid"></div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-bg">
+            <h3 id="h-bg">Background</h3>
+            <div class="seg" id="bg-type-seg" role="group">
+              <button type="button" data-bgt="gradient" class="on">Gradient</button>
+              <button type="button" data-bgt="solid">Solid</button>
+              <button type="button" data-bgt="mesh" id="bg-mesh-btn">Mesh <span class="tag" style="margin-left:.2rem">PRO</span></button>
+            </div>
+            <div class="sw-grid" id="sw-grid"></div>
+            <div class="custom-colors" id="custom-colors">
+              <span class="color-field"><span>Start color</span><input type="color" id="color-a" value="#ff9966" /></span>
+              <span class="color-field"><span>End color</span><input type="color" id="color-b" value="#ff5e62" /></span>
+              <span class="color-field hidden" id="solid-field"><span>Background</span><input type="color" id="color-solid" value="#f5f1ea" /></span>
+            </div>
+            <div class="slider-row" id="angle-row">
+              <label for="angle">Gradient angle</label>
+              <input type="range" id="angle" min="0" max="360" step="5" value="135" />
+              <output id="angle-out">135°</output>
+            </div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-layout">
+            <h3 id="h-layout">Layout &amp; feel</h3>
+            <div class="seg wrap" id="aspect-seg" role="group" style="margin-bottom:.6rem">
+              <button type="button" data-aspect="auto" class="on">Auto</button>
+              <button type="button" data-aspect="4:3">4:3</button>
+              <button type="button" data-aspect="3:2">3:2</button>
+              <button type="button" data-aspect="16:9">16:9</button>
+              <button type="button" data-aspect="1:1">1:1</button>
+              <button type="button" data-aspect="4:5">4:5</button>
+            </div>
+            <div class="slider-row">
+              <label for="padding">Padding</label>
+              <input type="range" id="padding" min="0" max="160" step="2" value="72" />
+              <output id="padding-out">72</output>
+            </div>
+            <div class="slider-row">
+              <label for="radius">Corners</label>
+              <input type="range" id="radius" min="0" max="48" step="1" value="20" />
+              <output id="radius-out">20</output>
+            </div>
+            <div class="slider-row">
+              <label for="shadow">Shadow</label>
+              <input type="range" id="shadow" min="0" max="100" step="1" value="50" />
+              <output id="shadow-out">50</output>
+            </div>
+            <div class="slider-row">
+              <label for="width-ratio">Shot width</label>
+              <input type="range" id="width-ratio" min="55" max="100" step="1" value="100" />
+              <output id="width-ratio-out">100%</output>
+            </div>
+            <div class="switch-row">
+              <span class="lbl"><span>Browser window frame</span><span class="hint">Adds a macOS-style title bar to your screenshot</span></span>
+              <label class="switch"><input type="checkbox" id="chrome-toggle" aria-label="Browser window frame" /></label>
+            </div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-title">
+            <h3 id="h-title">Caption text</h3>
+            <div class="text-field">
+              <label for="cap-title">Title (optional)</label>
+              <input type="text" id="cap-title" placeholder="e.g. Our new version is live" maxlength="60" />
+            </div>
+            <div class="text-field">
+              <label for="cap-sub">Subtitle (optional)</label>
+              <input type="text" id="cap-sub" placeholder="e.g. What changed in 3 minutes" maxlength="80" />
+            </div>
+            <div class="slider-row">
+              <label for="cap-size">Text size</label>
+              <input type="range" id="cap-size" min="24" max="72" step="2" value="44" />
+              <output id="cap-size-out">44</output>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======== stage ======== -->
+        <section class="panel stage" aria-labelledby="h-stage">
+          <div class="stage-head">
+            <strong id="h-stage">Preview</strong>
+            <span class="fname" id="file-name"></span>
+            <span class="spacer"></span>
+            <button type="button" class="mini-btn hidden" id="replace-btn">Replace</button>
+            <button type="button" class="mini-btn hidden" id="remove-btn">Remove</button>
+          </div>
+
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload screenshot">
+            <div class="dz-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15.5l-4.8-4.8L7 20"/></svg>
+            </div>
+            <h2>Drop your screenshot here</h2>
+            <p>Or click to browse, or press Ctrl / ⌘ + V to paste</p>
+            <div class="dz-actions">
+              <button type="button" class="btn primary" id="pick-btn">Choose image</button>
+              <button type="button" class="btn" id="sample-btn">Try a sample</button>
+            </div>
+          </div>
+
+          <div class="canvas-box hidden" id="canvas-box">
+            <canvas id="cv" width="1200" height="800"></canvas>
+          </div>
+
+          <div class="export-bar">
+            <select id="scale-sel" aria-label="Export scale">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="3" id="scale-3x">3× · PRO</option>
+            </select>
+            <button type="button" class="btn primary" id="download-btn" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+              <span>Download PNG</span>
+            </button>
+            <button type="button" class="btn" id="copy-btn" disabled>Copy image</button>
+          </div>
+          <p class="export-meta" id="export-meta">Import a screenshot to see the export size. Everything runs locally in your browser — nothing is uploaded.</p>
+        </section>
+      </div>
+
+      <div class="guide-collapse-wrapper collapsed" id="guide-wrap">
+        <article class="guide-article">
+          <h2 id="h-how">A beautiful shot graphic in 3 steps</h2>
+          <ol class="steps">
+            <li><span class="n">1</span><div><b>Import a screenshot</b><span>Drag &amp; drop, browse, or paste straight from your clipboard. Phone and desktop screenshots both work.</span></div></li>
+            <li><span class="n">2</span><div><b>Pick a template, then tweak</b><span>Apply a color template in one click, then adjust padding, corners and shadow — or add a caption.</span></div></li>
+            <li><span class="n">3</span><div><b>Export a crisp PNG</b><span>Export at up to 3× resolution, sharp enough for social posts, blogs and product pages.</span></div></li>
+          </ol>
+          <h2 id="h-faq">FAQ</h2>
+          <details class="faq" open>
+            <summary>Is my screenshot uploaded anywhere?</summary>
+            <p>No. Everything is rendered locally with Canvas in your browser. Your image never leaves your device, disappears when you close the tab, and the tool even works offline.</p>
+          </details>
+          <details class="faq">
+            <summary>What is the difference between Free and Pro?</summary>
+            <p>Free includes all core features and 6 templates. Pro unlocks every template, Mesh glow backgrounds and 3× exports — one-time purchase, no subscription.</p>
+          </details>
+          <details class="faq">
+            <summary>What do I get when I export?</summary>
+            <p>A PNG at a 1200px base width, exported at 1×, 2× or 3×. The canvas can auto-fit your image or use fixed ratios like 4:3, 16:9 or 1:1.</p>
+          </details>
+          <details class="faq">
+            <summary>Does it work on my phone?</summary>
+            <p>Yes. The layout is touch-friendly — pick a screenshot from your photo library, style it, and save or share the result.</p>
+          </details>
+          <p>☕ Sponsor slot: like the tool? Buy the author a coffee (coming soon)</p>
+        </article>
+        <div class="guide-collapse-overlay"></div>
+        <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">Show guide &amp; FAQ</span><span class="toggle-icon">▾</span></button>
+      </div>
+      </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="footer-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">
+          &copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.
+        </div>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+    <div id="drop-overlay"><span>Release to drop your screenshot</span></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="file-input" accept="image/*" class="hidden" />
+
+    <dialog id="pro-dialog" aria-labelledby="pro-h">
+      <h2 id="pro-h">Unlock Shotframe Pro</h2>
+      <p>One-time purchase. Unlocks everything, effective immediately:</p>
+      <ul>
+        <li>All 10 templates &amp; gradients, incl. Mesh glow backgrounds</li>
+        <li>3× ultra-crisp export (3600px wide)</li>
+        <li>Free updates for future templates</li>
+      </ul>
+      <p>After buying on BOOTH / Gumroad, you receive a personal link with a special parameter (like ?pro=1) that unlocks Pro automatically — or enter the unlock code from your order below.</p>
+      <div class="code-row">
+        <input type="text" id="pro-code" placeholder="Enter unlock code" autocomplete="off" />
+        <button type="button" class="btn gold" id="pro-apply">Unlock</button>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="pro-close">Keep using Free</button>
+      </div>
+    </dialog>
+
+  <script src="../assets/js/common.js"></script>
+    <script>
+    (function () {
+      'use strict';
+
+      /* ================= strings (single language for this file) ================= */
+      var STR =       {
+        "brand_sub": "Screenshot Beautifier",
+        "pro_btn": "Unlock Pro",
+        "pro_on": "Pro unlocked",
+        "tpl_title": "One-click templates",
+        "tpl_tag": "Pick a look, done",
+        "bg_title": "Background",
+        "bg_gradient": "Gradient",
+        "bg_solid": "Solid",
+        "color_a": "Start color",
+        "color_b": "End color",
+        "color_solid": "Background",
+        "angle": "Gradient angle",
+        "layout_title": "Layout & feel",
+        "aspect_auto": "Auto",
+        "padding": "Padding",
+        "radius": "Corners",
+        "shadow": "Shadow",
+        "shot_width": "Shot width",
+        "chrome": "Browser window frame",
+        "chrome_hint": "Adds a macOS-style title bar to your screenshot",
+        "caption_title": "Caption text",
+        "cap_title_label": "Title (optional)",
+        "cap_sub_label": "Subtitle (optional)",
+        "cap_title_ph": "e.g. Our new version is live",
+        "cap_sub_ph": "e.g. What changed in 3 minutes",
+        "cap_size": "Text size",
+        "stage_title": "Preview",
+        "replace": "Replace",
+        "remove": "Remove",
+        "dz_title": "Drop your screenshot here",
+        "dz_sub": "Or click to browse, or press Ctrl / ⌘ + V to paste",
+        "pick": "Choose image",
+        "sample": "Try a sample",
+        "download": "Download PNG",
+        "copy": "Copy image",
+        "export_meta_empty": "Import a screenshot to see the export size. Everything runs locally in your browser — nothing is uploaded.",
+        "drop_now": "Release to drop your screenshot",
+        "how_title": "A beautiful shot graphic in 3 steps",
+        "step1_t": "Import a screenshot",
+        "step1_d": "Drag & drop, browse, or paste straight from your clipboard. Phone and desktop screenshots both work.",
+        "step2_t": "Pick a template, then tweak",
+        "step2_d": "Apply a color template in one click, then adjust padding, corners and shadow — or add a caption.",
+        "step3_t": "Export a crisp PNG",
+        "step3_d": "Export at up to 3× resolution, sharp enough for social posts, blogs and product pages.",
+        "faq_title": "FAQ",
+        "faq1_q": "Is my screenshot uploaded anywhere?",
+        "faq1_a": "No. Everything is rendered locally with Canvas in your browser. Your image never leaves your device, disappears when you close the tab, and the tool even works offline.",
+        "faq2_q": "What is the difference between Free and Pro?",
+        "faq2_a": "Free includes all core features and 6 templates. Pro unlocks every template, Mesh glow backgrounds and 3× exports — one-time purchase, no subscription.",
+        "faq3_q": "What do I get when I export?",
+        "faq3_a": "A PNG at a 1200px base width, exported at 1×, 2× or 3×. The canvas can auto-fit your image or use fixed ratios like 4:3, 16:9 or 1:1.",
+        "faq4_q": "Does it work on my phone?",
+        "faq4_a": "Yes. The layout is touch-friendly — pick a screenshot from your photo library, style it, and save or share the result.",
+        "footer_note": "Shotframe — a single-file, zero-backend screenshot beautifier that runs entirely on your device.",
+        "sponsor": "☕ Sponsor slot: like the tool? Buy the author a coffee (coming soon)",
+        "pro_title": "Unlock Shotframe Pro",
+        "pro_desc": "One-time purchase. Unlocks everything, effective immediately:",
+        "pro_f1": "All 10 templates & gradients, incl. Mesh glow backgrounds",
+        "pro_f2": "3× ultra-crisp export (3600px wide)",
+        "pro_f3": "Free updates for future templates",
+        "pro_how": "After buying on BOOTH / Gumroad, you receive a personal link with a special parameter (like ?pro=1) that unlocks Pro automatically — or enter the unlock code from your order below.",
+        "pro_code_ph": "Enter unlock code",
+        "pro_apply": "Unlock",
+        "pro_close": "Keep using Free",
+        "tpl_names": [
+          "Sunset Glow",
+          "Ocean Pop",
+          "Mint Morning",
+          "Sakura Mist",
+          "Graphite",
+          "Paper White",
+          "Aurora Mesh",
+          "Midnight Neon",
+          "Lemon Soda",
+          "Grape Soda"
+        ],
+        "toast_loaded": "Screenshot imported — try a template",
+        "toast_need_img": "Import a screenshot first",
+        "toast_copied": "Image copied — paste it anywhere",
+        "toast_copy_fail": "Copy failed, please use Download PNG instead",
+        "toast_pro_ok": "Pro unlocked — everything is open",
+        "toast_pro_bad": "That code does not look right — check your order",
+        "toast_pro_need": "That is a Pro feature — unlock to use it",
+        "toast_sample": "Sample screenshot loaded",
+        "toast_bad_file": "That is not an image file",
+        "toast_removed": "Screenshot removed",
+        "meta_size": "Export size {w} × {h}px · PNG · rendered 100% locally",
+        "sample_title": "My to-do list",
+        "sample_sub": "Small steps, every day",
+        "guide_show": "Show guide & FAQ",
+        "guide_hide": "Hide guide & FAQ"
+      };
+      function t(key) { return STR[key] !== undefined ? STR[key] : key; }
+
+      /* ================= state ================= */
+      var BASE_W = 1200;
+      var S = {
+        img: null, fileName: '',
+        bgType: 'gradient', gradA: '#ff9966', gradB: '#ff5e62', solid: '#f5f1ea', angle: 135,
+        meshA: '#7b5cff', meshB: '#ff5e9c', meshC: '#2dd4ff',
+        aspect: 'auto', padding: 72, radius: 20, shadow: 50, widthRatio: 100,
+        chrome: false, title: '', subtitle: '', capSize: 44,
+        scale: 2, tplIndex: 0
+      };
+      var pro = false;
+      try { pro = new URLSearchParams(location.search).get('pro') === '1'; } catch (e) {}
+
+      /* ================= data ================= */
+      var GRADIENTS = [
+        { a: '#ff9966', b: '#ff5e62' }, { a: '#36d1dc', b: '#5b86e5' },
+        { a: '#a1ffce', b: '#faffd1' }, { a: '#ffdee9', b: '#b5fffc' },
+        { a: '#f7971e', b: '#ffd200' }, { a: '#23252a', b: '#3a3d44' },
+        { a: '#da22ff', b: '#9733ee', pro: true }, { a: '#0f2027', b: '#2c5364', pro: true },
+        { a: '#11998e', b: '#38ef7d', pro: true }, { a: '#fc4a1a', b: '#f7b733', pro: true }
+      ];
+      var TEMPLATES = [
+        { bg: 'gradient', a: '#ff9966', b: '#ff5e62', angle: 135, pad: 72, rad: 20, sh: 50, chrome: false },
+        { bg: 'gradient', a: '#36d1dc', b: '#5b86e5', angle: 120, pad: 80, rad: 24, sh: 55, chrome: false },
+        { bg: 'gradient', a: '#a1ffce', b: '#faffd1', angle: 160, pad: 64, rad: 18, sh: 35, chrome: false },
+        { bg: 'gradient', a: '#ffdee9', b: '#b5fffc', angle: 135, pad: 76, rad: 28, sh: 40, chrome: false },
+        { bg: 'solid', solid: '#23252a', pad: 84, rad: 16, sh: 70, chrome: false },
+        { bg: 'solid', solid: '#f5f1ea', pad: 96, rad: 12, sh: 28, chrome: false },
+        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false, pro: true },
+        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true, pro: true },
+        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false, pro: true },
+        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false, pro: true }
+      ];
+
+      /* ================= helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function hexRgb(hex) {
+        var h = hex.replace('#', '');
+        return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
+      }
+      function luminance(hex) {
+        var c = hexRgb(hex);
+        return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+      }
+      function bgLuminance() {
+        if (S.bgType === 'solid') return luminance(S.solid);
+        if (S.bgType === 'mesh') return (luminance(S.meshA) + luminance(S.meshB) + luminance(S.meshC)) / 3;
+        return (luminance(S.gradA) + luminance(S.gradB)) / 2;
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+      function roundRect(ctx, x, y, w, h, r) {
+        r = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
+        ctx.closePath();
+      }
+
+      /* ================= rendering ================= */
+      function layout() {
+        var W = BASE_W, pad = S.padding;
+        var titleH = 0;
+        if (S.title || S.subtitle) {
+          titleH = (S.title ? S.capSize * 1.35 : 0) + (S.subtitle ? S.capSize * 0.62 * 1.5 : 0) + pad * 0.55;
+        }
+        var availW = W - pad * 2;
+        var imgDispW = availW * (S.widthRatio / 100);
+        var imgDispH = S.img ? imgDispW * (S.img.naturalHeight / S.img.naturalWidth) : imgDispW * 0.62;
+        var barH = S.chrome ? 46 : 0;
+        var frameH = imgDispH + barH;
+        var H;
+        if (S.aspect === 'auto') {
+          H = pad + titleH + frameH + pad;
+        } else {
+          var p = S.aspect.split(':');
+          H = W * (parseFloat(p[1]) / parseFloat(p[0]));
+          var availH = H - pad * 2 - titleH;
+          if (frameH > availH) {
+            var k = availH / frameH;
+            frameH = availH; imgDispH = frameH - barH; imgDispW = imgDispW * k;
+          }
+        }
+        return { W: W, H: Math.round(H), pad: pad, titleH: titleH, imgW: imgDispW, imgH: imgDispH, barH: barH, frameH: frameH };
+      }
+
+      function paintBackground(ctx, W, H) {
+        if (S.bgType === 'solid') {
+          ctx.fillStyle = S.solid; ctx.fillRect(0, 0, W, H); return;
+        }
+        if (S.bgType === 'mesh') {
+          ctx.fillStyle = S.meshA; ctx.fillRect(0, 0, W, H);
+          var blobs = [
+            [S.meshB, W * 0.88, H * 0.1, W * 0.62],
+            [S.meshC, W * 0.08, H * 0.92, W * 0.58],
+            [S.meshA, W * 0.55, H * 0.6, W * 0.4]
+          ];
+          blobs.forEach(function (b) {
+            var g = ctx.createRadialGradient(b[1], b[2], 0, b[1], b[2], b[3]);
+            g.addColorStop(0, b[0]); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalAlpha = 0.85; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+          });
+          return;
+        }
+        var rad = (S.angle - 90) * Math.PI / 180;
+        var cx = W / 2, cy = H / 2, len = Math.sqrt(W * W + H * H) / 2;
+        var g2 = ctx.createLinearGradient(cx - Math.cos(rad) * len, cy - Math.sin(rad) * len, cx + Math.cos(rad) * len, cy + Math.sin(rad) * len);
+        g2.addColorStop(0, S.gradA); g2.addColorStop(1, S.gradB);
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      }
+
+      function render(target, scaleFactor) {
+        scaleFactor = scaleFactor || 1;
+        var L = layout();
+        var cv = target || $('cv');
+        cv.width = Math.round(L.W * scaleFactor);
+        cv.height = Math.round(L.H * scaleFactor);
+        var ctx = cv.getContext('2d');
+        ctx.setTransform(scaleFactor, 0, 0, scaleFactor, 0, 0);
+        paintBackground(ctx, L.W, L.H);
+
+        var dark = bgLuminance() < 0.55;
+        /* caption */
+        if (S.title || S.subtitle) {
+          ctx.textAlign = 'center';
+          var y = L.pad + (S.title ? S.capSize : 0);
+          if (S.title) {
+            ctx.fillStyle = dark ? '#ffffff' : '#191914';
+            ctx.font = '700 ' + S.capSize + 'px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+            ctx.fillText(S.title, L.W / 2, y);
+            y += S.capSize * 0.62 * 1.45;
+          } else { y = L.pad + S.capSize * 0.62; }
+          if (S.subtitle) {
+            ctx.fillStyle = dark ? 'rgba(255,255,255,.78)' : 'rgba(25,25,20,.62)';
+            ctx.font = '500 ' + Math.round(S.capSize * 0.62) + 'px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+            ctx.fillText(S.subtitle, L.W / 2, y);
+          }
+        }
+
+        if (!S.img) return L;
+        var fx = (L.W - L.imgW) / 2;
+        var fy = L.pad + L.titleH + (S.aspect === 'auto' ? 0 : (L.H - L.pad * 2 - L.titleH - L.frameH) / 2);
+
+        /* shadow pass */
+        if (S.shadow > 0) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(15,15,25,' + (0.14 + S.shadow / 100 * 0.4) + ')';
+          ctx.shadowBlur = S.shadow * 1.1;
+          ctx.shadowOffsetY = S.shadow * 0.38;
+          roundRect(ctx, fx, fy, L.imgW, L.frameH, S.radius);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+        }
+        /* frame */
+        ctx.save();
+        roundRect(ctx, fx, fy, L.imgW, L.frameH, S.radius);
+        ctx.clip();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(fx, fy, L.imgW, L.frameH);
+        if (S.chrome) {
+          var darkBar = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          ctx.fillStyle = darkBar ? '#2b2b28' : '#ececea';
+          ctx.fillRect(fx, fy, L.imgW, L.barH);
+          var dots = ['#ff5f57', '#febc2e', '#28c840'];
+          for (var i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(fx + 22 + i * 26, fy + L.barH / 2, 7, 0, Math.PI * 2);
+            ctx.fillStyle = dots[i]; ctx.fill();
+          }
+          ctx.fillStyle = darkBar ? '#3a3a36' : '#ffffff';
+          roundRect(ctx, fx + L.imgW * 0.24, fy + 11, L.imgW * 0.52, L.barH - 22, 8);
+          ctx.fill();
+        }
+        ctx.drawImage(S.img, fx, fy + L.barH, L.imgW, L.imgH);
+        ctx.restore();
+        return L;
+      }
+
+      var renderQueued = false;
+      function scheduleRender() {
+        if (renderQueued) return;
+        renderQueued = true;
+        requestAnimationFrame(function () { renderQueued = false; render(); updateMeta(); });
+      }
+      function updateMeta() {
+        var el = $('export-meta');
+        if (!S.img) { el.textContent = t('export_meta_empty'); return; }
+        var L = layout();
+        el.textContent = t('meta_size')
+          .replace('{w}', Math.round(L.W * S.scale))
+          .replace('{h}', Math.round(L.H * S.scale));
+      }
+
+      /* ================= templates & swatches ================= */
+      function tplSwatch(tp) {
+        if (tp.bg === 'solid') return 'background:' + tp.solid;
+        if (tp.bg === 'mesh') return 'background:radial-gradient(circle at 85% 15%,' + tp.b + ',transparent 60%),radial-gradient(circle at 10% 90%,' + tp.c + ',transparent 60%),' + tp.a;
+        return 'background:linear-gradient(' + (tp.angle || 135) + 'deg,' + tp.a + ',' + tp.b + ')';
+      }
+      function buildTemplates() {
+        var grid = $('tpl-grid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach(function (tp, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tpl' + (S.tplIndex === i ? ' on' : '');
+          b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span>' +
+            '<span class="nm"></span>' +
+            (tp.pro && !pro ? '<span class="lock">PRO</span>' : '');
+          b.querySelector('.nm').textContent = t('tpl_names')[i];
+          b.addEventListener('click', function () {
+            if (tp.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            applyTemplate(i);
+          });
+          grid.appendChild(b);
+        });
+      }
+      function applyTemplate(i) {
+        var tp = TEMPLATES[i];
+        S.tplIndex = i;
+        S.bgType = tp.bg;
+        if (tp.bg === 'gradient') { S.gradA = tp.a; S.gradB = tp.b; S.angle = tp.angle || 135; }
+        if (tp.bg === 'solid') { S.solid = tp.solid; }
+        if (tp.bg === 'mesh') { S.meshA = tp.a; S.meshB = tp.b; S.meshC = tp.c; }
+        S.padding = tp.pad; S.radius = tp.rad; S.shadow = tp.sh; S.chrome = !!tp.chrome;
+        syncControls();
+        scheduleRender();
+      }
+      function buildSwatches() {
+        var grid = $('sw-grid');
+        grid.innerHTML = '';
+        GRADIENTS.forEach(function (g, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'swatch';
+          b.style.background = 'linear-gradient(135deg,' + g.a + ',' + g.b + ')';
+          b.setAttribute('aria-label', 'gradient ' + (i + 1));
+          if (g.pro && !pro) b.innerHTML = '<span class="lock">PRO</span>';
+          b.addEventListener('click', function () {
+            if (g.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            S.bgType = 'gradient'; S.gradA = g.a; S.gradB = g.b; S.tplIndex = -1;
+            syncControls(); scheduleRender();
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      /* ================= controls sync ================= */
+      function syncControls() {
+        $('color-a').value = S.gradA;
+        $('color-b').value = S.gradB;
+        $('color-solid').value = S.solid;
+        $('angle').value = S.angle; $('angle-out').textContent = S.angle + '°';
+        $('padding').value = S.padding; $('padding-out').textContent = S.padding;
+        $('radius').value = S.radius; $('radius-out').textContent = S.radius;
+        $('shadow').value = S.shadow; $('shadow-out').textContent = S.shadow;
+        $('width-ratio').value = S.widthRatio; $('width-ratio-out').textContent = S.widthRatio + '%';
+        $('chrome-toggle').checked = S.chrome;
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-bgt') === S.bgType);
+        });
+        $('solid-field').classList.toggle('hidden', S.bgType !== 'solid');
+        $('angle-row').classList.toggle('hidden', S.bgType !== 'gradient');
+        buildTemplates();
+        buildSwatches();
+      }
+
+      /* ================= image loading ================= */
+      function setImage(img, name) {
+        S.img = img; S.fileName = name || '';
+        $('file-name').textContent = name || '';
+        $('dropzone').classList.add('hidden');
+        $('canvas-box').classList.remove('hidden');
+        $('replace-btn').classList.remove('hidden');
+        $('remove-btn').classList.remove('hidden');
+        $('download-btn').disabled = false;
+        $('copy-btn').disabled = false;
+        scheduleRender();
+      }
+      function clearImage() {
+        S.img = null; S.fileName = '';
+        $('file-name').textContent = '';
+        $('dropzone').classList.remove('hidden');
+        $('canvas-box').classList.add('hidden');
+        $('replace-btn').classList.add('hidden');
+        $('remove-btn').classList.add('hidden');
+        $('download-btn').disabled = true;
+        $('copy-btn').disabled = true;
+        updateMeta();
+      }
+      function loadFile(file) {
+        if (!file || !/^image\//.test(file.type || '')) { toast(t('toast_bad_file')); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { setImage(img, file.name); toast(t('toast_loaded')); };
+        img.onerror = function () { toast(t('toast_bad_file')); };
+        img.src = url;
+      }
+
+      /* sample screenshot drawn programmatically (a to-do app mock) */
+      function sampleDataURL() {
+        var c = document.createElement('canvas');
+        c.width = 1170; c.height = 760;
+        drawSample(c.getContext('2d'));
+        return c.toDataURL('image/png');
+      }
+      function makeSample() {
+        var img = new Image();
+        img.onload = function () { setImage(img, 'sample-todo.png'); toast(t('toast_sample')); };
+        img.src = sampleDataURL();
+      }
+
+      /* ================= export ================= */
+      function exportCanvas() {
+        var off = document.createElement('canvas');
+        render(off, S.scale);
+        return off;
+      }
+      function doDownload() {
+        if (!S.img) { toast(t('toast_need_img')); return; }
+        exportCanvas().toBlob(function (blob) {
+          var a = document.createElement('a');
+          var base = (S.fileName || 'screenshot').replace(/\.[^.]+$/, '');
+          a.href = URL.createObjectURL(blob);
+          a.download = base + '-shotframe@' + S.scale + 'x.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, 'image/png');
+      }
+      function doCopy() {
+        if (!S.img) { toast(t('toast_need_img')); return; }
+        try {
+          exportCanvas().toBlob(function (blob) {
+            var item = {};
+            item['image/png'] = blob;
+            navigator.clipboard.write([new ClipboardItem(item)]).then(
+              function () { toast(t('toast_copied')); },
+              function () { toast(t('toast_copy_fail')); }
+            );
+          }, 'image/png');
+        } catch (e) { toast(t('toast_copy_fail')); }
+      }
+
+      /* ================= pro ================= */
+      var dlg = $('pro-dialog');
+      function openPro() { if (pro) { toast(t('pro_on')); return; } if (dlg.showModal) dlg.showModal(); }
+      function setPro() {
+        pro = true;
+        $('pro-open').classList.add('unlocked');
+        $('pro-open').querySelector('span').textContent = t('pro_on');
+        $('scale-3x').textContent = '3×';
+        buildTemplates(); buildSwatches();
+      }
+
+      /* ================= events ================= */
+      function bind() {
+
+        var fi = $('file-input');
+        $('pick-btn').addEventListener('click', function (e) { e.stopPropagation(); fi.click(); });
+        $('replace-btn').addEventListener('click', function () { fi.click(); });
+        $('dropzone').addEventListener('click', function () { fi.click(); });
+        $('dropzone').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
+        fi.addEventListener('change', function () { if (fi.files[0]) loadFile(fi.files[0]); fi.value = ''; });
+        $('sample-btn').addEventListener('click', function (e) { e.stopPropagation(); makeSample(); });
+        $('remove-btn').addEventListener('click', function () { clearImage(); toast(t('toast_removed')); });
+
+        var dragDepth = 0;
+        window.addEventListener('dragenter', function (e) { e.preventDefault(); dragDepth++; $('drop-overlay').classList.add('show'); });
+        window.addEventListener('dragleave', function (e) { dragDepth--; if (dragDepth <= 0) { dragDepth = 0; $('drop-overlay').classList.remove('show'); } });
+        window.addEventListener('dragover', function (e) { e.preventDefault(); });
+        window.addEventListener('drop', function (e) {
+          e.preventDefault(); dragDepth = 0; $('drop-overlay').classList.remove('show');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+        });
+        window.addEventListener('paste', function (e) {
+          var items = (e.clipboardData || {}).items || [];
+          for (var i = 0; i < items.length; i++) {
+            if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); break; }
+          }
+        });
+
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var v = b.getAttribute('data-bgt');
+            if (v === 'mesh' && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            S.bgType = v; S.tplIndex = -1; syncControls(); scheduleRender();
+          });
+        });
+        $('color-a').addEventListener('input', function () { S.gradA = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+        $('color-b').addEventListener('input', function () { S.gradB = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+        $('color-solid').addEventListener('input', function () { S.solid = this.value; S.bgType = 'solid'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+
+        function slider(id, out, fn, fmt) {
+          $(id).addEventListener('input', function () {
+            fn(parseFloat(this.value));
+            $(out).textContent = fmt ? fmt(this.value) : this.value;
+            scheduleRender();
+          });
+        }
+        slider('angle', 'angle-out', function (v) { S.angle = v; }, function (v) { return v + '°'; });
+        slider('padding', 'padding-out', function (v) { S.padding = v; S.tplIndex = -1; });
+        slider('radius', 'radius-out', function (v) { S.radius = v; });
+        slider('shadow', 'shadow-out', function (v) { S.shadow = v; });
+        slider('width-ratio', 'width-ratio-out', function (v) { S.widthRatio = v; }, function (v) { return v + '%'; });
+        slider('cap-size', 'cap-size-out', function (v) { S.capSize = v; });
+
+        document.querySelectorAll('#aspect-seg button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.aspect = b.getAttribute('data-aspect');
+            document.querySelectorAll('#aspect-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            scheduleRender();
+          });
+        });
+        $('chrome-toggle').addEventListener('change', function () { S.chrome = this.checked; scheduleRender(); });
+        $('cap-title').addEventListener('input', function () { S.title = this.value; scheduleRender(); });
+        $('cap-sub').addEventListener('input', function () { S.subtitle = this.value; scheduleRender(); });
+
+        $('scale-sel').addEventListener('change', function () {
+          var v = parseInt(this.value, 10);
+          if (v === 3 && !pro) { this.value = String(S.scale); openPro(); toast(t('toast_pro_need')); return; }
+          S.scale = v; updateMeta();
+        });
+        $('download-btn').addEventListener('click', doDownload);
+        $('copy-btn').addEventListener('click', doCopy);
+
+        $('pro-open').addEventListener('click', openPro);
+
+        var gw = $('guide-wrap');
+        var gt = $('guide-toggle');
+        if (gw && gt) {
+          gt.addEventListener('click', function () {
+            var collapsed = gw.classList.toggle('collapsed');
+            gt.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            gt.querySelector('.gt-label').textContent = collapsed ? t('guide_show') : t('guide_hide');
+          });
+        }
+        $('pro-close').addEventListener('click', function () { dlg.close(); });
+        $('pro-apply').addEventListener('click', function () {
+          var code = $('pro-code').value.trim().toUpperCase();
+          if (code === 'PRO2026' || code === 'SHOTFRAME') {
+            setPro(); dlg.close(); toast(t('toast_pro_ok'));
+          } else { toast(t('toast_pro_bad')); }
+        });
+      }
+      function syncSegOnly() {
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-bgt') === S.bgType);
+        });
+        $('solid-field').classList.toggle('hidden', S.bgType !== 'solid');
+        $('angle-row').classList.toggle('hidden', S.bgType !== 'gradient');
+      }
+      function drawSample(x) {
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1170, 760);
+        x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, 330, 760);
+        x.fillStyle = '#1d1d1a'; x.font = '700 34px sans-serif';
+        x.fillText('✓ Donezo', 36, 64);
+        var items = [['#e8501e', 'Work'], ['#2f9e6e', 'Life'], ['#3a6fd8', 'Study'], ['#b8860b', 'Ideas']];
+        items.forEach(function (it, i) {
+          x.fillStyle = it[0]; x.beginPath(); x.arc(52, 130 + i * 62, 9, 0, Math.PI * 2); x.fill();
+          x.fillStyle = '#3c3c38'; x.font = '500 26px sans-serif'; x.fillText(it[1], 78, 139 + i * 62);
+        });
+        x.fillStyle = '#1d1d1a'; x.font = '700 40px sans-serif';
+        x.fillText(t('sample_title'), 380, 78);
+        x.fillStyle = '#8a8a83'; x.font = '400 25px sans-serif';
+        x.fillText(t('sample_sub'), 380, 122);
+        var rows = [['Reply to client about the schedule', true], ['Tidy up this week\u2019s meeting notes', true], ['Gym \u00b7 back workout, 40 min', false], ['Draft copy for the new page', false], ['Book Friday\u2019s train to Hangzhou', false], ['Finish chapter 3 of the book', false]];
+        rows.forEach(function (r, i) {
+          var y = 168 + i * 92;
+          x.strokeStyle = '#e4e2db'; x.lineWidth = 2;
+          x.beginPath(); x.moveTo(380, y + 58); x.lineTo(1120, y + 58); x.stroke();
+          x.strokeStyle = r[1] ? '#2f9e6e' : '#c9c7bf'; x.lineWidth = 3;
+          roundRect(x, 384, y + 6, 34, 34, 9); x.stroke();
+          if (r[1]) {
+            x.strokeStyle = '#2f9e6e'; x.lineWidth = 4; x.lineCap = 'round';
+            x.beginPath(); x.moveTo(392, y + 23); x.lineTo(399, y + 31); x.lineTo(411, y + 14); x.stroke();
+          }
+          x.fillStyle = r[1] ? '#a5a59c' : '#2b2b28'; x.font = '500 28px sans-serif';
+          x.fillText(r[0], 442, y + 33);
+          if (r[1]) { x.fillRect(442, y + 24, x.measureText(r[0]).width, 2); }
+        });
+      }
+
+      /* ================= init ================= */
+      bind();
+      buildTemplates();
+      buildSwatches();
+      syncControls();
+      if (pro) setPro();
+      render();
+    })();
+    </script>  </body>
+</html>

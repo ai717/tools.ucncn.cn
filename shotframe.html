@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<!-- Shotframe 截图工坊 — tools.ucncn.cn 子工具（dev.html v2 规范版）
+     磁盘路径：tools/shotframe.html
+     公开地址：https://tools.ucncn.cn/shotframe
+     单文件、零后端、纯本地 Canvas 处理，图片不上传。 -->
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>截图美化 — 拖入截图，一键生成精美配图 | 不烧心免费工具</title>
+  <meta name="description" content="免费在线截图美化工具：拖入截图，一键加上渐变背景、留白、圆角与阴影，导出高清 PNG。纯浏览器 Canvas 处理，无需上传，可离线使用。">
+  <meta name="keywords" content="截图美化,截图加背景,截图圆角阴影,免费截图工具,Shotframe,screenshot beautifier,截图导出PNG">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+  <link rel="canonical" href="https://tools.ucncn.cn/shotframe">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/shotframe">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/shotframe">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/shotframe">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="截图美化 — 拖入截图，一键生成精美配图">
+  <meta property="og:description" content="拖入截图，秒变精美配图：渐变背景、留白、圆角、阴影、可选标题。纯本地处理，不上传服务器。">
+  <meta property="og:url" content="https://tools.ucncn.cn/shotframe">
+  <meta property="og:site_name" content="不烧心免费工具">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shotframe — Screenshot Beautifier">
+  <meta name="twitter:description" content="Drop a screenshot, get a beautiful framed image. Gradients, padding, rounded corners, shadows — all in your browser.">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+
+  <!-- 公共样式基座 -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "截图美化 (Shotframe)",
+      "alternateName": "Shotframe Screenshot Beautifier",
+      "url": "https://tools.ucncn.cn/shotframe",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "inLanguage": "zh-CN",
+      "description": "免费在线截图美化工具：拖入截图，一键加上渐变背景、留白、圆角与阴影，导出高清 PNG。纯浏览器 Canvas 处理，无需上传，可离线使用。",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "featureList": [
+        "拖入 / 粘贴截图导入",
+        "10 套一键配色模板",
+        "渐变 / 纯色 / Mesh 光晕背景",
+        "留白、圆角、阴影调节",
+        "macOS 风格浏览器窗口框",
+        "主副标题",
+        "1× / 2× / 3× PNG 导出",
+        "一键复制图片"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我的截图会被上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "免费版和 Pro 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "免费版包含全部基础功能与 6 套模板；Pro 解锁全部模板、Mesh 光晕背景与 3 倍高清导出，一次买断，没有订阅。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "导出的图片是什么规格？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG 格式，基准宽度 1200px，可选 1× / 2× / 3× 导出。画布比例可自适应原图，也可固定为 4:3、16:9、1:1 等常用比例。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "手机上能用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。页面针对手机触屏做了适配，在相册里选好截图即可美化，导出后直接保存到相册或分享。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {--sf-bg: #f3f3f0;
+        --sf-surface: #ffffff;
+        --sf-surface-2: #ececea;
+        --sf-ink: #1d1d1a;
+        --sf-muted: #6f6f68;
+        --sf-line: #e0e0d9;
+        --sf-accent: #e8501e;
+        --sf-accent-soft: #fdeee8;
+        --sf-accent-ink: #ffffff;
+        --sf-gold: #b8860b;
+        --sf-gold-soft: #faf0d7;
+        --sf-ok: #1e8e4f;
+        --sf-radius: 14px;
+        --sf-shadow-ui: 0 1px 2px rgba(20,20,15,.05), 0 8px 24px rgba(20,20,15,.06);}
+    @media (prefers-color-scheme: dark) {
+      :root {--sf-bg: #131311;
+          --sf-surface: #1e1e1b;
+          --sf-surface-2: #282824;
+          --sf-ink: #f1f0ea;
+          --sf-muted: #a5a59c;
+          --sf-line: #33332e;
+          --sf-accent: #ff6a3d;
+          --sf-accent-soft: #3a2118;
+          --sf-gold: #e3b341;
+          --sf-gold-soft: #33290f;
+          --sf-shadow-ui: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);}
+    }
+    .tool-workbench button, .tool-workbench [role="button"], .tool-workbench select, .tool-workbench summary, .tool-workbench input:not([type="checkbox"], [type="radio"]) {min-height: 2.25rem;}
+    .tool-workbench :focus-visible {outline: 2px solid var(--sf-accent); outline-offset: 2px;}
+    .tool-workbench .tool {display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 1rem; align-items: start;}
+    @media (max-width: 920px) {
+      .tool-workbench .tool {display: flex; flex-direction: column;}
+      .tool-workbench .tool .stage {order: -1; width: 100%;}
+      .tool-workbench .tool .controls {width: 100%;}
+    }
+    .tool-workbench .panel {background: var(--sf-surface); border: 1px solid var(--sf-line);
+        border-radius: var(--sf-radius); box-shadow: var(--sf-shadow-ui);}
+    .tool-workbench .stage {padding: 1rem; position: sticky; top: 4.2rem;}
+    @media (max-width: 920px) {
+      .tool-workbench .stage {position: static;}
+    }
+    .tool-workbench .stage-head {display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap;}
+    .tool-workbench .stage-head .fname {font-size: .85rem; color: var(--sf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%;}
+    .tool-workbench .stage-head .spacer {flex: 1;}
+    .tool-workbench .mini-btn {border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        border-radius: 9px; padding: 0 .7rem; font-size: .83rem; font-weight: 600;}
+    .tool-workbench .canvas-box {border-radius: 10px; overflow: hidden;
+        background:
+          repeating-conic-gradient(var(--sf-surface-2) 0% 25%, var(--sf-surface) 0% 50%) 0 0 / 22px 22px;
+        display: flex; align-items: center; justify-content: center; min-height: 300px;}
+    .tool-workbench canvas#cv {display: block; max-width: 100%; height: auto;}
+    .tool-workbench .dropzone {border: 2px dashed var(--sf-line); border-radius: 12px; margin: 0;
+        padding: 2.6rem 1.2rem; text-align: center; cursor: pointer; width: 100%;
+        background: var(--sf-surface);}
+    .tool-workbench .dropzone:hover, .tool-workbench .dropzone:focus-visible {border-color: var(--sf-accent);}
+    .tool-workbench .dropzone .dz-icon {color: var(--sf-accent); margin-bottom: .6rem;}
+    .tool-workbench .dropzone h2 {margin: 0 0 .3rem; font-size: 1.15rem;}
+    .tool-workbench .dropzone p {margin: 0; color: var(--sf-muted); font-size: .9rem;}
+    .tool-workbench .dz-actions {margin-top: 1.1rem; display: flex; gap: .55rem; justify-content: center; flex-wrap: wrap;}
+    .tool-workbench .btn {border-radius: 10px; padding: 0 1.05rem; font-weight: 700; font-size: .92rem;
+        border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem;}
+    .tool-workbench .btn.primary {background: var(--sf-accent); border-color: var(--sf-accent); color: var(--sf-accent-ink);}
+    .tool-workbench .btn.primary:hover {filter: brightness(1.07);}
+    .tool-workbench .btn.gold {background: var(--sf-gold); border-color: var(--sf-gold); color: #fff;}
+    .tool-workbench .btn:disabled {opacity: .45; cursor: not-allowed;}
+    .tool-workbench .export-bar {display: flex; gap: .55rem; margin-top: .9rem; flex-wrap: wrap; align-items: center;}
+    .tool-workbench .export-bar select {border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
+        border-radius: 10px; padding: 0 .6rem; font: inherit; font-size: .9rem; min-height: 2.75rem;}
+    .tool-workbench .export-meta {font-size: .82rem; color: var(--sf-muted); margin-top: .55rem;}
+    #drop-overlay {position: fixed; inset: 0; z-index: 90; display: none;
+        background: color-mix(in srgb, var(--sf-accent) 14%, transparent);
+        border: 3px dashed var(--sf-accent); border-radius: 18px; margin: 10px;
+        align-items: center; justify-content: center;
+        font-size: 1.3rem; font-weight: 800; color: var(--sf-accent);
+        pointer-events: none; text-align: center; padding: 1rem;}
+    #drop-overlay.show {display: flex;}
+    .tool-workbench .controls {display: flex; flex-direction: column; gap: 1rem;}
+    .tool-workbench .card {padding: 1rem 1.05rem 1.1rem;}
+    .tool-workbench .card h3 {margin: 0 0 .8rem; font-size: .95rem; display: flex; align-items: center; gap: .5rem;}
+    .tool-workbench .card h3 .tag {margin-left: auto;}
+    .tool-workbench .tag {font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+        background: var(--sf-gold-soft); color: var(--sf-gold); border: 1px solid var(--sf-gold);
+        padding: .12rem .45rem; border-radius: 999px;}
+    .tool-workbench .tag.free {background: var(--sf-accent-soft); color: var(--sf-accent); border-color: var(--sf-accent);}
+    .tool-workbench .tpl-grid {display: grid; grid-template-columns: 1fr 1fr; gap: .55rem;}
+    .tool-workbench .tpl {border: 1px solid var(--sf-line); border-radius: 11px; padding: 0; overflow: hidden;
+        background: var(--sf-surface); text-align: left; position: relative; min-height: 0;}
+    .tool-workbench .tpl .sw {height: 46px;}
+    .tool-workbench .tpl .nm {display: block; padding: .42rem .6rem .5rem; font-size: .82rem; font-weight: 650;}
+    .tool-workbench .tpl .lock {position: absolute; top: .35rem; right: .35rem; background: rgba(0,0,0,.55); color: #ffd97a;
+        border-radius: 999px; padding: .14rem .42rem; font-size: .66rem; font-weight: 800;
+        display: inline-flex; align-items: center; gap: .2rem;}
+    .tool-workbench .tpl.on {border-color: var(--sf-accent); box-shadow: 0 0 0 1px var(--sf-accent);}
+    .tool-workbench .seg {display: flex; background: var(--sf-surface-2); border-radius: 10px; padding: 3px; gap: 3px;}
+    .tool-workbench .seg button {flex: 1; border: 0; background: transparent; color: var(--sf-muted); border-radius: 8px;
+        font-size: .85rem; font-weight: 650; padding: 0 .4rem; min-height: 2.3rem;}
+    .tool-workbench .seg button.on {background: var(--sf-surface); color: var(--sf-ink); box-shadow: 0 1px 3px rgba(0,0,0,.14);}
+    .tool-workbench .seg.wrap {flex-wrap: wrap;}
+    .tool-workbench .seg.wrap button {flex: 1 1 30%;}
+    .tool-workbench .sw-grid {display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; margin-top: .7rem;}
+    .tool-workbench .swatch {height: 40px; border-radius: 9px; border: 1px solid rgba(0,0,0,.12); padding: 0; position: relative; min-height: 0;}
+    .tool-workbench .swatch.on {box-shadow: 0 0 0 2px var(--sf-surface), 0 0 0 4px var(--sf-accent);}
+    .tool-workbench .swatch .lock {position: absolute; top: 2px; right: 3px; color: #ffd97a; font-size: .62rem; font-weight: 900;
+        text-shadow: 0 1px 2px rgba(0,0,0,.6);}
+    .tool-workbench .custom-colors {display: flex; gap: .8rem; margin-top: .8rem; flex-wrap: wrap; align-items: end;}
+    .tool-workbench .color-field {display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; color: var(--sf-muted); font-weight: 600;}
+    .tool-workbench .color-field input[type="color"] {width: 64px; height: 40px; border: 1px solid var(--sf-line); border-radius: 9px; padding: 3px; background: var(--sf-surface); cursor: pointer;}
+    .tool-workbench .slider-row {display: grid; grid-template-columns: 4.6rem 1fr 2.6rem; align-items: center; gap: .6rem; margin: .55rem 0;}
+    .tool-workbench .slider-row label {font-size: .85rem; font-weight: 600;}
+    .tool-workbench .slider-row output {font-size: .82rem; color: var(--sf-muted); text-align: right; font-variant-numeric: tabular-nums;}
+    .tool-workbench input[type="range"] {width: 100%; accent-color: var(--sf-accent); min-height: 2.25rem;}
+    .tool-workbench .text-field {display: flex; flex-direction: column; gap: .3rem; margin-bottom: .65rem;}
+    .tool-workbench .text-field label {font-size: .82rem; font-weight: 600; color: var(--sf-muted);}
+    .tool-workbench .text-field input[type="text"] {border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface); color: var(--sf-ink);
+        padding: 0 .7rem; font: inherit; font-size: .95rem; min-height: 2.75rem; width: 100%;}
+    .tool-workbench .switch-row {display: flex; align-items: center; gap: .6rem; padding: .35rem 0;}
+    .tool-workbench .switch-row .lbl {font-size: .9rem; font-weight: 600; flex: 1;}
+    .tool-workbench .switch-row .hint {font-size: .78rem; color: var(--sf-muted); display: block; font-weight: 400;}
+    .tool-workbench .switch {position: relative; display: inline-block; flex: none;}
+    .tool-workbench .switch input {appearance: none; -webkit-appearance: none;
+        width: 50px; height: 30px; min-height: 30px; border-radius: 999px;
+        background: var(--sf-surface-2); border: 1px solid var(--sf-line);
+        display: block; margin: 0; cursor: pointer; position: relative;
+        transition: background .15s;}
+    .tool-workbench .switch input::after {content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+        border-radius: 50%; background: var(--sf-surface); box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s;}
+    .tool-workbench .switch input:checked {background: var(--sf-accent); border-color: var(--sf-accent);}
+    .tool-workbench .switch input:checked::after {left: 23px;}
+    .tool-workbench .steps {margin: 0; padding: 0; list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: .75rem;}
+    .tool-workbench .steps li {display: flex; gap: .7rem;}
+    .tool-workbench .steps .n {counter-increment: st; flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--sf-accent); color: var(--sf-accent-ink); font-weight: 800; font-size: .85rem;
+        display: flex; align-items: center; justify-content: center; margin-top: .1rem;}
+    .tool-workbench .steps b {display: block; font-size: .95rem;}
+    .tool-workbench .steps span {color: var(--sf-muted); font-size: .88rem;}
+    .tool-workbench details.faq {border-top: 1px solid var(--sf-line); padding: .55rem 0;}
+    .tool-workbench details.faq:first-of-type {border-top: 0;}
+    .tool-workbench details.faq summary {font-weight: 650; cursor: pointer; padding: .3rem 0; font-size: .95rem;}
+    .tool-workbench details.faq p {margin: .3rem 0 .5rem; color: var(--sf-muted); font-size: .9rem;}
+    dialog#pro-dialog {border: 1px solid var(--sf-line); border-radius: 16px; background: var(--sf-surface); color: var(--sf-ink);
+        padding: 1.5rem; max-width: min(430px, calc(100vw - 2rem)); width: 100%;
+        box-shadow: 0 24px 60px rgba(0,0,0,.3);}
+    dialog#pro-dialog::backdrop {background: rgba(10,10,8,.5);}
+    dialog#pro-dialog h2 {margin: 0 0 .4rem; font-size: 1.2rem;}
+    dialog#pro-dialog p {color: var(--sf-muted); font-size: .9rem; margin: .35rem 0;}
+    dialog#pro-dialog ul {margin: .6rem 0; padding-left: 1.15rem; font-size: .9rem;}
+    .tool-workbench .code-row {display: flex; gap: .5rem; margin-top: .9rem;}
+    .tool-workbench .code-row input {flex: 1; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface);
+        color: var(--sf-ink); padding: 0 .7rem; font: inherit; min-height: 2.75rem; min-width: 0;
+        text-transform: uppercase; letter-spacing: .08em;}
+    .tool-workbench .dialog-actions {display: flex; gap: .5rem; margin-top: 1rem; justify-content: flex-end; flex-wrap: wrap;}
+    #toast {position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 20px);
+        background: var(--sf-ink); color: var(--sf-bg); padding: .65rem 1.1rem; border-radius: 999px;
+        font-size: .9rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
+        max-width: calc(100vw - 2rem); text-align: center;}
+    #toast.show {opacity: 1; transform: translate(-50%, 0);}
+    .tool-workbench, .tool-workbench * { box-sizing: border-box; }
+    .tool-workbench .hidden { display: none !important; }
+    #file-input { display: none; }
+    #pro-open { border: 1px solid var(--sf-gold); color: var(--sf-gold); background: var(--sf-gold-soft); border-radius: 999px; padding: 0 .9rem; font-weight: 700; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; }
+    #pro-open.unlocked { background: var(--sf-gold); color: #fff; border-color: var(--sf-gold); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path><path d="M12 6v6l4 2"></path></svg></div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="en/shotframe" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：数据绝不上传服务器">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 工具大厅</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-header">
+      <a href="./" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span>返回工具大厅</span>
+      </a>
+      <h1 class="tool-page-title">
+        <span>🖼️</span>
+        <span>截图美化 — 拖入截图，一键生成精美配图</span>
+      </h1>
+      <p class="tool-page-desc">
+        拖入截图，一键加上渐变背景、留白、圆角与阴影，还能加标题和浏览器窗口框；最高 3 倍高清导出 PNG。所有处理都在你的浏览器本地完成，图片绝不上传。
+      </p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:12px">
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">纯本地处理</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Canvas 离线渲染</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">免费无水印</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">最高 3× 导出</span>
+        <button type="button" id="pro-open">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.4 1.6 6.6L12 16.5 6.4 20 8 13.4 3 9l6.4-.8z"/></svg>
+          <span>解锁 Pro</span>
+        </button>
+      </div>
+    </div>
+      <div class="tool-workbench">
+      <div class="tool">
+        <!-- ======== controls ======== -->
+        <div class="controls">
+          <section class="panel card" aria-labelledby="h-tpl">
+            <h3 id="h-tpl"><span>一键模板</span><span class="tag free">选个风格直接套</span></h3>
+            <div class="tpl-grid" id="tpl-grid"></div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-bg">
+            <h3 id="h-bg">背景</h3>
+            <div class="seg" id="bg-type-seg" role="group">
+              <button type="button" data-bgt="gradient" class="on">渐变</button>
+              <button type="button" data-bgt="solid">纯色</button>
+              <button type="button" data-bgt="mesh" id="bg-mesh-btn">Mesh <span class="tag" style="margin-left:.2rem">PRO</span></button>
+            </div>
+            <div class="sw-grid" id="sw-grid"></div>
+            <div class="custom-colors" id="custom-colors">
+              <span class="color-field"><span>起始色</span><input type="color" id="color-a" value="#ff9966" /></span>
+              <span class="color-field"><span>结束色</span><input type="color" id="color-b" value="#ff5e62" /></span>
+              <span class="color-field hidden" id="solid-field"><span>背景色</span><input type="color" id="color-solid" value="#f5f1ea" /></span>
+            </div>
+            <div class="slider-row" id="angle-row">
+              <label for="angle">渐变角度</label>
+              <input type="range" id="angle" min="0" max="360" step="5" value="135" />
+              <output id="angle-out">135°</output>
+            </div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-layout">
+            <h3 id="h-layout">布局与质感</h3>
+            <div class="seg wrap" id="aspect-seg" role="group" style="margin-bottom:.6rem">
+              <button type="button" data-aspect="auto" class="on">自适应</button>
+              <button type="button" data-aspect="4:3">4:3</button>
+              <button type="button" data-aspect="3:2">3:2</button>
+              <button type="button" data-aspect="16:9">16:9</button>
+              <button type="button" data-aspect="1:1">1:1</button>
+              <button type="button" data-aspect="4:5">4:5</button>
+            </div>
+            <div class="slider-row">
+              <label for="padding">留白</label>
+              <input type="range" id="padding" min="0" max="160" step="2" value="72" />
+              <output id="padding-out">72</output>
+            </div>
+            <div class="slider-row">
+              <label for="radius">圆角</label>
+              <input type="range" id="radius" min="0" max="48" step="1" value="20" />
+              <output id="radius-out">20</output>
+            </div>
+            <div class="slider-row">
+              <label for="shadow">阴影</label>
+              <input type="range" id="shadow" min="0" max="100" step="1" value="50" />
+              <output id="shadow-out">50</output>
+            </div>
+            <div class="slider-row">
+              <label for="width-ratio">截图占比</label>
+              <input type="range" id="width-ratio" min="55" max="100" step="1" value="100" />
+              <output id="width-ratio-out">100%</output>
+            </div>
+            <div class="switch-row">
+              <span class="lbl"><span>浏览器窗口框</span><span class="hint">给截图加一条 macOS 风格标题栏</span></span>
+              <label class="switch"><input type="checkbox" id="chrome-toggle" aria-label="Browser window frame" /></label>
+            </div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-title">
+            <h3 id="h-title">标题文字</h3>
+            <div class="text-field">
+              <label for="cap-title">主标题（可选）</label>
+              <input type="text" id="cap-title" placeholder="例如：新版本上线啦" maxlength="60" />
+            </div>
+            <div class="text-field">
+              <label for="cap-sub">副标题（可选）</label>
+              <input type="text" id="cap-sub" placeholder="例如：三分钟看懂这次更新" maxlength="80" />
+            </div>
+            <div class="slider-row">
+              <label for="cap-size">字号</label>
+              <input type="range" id="cap-size" min="24" max="72" step="2" value="44" />
+              <output id="cap-size-out">44</output>
+            </div>
+          </section>
+        </div>
+
+        <!-- ======== stage ======== -->
+        <section class="panel stage" aria-labelledby="h-stage">
+          <div class="stage-head">
+            <strong id="h-stage">预览</strong>
+            <span class="fname" id="file-name"></span>
+            <span class="spacer"></span>
+            <button type="button" class="mini-btn hidden" id="replace-btn">更换图片</button>
+            <button type="button" class="mini-btn hidden" id="remove-btn">移除</button>
+          </div>
+
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload screenshot">
+            <div class="dz-icon">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15.5l-4.8-4.8L7 20"/></svg>
+            </div>
+            <h2>把截图拖到这里</h2>
+            <p>也可以点击选择文件，或按 Ctrl / ⌘ + V 直接粘贴截图</p>
+            <div class="dz-actions">
+              <button type="button" class="btn primary" id="pick-btn">选择图片</button>
+              <button type="button" class="btn" id="sample-btn">试试示例图</button>
+            </div>
+          </div>
+
+          <div class="canvas-box hidden" id="canvas-box">
+            <canvas id="cv" width="1200" height="800"></canvas>
+          </div>
+
+          <div class="export-bar">
+            <select id="scale-sel" aria-label="Export scale">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="3" id="scale-3x">3× · PRO</option>
+            </select>
+            <button type="button" class="btn primary" id="download-btn" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+              <span>下载 PNG</span>
+            </button>
+            <button type="button" class="btn" id="copy-btn" disabled>复制图片</button>
+          </div>
+          <p class="export-meta" id="export-meta">导入截图后，这里会显示导出尺寸。所有处理都在你的浏览器本地完成，图片不会上传。</p>
+        </section>
+      </div>
+
+      <div class="guide-collapse-wrapper collapsed" id="guide-wrap">
+        <article class="guide-article">
+          <h2 id="h-how">三步做出一张好看的截图配图</h2>
+          <ol class="steps">
+            <li><span class="n">1</span><div><b>导入截图</b><span>拖拽、点击选择，或直接粘贴剪贴板里的截图，手机截图和电脑截图都支持。</span></div></li>
+            <li><span class="n">2</span><div><b>挑个模板，再微调</b><span>一键套用配色模板，再按需要调整留白、圆角、阴影，或者加一句标题。</span></div></li>
+            <li><span class="n">3</span><div><b>导出高清 PNG</b><span>最高 3 倍分辨率导出，发小红书、公众号、X 或产品页都清晰锐利。</span></div></li>
+          </ol>
+          <h2 id="h-faq">常见问题</h2>
+          <details class="faq" open>
+            <summary>我的截图会被上传到服务器吗？</summary>
+            <p>不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。</p>
+          </details>
+          <details class="faq">
+            <summary>免费版和 Pro 有什么区别？</summary>
+            <p>免费版包含全部基础功能与 6 套模板；Pro 解锁全部模板、Mesh 光晕背景与 3 倍高清导出，一次买断，没有订阅。</p>
+          </details>
+          <details class="faq">
+            <summary>导出的图片是什么规格？</summary>
+            <p>PNG 格式，基准宽度 1200px，可选 1× / 2× / 3× 导出。画布比例可自适应原图，也可固定为 4:3、16:9、1:1 等常用比例。</p>
+          </details>
+          <details class="faq">
+            <summary>手机上能用吗？</summary>
+            <p>可以。页面针对手机触屏做了适配，在相册里选好截图即可美化，导出后直接保存到相册或分享。</p>
+          </details>
+          <p>☕ 赞助位：觉得好用？请作者喝杯咖啡（即将上线）</p>
+        </article>
+        <div class="guide-collapse-overlay"></div>
+        <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">展开技术科普与常见问题</span><span class="toggle-icon">▾</span></button>
+      </div>
+      </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="footer-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">
+          &copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。
+        </div>
+      </div>
+    </div>
+  </footer>
+  </main>
+
+    <div id="drop-overlay"><span>松开鼠标，放入截图</span></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="file-input" accept="image/*" class="hidden" />
+
+    <dialog id="pro-dialog" aria-labelledby="pro-h">
+      <h2 id="pro-h">解锁 Shotframe Pro</h2>
+      <p>一次买断，解锁全部高级功能，本设备即刻生效：</p>
+      <ul>
+        <li>全部 10 套配色模板与渐变（含 Mesh 光晕背景）</li>
+        <li>3× 超清导出（3600px 宽）</li>
+        <li>后续新增模板免费更新</li>
+      </ul>
+      <p>在 BOOTH / Gumroad / 小红书店铺购买后，你会收到一条带专属参数的链接（形如 ?pro=1），打开即自动解锁；也可以在下方输入订单里附带的解锁码。</p>
+      <div class="code-row">
+        <input type="text" id="pro-code" placeholder="输入解锁码" autocomplete="off" />
+        <button type="button" class="btn gold" id="pro-apply">解锁</button>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="pro-close">先用免费版</button>
+      </div>
+    </dialog>
+
+  <script src="assets/js/common.js"></script>
+    <script>
+    (function () {
+      'use strict';
+
+      /* ================= strings (single language for this file) ================= */
+      var STR =       {
+        "brand_sub": "截图工坊 · Screenshot Beautifier",
+        "pro_btn": "解锁 Pro",
+        "pro_on": "Pro 已解锁",
+        "tpl_title": "一键模板",
+        "tpl_tag": "选个风格直接套",
+        "bg_title": "背景",
+        "bg_gradient": "渐变",
+        "bg_solid": "纯色",
+        "color_a": "起始色",
+        "color_b": "结束色",
+        "color_solid": "背景色",
+        "angle": "渐变角度",
+        "layout_title": "布局与质感",
+        "aspect_auto": "自适应",
+        "padding": "留白",
+        "radius": "圆角",
+        "shadow": "阴影",
+        "shot_width": "截图占比",
+        "chrome": "浏览器窗口框",
+        "chrome_hint": "给截图加一条 macOS 风格标题栏",
+        "caption_title": "标题文字",
+        "cap_title_label": "主标题（可选）",
+        "cap_sub_label": "副标题（可选）",
+        "cap_title_ph": "例如：新版本上线啦",
+        "cap_sub_ph": "例如：三分钟看懂这次更新",
+        "cap_size": "字号",
+        "stage_title": "预览",
+        "replace": "更换图片",
+        "remove": "移除",
+        "dz_title": "把截图拖到这里",
+        "dz_sub": "也可以点击选择文件，或按 Ctrl / ⌘ + V 直接粘贴截图",
+        "pick": "选择图片",
+        "sample": "试试示例图",
+        "download": "下载 PNG",
+        "copy": "复制图片",
+        "export_meta_empty": "导入截图后，这里会显示导出尺寸。所有处理都在你的浏览器本地完成，图片不会上传。",
+        "drop_now": "松开鼠标，放入截图",
+        "how_title": "三步做出一张好看的截图配图",
+        "step1_t": "导入截图",
+        "step1_d": "拖拽、点击选择，或直接粘贴剪贴板里的截图，手机截图和电脑截图都支持。",
+        "step2_t": "挑个模板，再微调",
+        "step2_d": "一键套用配色模板，再按需要调整留白、圆角、阴影，或者加一句标题。",
+        "step3_t": "导出高清 PNG",
+        "step3_d": "最高 3 倍分辨率导出，发小红书、公众号、X 或产品页都清晰锐利。",
+        "faq_title": "常见问题",
+        "faq1_q": "我的截图会被上传到服务器吗？",
+        "faq1_a": "不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。",
+        "faq2_q": "免费版和 Pro 有什么区别？",
+        "faq2_a": "免费版包含全部基础功能与 6 套模板；Pro 解锁全部模板、Mesh 光晕背景与 3 倍高清导出，一次买断，没有订阅。",
+        "faq3_q": "导出的图片是什么规格？",
+        "faq3_a": "PNG 格式，基准宽度 1200px，可选 1× / 2× / 3× 导出。画布比例可自适应原图，也可固定为 4:3、16:9、1:1 等常用比例。",
+        "faq4_q": "手机上能用吗？",
+        "faq4_a": "可以。页面针对手机触屏做了适配，在相册里选好截图即可美化，导出后直接保存到相册或分享。",
+        "footer_note": "Shotframe 截图工坊 — 单文件、零后端、纯本地处理的截图美化工具。",
+        "sponsor": "☕ 赞助位：觉得好用？请作者喝杯咖啡（即将上线）",
+        "pro_title": "解锁 Shotframe Pro",
+        "pro_desc": "一次买断，解锁全部高级功能，本设备即刻生效：",
+        "pro_f1": "全部 10 套配色模板与渐变（含 Mesh 光晕背景）",
+        "pro_f2": "3× 超清导出（3600px 宽）",
+        "pro_f3": "后续新增模板免费更新",
+        "pro_how": "在 BOOTH / Gumroad / 小红书店铺购买后，你会收到一条带专属参数的链接（形如 ?pro=1），打开即自动解锁；也可以在下方输入订单里附带的解锁码。",
+        "pro_code_ph": "输入解锁码",
+        "pro_apply": "解锁",
+        "pro_close": "先用免费版",
+        "tpl_names": [
+          "日落暖阳",
+          "海洋气泡",
+          "薄荷清晨",
+          "樱花粉雾",
+          "石墨极简",
+          "纸白留白",
+          "极光光晕",
+          "午夜霓虹",
+          "柠檬汽水",
+          "葡萄汽水"
+        ],
+        "toast_loaded": "截图已导入，挑个模板试试吧",
+        "toast_need_img": "先导入一张截图",
+        "toast_copied": "图片已复制，去粘贴吧",
+        "toast_copy_fail": "复制失败，请改用下载 PNG",
+        "toast_pro_ok": "Pro 已解锁，全部功能开放",
+        "toast_pro_bad": "解锁码不正确，请检查订单信息",
+        "toast_pro_need": "这是 Pro 功能，解锁后即可使用",
+        "toast_sample": "已载入示例截图",
+        "toast_bad_file": "这不是图片文件，换一张试试",
+        "toast_removed": "已移除截图",
+        "meta_size": "导出尺寸 {w} × {h}px · PNG · 所有处理均在本地完成",
+        "sample_title": "我的待办清单",
+        "sample_sub": "今天也要元气满满",
+        "guide_show": "展开技术科普与常见问题",
+        "guide_hide": "收起技术科普与常见问题"
+      };
+      function t(key) { return STR[key] !== undefined ? STR[key] : key; }
+
+      /* ================= state ================= */
+      var BASE_W = 1200;
+      var S = {
+        img: null, fileName: '',
+        bgType: 'gradient', gradA: '#ff9966', gradB: '#ff5e62', solid: '#f5f1ea', angle: 135,
+        meshA: '#7b5cff', meshB: '#ff5e9c', meshC: '#2dd4ff',
+        aspect: 'auto', padding: 72, radius: 20, shadow: 50, widthRatio: 100,
+        chrome: false, title: '', subtitle: '', capSize: 44,
+        scale: 2, tplIndex: 0
+      };
+      var pro = false;
+      try { pro = new URLSearchParams(location.search).get('pro') === '1'; } catch (e) {}
+
+      /* ================= data ================= */
+      var GRADIENTS = [
+        { a: '#ff9966', b: '#ff5e62' }, { a: '#36d1dc', b: '#5b86e5' },
+        { a: '#a1ffce', b: '#faffd1' }, { a: '#ffdee9', b: '#b5fffc' },
+        { a: '#f7971e', b: '#ffd200' }, { a: '#23252a', b: '#3a3d44' },
+        { a: '#da22ff', b: '#9733ee', pro: true }, { a: '#0f2027', b: '#2c5364', pro: true },
+        { a: '#11998e', b: '#38ef7d', pro: true }, { a: '#fc4a1a', b: '#f7b733', pro: true }
+      ];
+      var TEMPLATES = [
+        { bg: 'gradient', a: '#ff9966', b: '#ff5e62', angle: 135, pad: 72, rad: 20, sh: 50, chrome: false },
+        { bg: 'gradient', a: '#36d1dc', b: '#5b86e5', angle: 120, pad: 80, rad: 24, sh: 55, chrome: false },
+        { bg: 'gradient', a: '#a1ffce', b: '#faffd1', angle: 160, pad: 64, rad: 18, sh: 35, chrome: false },
+        { bg: 'gradient', a: '#ffdee9', b: '#b5fffc', angle: 135, pad: 76, rad: 28, sh: 40, chrome: false },
+        { bg: 'solid', solid: '#23252a', pad: 84, rad: 16, sh: 70, chrome: false },
+        { bg: 'solid', solid: '#f5f1ea', pad: 96, rad: 12, sh: 28, chrome: false },
+        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false, pro: true },
+        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true, pro: true },
+        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false, pro: true },
+        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false, pro: true }
+      ];
+
+      /* ================= helpers ================= */
+      function $(id) { return document.getElementById(id); }
+      function hexRgb(hex) {
+        var h = hex.replace('#', '');
+        return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
+      }
+      function luminance(hex) {
+        var c = hexRgb(hex);
+        return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+      }
+      function bgLuminance() {
+        if (S.bgType === 'solid') return luminance(S.solid);
+        if (S.bgType === 'mesh') return (luminance(S.meshA) + luminance(S.meshB) + luminance(S.meshC)) / 3;
+        return (luminance(S.gradA) + luminance(S.gradB)) / 2;
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+      function roundRect(ctx, x, y, w, h, r) {
+        r = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
+        ctx.closePath();
+      }
+
+      /* ================= rendering ================= */
+      function layout() {
+        var W = BASE_W, pad = S.padding;
+        var titleH = 0;
+        if (S.title || S.subtitle) {
+          titleH = (S.title ? S.capSize * 1.35 : 0) + (S.subtitle ? S.capSize * 0.62 * 1.5 : 0) + pad * 0.55;
+        }
+        var availW = W - pad * 2;
+        var imgDispW = availW * (S.widthRatio / 100);
+        var imgDispH = S.img ? imgDispW * (S.img.naturalHeight / S.img.naturalWidth) : imgDispW * 0.62;
+        var barH = S.chrome ? 46 : 0;
+        var frameH = imgDispH + barH;
+        var H;
+        if (S.aspect === 'auto') {
+          H = pad + titleH + frameH + pad;
+        } else {
+          var p = S.aspect.split(':');
+          H = W * (parseFloat(p[1]) / parseFloat(p[0]));
+          var availH = H - pad * 2 - titleH;
+          if (frameH > availH) {
+            var k = availH / frameH;
+            frameH = availH; imgDispH = frameH - barH; imgDispW = imgDispW * k;
+          }
+        }
+        return { W: W, H: Math.round(H), pad: pad, titleH: titleH, imgW: imgDispW, imgH: imgDispH, barH: barH, frameH: frameH };
+      }
+
+      function paintBackground(ctx, W, H) {
+        if (S.bgType === 'solid') {
+          ctx.fillStyle = S.solid; ctx.fillRect(0, 0, W, H); return;
+        }
+        if (S.bgType === 'mesh') {
+          ctx.fillStyle = S.meshA; ctx.fillRect(0, 0, W, H);
+          var blobs = [
+            [S.meshB, W * 0.88, H * 0.1, W * 0.62],
+            [S.meshC, W * 0.08, H * 0.92, W * 0.58],
+            [S.meshA, W * 0.55, H * 0.6, W * 0.4]
+          ];
+          blobs.forEach(function (b) {
+            var g = ctx.createRadialGradient(b[1], b[2], 0, b[1], b[2], b[3]);
+            g.addColorStop(0, b[0]); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.globalAlpha = 0.85; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+          });
+          return;
+        }
+        var rad = (S.angle - 90) * Math.PI / 180;
+        var cx = W / 2, cy = H / 2, len = Math.sqrt(W * W + H * H) / 2;
+        var g2 = ctx.createLinearGradient(cx - Math.cos(rad) * len, cy - Math.sin(rad) * len, cx + Math.cos(rad) * len, cy + Math.sin(rad) * len);
+        g2.addColorStop(0, S.gradA); g2.addColorStop(1, S.gradB);
+        ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      }
+
+      function render(target, scaleFactor) {
+        scaleFactor = scaleFactor || 1;
+        var L = layout();
+        var cv = target || $('cv');
+        cv.width = Math.round(L.W * scaleFactor);
+        cv.height = Math.round(L.H * scaleFactor);
+        var ctx = cv.getContext('2d');
+        ctx.setTransform(scaleFactor, 0, 0, scaleFactor, 0, 0);
+        paintBackground(ctx, L.W, L.H);
+
+        var dark = bgLuminance() < 0.55;
+        /* caption */
+        if (S.title || S.subtitle) {
+          ctx.textAlign = 'center';
+          var y = L.pad + (S.title ? S.capSize : 0);
+          if (S.title) {
+            ctx.fillStyle = dark ? '#ffffff' : '#191914';
+            ctx.font = '700 ' + S.capSize + 'px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+            ctx.fillText(S.title, L.W / 2, y);
+            y += S.capSize * 0.62 * 1.45;
+          } else { y = L.pad + S.capSize * 0.62; }
+          if (S.subtitle) {
+            ctx.fillStyle = dark ? 'rgba(255,255,255,.78)' : 'rgba(25,25,20,.62)';
+            ctx.font = '500 ' + Math.round(S.capSize * 0.62) + 'px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+            ctx.fillText(S.subtitle, L.W / 2, y);
+          }
+        }
+
+        if (!S.img) return L;
+        var fx = (L.W - L.imgW) / 2;
+        var fy = L.pad + L.titleH + (S.aspect === 'auto' ? 0 : (L.H - L.pad * 2 - L.titleH - L.frameH) / 2);
+
+        /* shadow pass */
+        if (S.shadow > 0) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(15,15,25,' + (0.14 + S.shadow / 100 * 0.4) + ')';
+          ctx.shadowBlur = S.shadow * 1.1;
+          ctx.shadowOffsetY = S.shadow * 0.38;
+          roundRect(ctx, fx, fy, L.imgW, L.frameH, S.radius);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+        }
+        /* frame */
+        ctx.save();
+        roundRect(ctx, fx, fy, L.imgW, L.frameH, S.radius);
+        ctx.clip();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(fx, fy, L.imgW, L.frameH);
+        if (S.chrome) {
+          var darkBar = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          ctx.fillStyle = darkBar ? '#2b2b28' : '#ececea';
+          ctx.fillRect(fx, fy, L.imgW, L.barH);
+          var dots = ['#ff5f57', '#febc2e', '#28c840'];
+          for (var i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.arc(fx + 22 + i * 26, fy + L.barH / 2, 7, 0, Math.PI * 2);
+            ctx.fillStyle = dots[i]; ctx.fill();
+          }
+          ctx.fillStyle = darkBar ? '#3a3a36' : '#ffffff';
+          roundRect(ctx, fx + L.imgW * 0.24, fy + 11, L.imgW * 0.52, L.barH - 22, 8);
+          ctx.fill();
+        }
+        ctx.drawImage(S.img, fx, fy + L.barH, L.imgW, L.imgH);
+        ctx.restore();
+        return L;
+      }
+
+      var renderQueued = false;
+      function scheduleRender() {
+        if (renderQueued) return;
+        renderQueued = true;
+        requestAnimationFrame(function () { renderQueued = false; render(); updateMeta(); });
+      }
+      function updateMeta() {
+        var el = $('export-meta');
+        if (!S.img) { el.textContent = t('export_meta_empty'); return; }
+        var L = layout();
+        el.textContent = t('meta_size')
+          .replace('{w}', Math.round(L.W * S.scale))
+          .replace('{h}', Math.round(L.H * S.scale));
+      }
+
+      /* ================= templates & swatches ================= */
+      function tplSwatch(tp) {
+        if (tp.bg === 'solid') return 'background:' + tp.solid;
+        if (tp.bg === 'mesh') return 'background:radial-gradient(circle at 85% 15%,' + tp.b + ',transparent 60%),radial-gradient(circle at 10% 90%,' + tp.c + ',transparent 60%),' + tp.a;
+        return 'background:linear-gradient(' + (tp.angle || 135) + 'deg,' + tp.a + ',' + tp.b + ')';
+      }
+      function buildTemplates() {
+        var grid = $('tpl-grid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach(function (tp, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'tpl' + (S.tplIndex === i ? ' on' : '');
+          b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span>' +
+            '<span class="nm"></span>' +
+            (tp.pro && !pro ? '<span class="lock">PRO</span>' : '');
+          b.querySelector('.nm').textContent = t('tpl_names')[i];
+          b.addEventListener('click', function () {
+            if (tp.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            applyTemplate(i);
+          });
+          grid.appendChild(b);
+        });
+      }
+      function applyTemplate(i) {
+        var tp = TEMPLATES[i];
+        S.tplIndex = i;
+        S.bgType = tp.bg;
+        if (tp.bg === 'gradient') { S.gradA = tp.a; S.gradB = tp.b; S.angle = tp.angle || 135; }
+        if (tp.bg === 'solid') { S.solid = tp.solid; }
+        if (tp.bg === 'mesh') { S.meshA = tp.a; S.meshB = tp.b; S.meshC = tp.c; }
+        S.padding = tp.pad; S.radius = tp.rad; S.shadow = tp.sh; S.chrome = !!tp.chrome;
+        syncControls();
+        scheduleRender();
+      }
+      function buildSwatches() {
+        var grid = $('sw-grid');
+        grid.innerHTML = '';
+        GRADIENTS.forEach(function (g, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'swatch';
+          b.style.background = 'linear-gradient(135deg,' + g.a + ',' + g.b + ')';
+          b.setAttribute('aria-label', 'gradient ' + (i + 1));
+          if (g.pro && !pro) b.innerHTML = '<span class="lock">PRO</span>';
+          b.addEventListener('click', function () {
+            if (g.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            S.bgType = 'gradient'; S.gradA = g.a; S.gradB = g.b; S.tplIndex = -1;
+            syncControls(); scheduleRender();
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      /* ================= controls sync ================= */
+      function syncControls() {
+        $('color-a').value = S.gradA;
+        $('color-b').value = S.gradB;
+        $('color-solid').value = S.solid;
+        $('angle').value = S.angle; $('angle-out').textContent = S.angle + '°';
+        $('padding').value = S.padding; $('padding-out').textContent = S.padding;
+        $('radius').value = S.radius; $('radius-out').textContent = S.radius;
+        $('shadow').value = S.shadow; $('shadow-out').textContent = S.shadow;
+        $('width-ratio').value = S.widthRatio; $('width-ratio-out').textContent = S.widthRatio + '%';
+        $('chrome-toggle').checked = S.chrome;
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-bgt') === S.bgType);
+        });
+        $('solid-field').classList.toggle('hidden', S.bgType !== 'solid');
+        $('angle-row').classList.toggle('hidden', S.bgType !== 'gradient');
+        buildTemplates();
+        buildSwatches();
+      }
+
+      /* ================= image loading ================= */
+      function setImage(img, name) {
+        S.img = img; S.fileName = name || '';
+        $('file-name').textContent = name || '';
+        $('dropzone').classList.add('hidden');
+        $('canvas-box').classList.remove('hidden');
+        $('replace-btn').classList.remove('hidden');
+        $('remove-btn').classList.remove('hidden');
+        $('download-btn').disabled = false;
+        $('copy-btn').disabled = false;
+        scheduleRender();
+      }
+      function clearImage() {
+        S.img = null; S.fileName = '';
+        $('file-name').textContent = '';
+        $('dropzone').classList.remove('hidden');
+        $('canvas-box').classList.add('hidden');
+        $('replace-btn').classList.add('hidden');
+        $('remove-btn').classList.add('hidden');
+        $('download-btn').disabled = true;
+        $('copy-btn').disabled = true;
+        updateMeta();
+      }
+      function loadFile(file) {
+        if (!file || !/^image\//.test(file.type || '')) { toast(t('toast_bad_file')); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () { setImage(img, file.name); toast(t('toast_loaded')); };
+        img.onerror = function () { toast(t('toast_bad_file')); };
+        img.src = url;
+      }
+
+      /* sample screenshot drawn programmatically (a to-do app mock) */
+      function sampleDataURL() {
+        var c = document.createElement('canvas');
+        c.width = 1170; c.height = 760;
+        drawSample(c.getContext('2d'));
+        return c.toDataURL('image/png');
+      }
+      function makeSample() {
+        var img = new Image();
+        img.onload = function () { setImage(img, 'sample-todo.png'); toast(t('toast_sample')); };
+        img.src = sampleDataURL();
+      }
+
+      /* ================= export ================= */
+      function exportCanvas() {
+        var off = document.createElement('canvas');
+        render(off, S.scale);
+        return off;
+      }
+      function doDownload() {
+        if (!S.img) { toast(t('toast_need_img')); return; }
+        exportCanvas().toBlob(function (blob) {
+          var a = document.createElement('a');
+          var base = (S.fileName || 'screenshot').replace(/\.[^.]+$/, '');
+          a.href = URL.createObjectURL(blob);
+          a.download = base + '-shotframe@' + S.scale + 'x.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        }, 'image/png');
+      }
+      function doCopy() {
+        if (!S.img) { toast(t('toast_need_img')); return; }
+        try {
+          exportCanvas().toBlob(function (blob) {
+            var item = {};
+            item['image/png'] = blob;
+            navigator.clipboard.write([new ClipboardItem(item)]).then(
+              function () { toast(t('toast_copied')); },
+              function () { toast(t('toast_copy_fail')); }
+            );
+          }, 'image/png');
+        } catch (e) { toast(t('toast_copy_fail')); }
+      }
+
+      /* ================= pro ================= */
+      var dlg = $('pro-dialog');
+      function openPro() { if (pro) { toast(t('pro_on')); return; } if (dlg.showModal) dlg.showModal(); }
+      function setPro() {
+        pro = true;
+        $('pro-open').classList.add('unlocked');
+        $('pro-open').querySelector('span').textContent = t('pro_on');
+        $('scale-3x').textContent = '3×';
+        buildTemplates(); buildSwatches();
+      }
+
+      /* ================= events ================= */
+      function bind() {
+
+        var fi = $('file-input');
+        $('pick-btn').addEventListener('click', function (e) { e.stopPropagation(); fi.click(); });
+        $('replace-btn').addEventListener('click', function () { fi.click(); });
+        $('dropzone').addEventListener('click', function () { fi.click(); });
+        $('dropzone').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
+        fi.addEventListener('change', function () { if (fi.files[0]) loadFile(fi.files[0]); fi.value = ''; });
+        $('sample-btn').addEventListener('click', function (e) { e.stopPropagation(); makeSample(); });
+        $('remove-btn').addEventListener('click', function () { clearImage(); toast(t('toast_removed')); });
+
+        var dragDepth = 0;
+        window.addEventListener('dragenter', function (e) { e.preventDefault(); dragDepth++; $('drop-overlay').classList.add('show'); });
+        window.addEventListener('dragleave', function (e) { dragDepth--; if (dragDepth <= 0) { dragDepth = 0; $('drop-overlay').classList.remove('show'); } });
+        window.addEventListener('dragover', function (e) { e.preventDefault(); });
+        window.addEventListener('drop', function (e) {
+          e.preventDefault(); dragDepth = 0; $('drop-overlay').classList.remove('show');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+        });
+        window.addEventListener('paste', function (e) {
+          var items = (e.clipboardData || {}).items || [];
+          for (var i = 0; i < items.length; i++) {
+            if (/^image\//.test(items[i].type)) { loadFile(items[i].getAsFile()); break; }
+          }
+        });
+
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var v = b.getAttribute('data-bgt');
+            if (v === 'mesh' && !pro) { openPro(); toast(t('toast_pro_need')); return; }
+            S.bgType = v; S.tplIndex = -1; syncControls(); scheduleRender();
+          });
+        });
+        $('color-a').addEventListener('input', function () { S.gradA = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+        $('color-b').addEventListener('input', function () { S.gradB = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+        $('color-solid').addEventListener('input', function () { S.solid = this.value; S.bgType = 'solid'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+
+        function slider(id, out, fn, fmt) {
+          $(id).addEventListener('input', function () {
+            fn(parseFloat(this.value));
+            $(out).textContent = fmt ? fmt(this.value) : this.value;
+            scheduleRender();
+          });
+        }
+        slider('angle', 'angle-out', function (v) { S.angle = v; }, function (v) { return v + '°'; });
+        slider('padding', 'padding-out', function (v) { S.padding = v; S.tplIndex = -1; });
+        slider('radius', 'radius-out', function (v) { S.radius = v; });
+        slider('shadow', 'shadow-out', function (v) { S.shadow = v; });
+        slider('width-ratio', 'width-ratio-out', function (v) { S.widthRatio = v; }, function (v) { return v + '%'; });
+        slider('cap-size', 'cap-size-out', function (v) { S.capSize = v; });
+
+        document.querySelectorAll('#aspect-seg button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            S.aspect = b.getAttribute('data-aspect');
+            document.querySelectorAll('#aspect-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            scheduleRender();
+          });
+        });
+        $('chrome-toggle').addEventListener('change', function () { S.chrome = this.checked; scheduleRender(); });
+        $('cap-title').addEventListener('input', function () { S.title = this.value; scheduleRender(); });
+        $('cap-sub').addEventListener('input', function () { S.subtitle = this.value; scheduleRender(); });
+
+        $('scale-sel').addEventListener('change', function () {
+          var v = parseInt(this.value, 10);
+          if (v === 3 && !pro) { this.value = String(S.scale); openPro(); toast(t('toast_pro_need')); return; }
+          S.scale = v; updateMeta();
+        });
+        $('download-btn').addEventListener('click', doDownload);
+        $('copy-btn').addEventListener('click', doCopy);
+
+        $('pro-open').addEventListener('click', openPro);
+
+        var gw = $('guide-wrap');
+        var gt = $('guide-toggle');
+        if (gw && gt) {
+          gt.addEventListener('click', function () {
+            var collapsed = gw.classList.toggle('collapsed');
+            gt.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            gt.querySelector('.gt-label').textContent = collapsed ? t('guide_show') : t('guide_hide');
+          });
+        }
+        $('pro-close').addEventListener('click', function () { dlg.close(); });
+        $('pro-apply').addEventListener('click', function () {
+          var code = $('pro-code').value.trim().toUpperCase();
+          if (code === 'PRO2026' || code === 'SHOTFRAME') {
+            setPro(); dlg.close(); toast(t('toast_pro_ok'));
+          } else { toast(t('toast_pro_bad')); }
+        });
+      }
+      function syncSegOnly() {
+        document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-bgt') === S.bgType);
+        });
+        $('solid-field').classList.toggle('hidden', S.bgType !== 'solid');
+        $('angle-row').classList.toggle('hidden', S.bgType !== 'gradient');
+      }
+      function drawSample(x) {
+        x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1170, 760);
+        x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, 330, 760);
+        x.fillStyle = '#1d1d1a'; x.font = '700 34px sans-serif';
+        x.fillText('✓ Donezo', 36, 64);
+        var items = [['#e8501e', '工作'], ['#2f9e6e', '生活'], ['#3a6fd8', '学习'], ['#b8860b', '灵感']];
+        items.forEach(function (it, i) {
+          x.fillStyle = it[0]; x.beginPath(); x.arc(52, 130 + i * 62, 9, 0, Math.PI * 2); x.fill();
+          x.fillStyle = '#3c3c38'; x.font = '500 26px sans-serif'; x.fillText(it[1], 78, 139 + i * 62);
+        });
+        x.fillStyle = '#1d1d1a'; x.font = '700 40px sans-serif';
+        x.fillText(t('sample_title'), 380, 78);
+        x.fillStyle = '#8a8a83'; x.font = '400 25px sans-serif';
+        x.fillText(t('sample_sub'), 380, 122);
+        var rows = [['回复客户邮件确认排期', true], ['整理本周会议纪要', true], ['健身房 · 背部训练 40 分钟', false], ['给新页面写第一版文案', false], ['预订周五去杭州的高铁票', false], ['读完《纳瓦尔宝典》第 3 章', false]];
+        rows.forEach(function (r, i) {
+          var y = 168 + i * 92;
+          x.strokeStyle = '#e4e2db'; x.lineWidth = 2;
+          x.beginPath(); x.moveTo(380, y + 58); x.lineTo(1120, y + 58); x.stroke();
+          x.strokeStyle = r[1] ? '#2f9e6e' : '#c9c7bf'; x.lineWidth = 3;
+          roundRect(x, 384, y + 6, 34, 34, 9); x.stroke();
+          if (r[1]) {
+            x.strokeStyle = '#2f9e6e'; x.lineWidth = 4; x.lineCap = 'round';
+            x.beginPath(); x.moveTo(392, y + 23); x.lineTo(399, y + 31); x.lineTo(411, y + 14); x.stroke();
+          }
+          x.fillStyle = r[1] ? '#a5a59c' : '#2b2b28'; x.font = '500 28px sans-serif';
+          x.fillText(r[0], 442, y + 33);
+          if (r[1]) { x.fillRect(442, y + 24, x.measureText(r[0]).width, 2); }
+        });
+      }
+
+      /* ================= init ================= */
+      bind();
+      buildTemplates();
+      buildSwatches();
+      syncControls();
+      if (pro) setPro();
+      render();
+    })();
+    </script>  </body>
+</html>
