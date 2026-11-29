@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fullscreen Giant Text Sign (GiantSign) — Big Screen Banner & Prompter | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side Fullscreen Giant Text Sign generator (GiantSign). Turn any phone, tablet, laptop, or TV into a bold, auto-fitting digital sign. Features Markdown styling, multi-page slide loops, countdown timers, and offline QR codes. 100% private, sign data lives in the URL hash (#) with zero server uploads.">
+  <meta name="keywords" content="giant text sign,fullscreen banner,big screen text,prompter,welcome sign,stall banner,slideshow sign,countdown sign,offline qr,GiantSign">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/dazi">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/dazi">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/dazi">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/dazi">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 960px; margin: 0; }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); transition: all 0.3s ease; overflow: hidden; }
+    .guide-collapse-wrapper.collapsed { max-height: 280px; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 58px; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 90%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 16px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; position: relative; z-index: 10; }
+    .btn-guide-toggle:hover { background: #f0fdf4; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+
+
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --surface2:#F1EFE9; --ink:#141310; --ink2:#5A574E;
+  --line:#E3E0D6; --accent:var(--primary, #386641); --accent-ink:#FFFFFF; --yellow:#FFD400;
+  --radius:14px; --shadow:0 10px 30px rgba(20,19,16,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131311; --surface:#1D1D1A; --surface2:#262622; --ink:#F4F2EC; --ink2:#B3AFA2; --line:#35352F; --shadow:0 10px 30px rgba(0,0,0,.4); color-scheme: dark; }
+}
+button,[role="button"],select,summary,input,textarea{font:inherit}
+button,select,summary{min-height:44px}
+.tool a, .guide-article a { color: var(--accent, #FF4D1C); }
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.header-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1.12;font-weight:900;margin:0 0 10px;letter-spacing:-.01em}
+.hero h1 .hl{background:var(--yellow);padding:0 .18em;border-radius:6px;color:#141310;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:17px;color:var(--ink2);max-width:640px;margin:0}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin:22px 0 8px}
+.tool-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.tool-grid>*,.qr-grid>*,.foot-grid>*{min-width:0}
+@media(max-width:860px){.tool-grid{grid-template-columns:1fr}}
+label.flabel{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink2);margin:0 0 7px}
+textarea#inputText{width:100%;min-height:150px;resize:vertical;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:17px;line-height:1.55;background:var(--bg);color:var(--ink)}
+textarea#inputText:focus,select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hint{font-size:13px;color:var(--ink2);margin-top:7px}
+.hint code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:12.5px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-size:14px;font-weight:500}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:480px){.ctrl-row{grid-template-columns:1fr}}
+select,input[type="datetime-local"],input[type="number"],input[type="text"],input[type="tel"],input[type="email"]{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--surface);color:var(--ink2);cursor:pointer;font-weight:700;padding:0 6px;font-size:14px;min-height:44px}
+.seg button.on[data-theme-val="dark"]{background:#141310;color:#fff}
+.seg button.on[data-theme-val="light"]{background:#fff;color:#141310;box-shadow:inset 0 0 0 2px var(--ink)}
+.seg button.on[data-theme-val="brand"]{background:var(--yellow);color:#141310}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:0 20px;min-height:48px;font-weight:800;cursor:pointer;font-size:15.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:var(--surface2);color:var(--ink)}
+.btn-ghost:hover{background:var(--line)}
+.linkbox{margin-top:14px;display:none}
+.linkbox.show{display:block}
+.linkrow{display:flex;gap:8px}
+.linkrow input{flex:1;font-size:13.5px;min-width:0}
+.linkrow .btn{min-height:44px;padding:0 16px;white-space:nowrap}
+.preview-pane{display:flex;flex-direction:column}
+.preview-frame{flex:1;min-height:280px;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}
+.preview-frame.th-dark{background:#0B0B0A;color:#fff}
+.preview-frame.th-light{background:#FFFFFF;color:#111;border:1px solid var(--line)}
+.preview-frame.th-brand{background:var(--yellow);color:#141310}
+.preview-text{font-weight:900;line-height:1.18;word-break:normal;overflow-wrap:normal;width:100%;height:100%;display:block;position:relative;overflow:hidden}
+.fit-inner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.preview-text p,.stage-text p{margin:.08em 0}
+.preview-text .md-h1,.stage-text .md-h1{font-size:1.25em}
+.preview-text .md-h2,.stage-text .md-h2{font-size:1.08em}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;display:block}
+.dots i.on{opacity:1}
+.qr-panel{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.qr-grid{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+@media(max-width:700px){.qr-grid{grid-template-columns:1fr}}
+.qr-out{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;width:fit-content}
+.qr-out canvas{display:block;width:216px;height:216px}
+.qr-out .dl{display:inline-flex;margin-top:6px;font-size:14px;font-weight:700;min-height:44px;align-items:center}
+.qr-fields{display:grid;gap:10px;margin-top:10px}
+.qr-err{color:#C22;font-size:14px;min-height:20px}
+section.block{padding:38px 0 6px}
+section.block h2{font-size:clamp(23px,3.4vw,32px);font-weight:900;margin:0 0 8px}
+section.block .sub{color:var(--ink2);max-width:660px;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step .n{font-size:30px;font-weight:900;color:var(--accent);line-height:1}
+.step h3{margin:8px 0 5px;font-size:16.5px}
+.step p{margin:0;color:var(--ink2);font-size:14.5px}
+.guides{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.guides{grid-template-columns:1fr}}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.guide .tag{display:inline-block;background:var(--surface2);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.guide h3{margin:10px 0 7px;font-size:18.5px;line-height:1.35}
+.guide p{margin:0 0 9px;color:var(--ink2);font-size:14.5px}
+.guide .sample{background:#0B0B0A;color:#fff;border-radius:10px;padding:12px 14px;font-weight:900;font-size:17px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.guide .useit{margin-top:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:8px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--ink2);margin:0 0 14px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+.adslot{border:1.5px dashed var(--line);border-radius:14px;min-height:96px;display:grid;place-items:center;color:var(--ink2);font-size:13px;background:var(--surface);text-align:center;padding:10px}
+.sponsor{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:0 18px;min-height:44px;font-weight:700;text-decoration:none}
+#stage{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vmin;cursor:pointer;overflow:hidden}
+#stage.show{display:flex}
+#stage.th-dark{background:#0B0B0A;color:#fff}
+#stage.th-light{background:#FFFFFF;color:#111}
+#stage.th-brand{background:var(--yellow);color:#141310}
+.stage-text{font-weight:900;line-height:1.16;word-break:normal;overflow-wrap:normal;width:100%;height:100%;display:block;position:relative;overflow:hidden}
+#stageBar{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;gap:8px;align-items:center;background:rgba(20,19,16,.85);color:#fff;border-radius:999px;padding:6px;opacity:0;transition:opacity .25s;max-width:94vw;flex-wrap:wrap;justify-content:center;cursor:default}
+#stage.showbar #stageBar{opacity:1}
+#stageBar button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:700;font-size:14px}
+#stageBar button:hover{background:rgba(255,255,255,.28)}
+#stageDots{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+#stageDots i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.28;display:block}
+#stageDots i.on{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#141310;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14.5px;z-index:200;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../dazi" class="lang-switch-btn" title="Switch to Chinese">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="Local sandbox active: Files never leave your device">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 Tools Hub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>📢 Fullscreen Giant Text Sign (GiantSign)</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            Auto-Fit · URL-as-Sign · 100% Client-Side
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Turn any phone, tablet, or display into a giant visible sign instantly. Supports Markdown formatting, multi-page slides, live countdowns, and offline QR codes. Sign data is stored entirely in the URL hash (#) with zero server tracking.
+        </p>
+      </div>
+
+      <!-- Core Tool Zone -->
+      <div class="tool" id="tool">
+<div class="tool-grid">
+<div>
+<label class="flabel" data-i18n="lbl_text" for="inputText">Sign text</label>
+<textarea id="inputText"></textarea>
+<p class="hint" data-i18n-html="hint_md">Markdown works: <code>**bold**</code> <code>*italic*</code> <code># Heading</code>. Separate pages with <code>||</code> and insert a live timer with <code>{countdown}</code>.</p>
+<div class="examples" id="examples"><button class="chip" data-ex="0" type="button">✈️ Airport pickup</button><button class="chip" data-ex="1" type="button">💍 Wedding welcome</button><button class="chip" data-ex="2" type="button">🏷️ Today's special</button><button class="chip" data-ex="3" type="button">🚇 Metro meetup</button><button class="chip" data-ex="4" type="button">📋 Meeting agenda</button><button class="chip" data-ex="5" type="button">📶 Front-desk Wi-Fi</button></div>
+<div class="ctrl-row">
+<div>
+<label class="flabel" data-i18n="lbl_theme">Theme</label>
+<div class="seg" id="themeSeg">
+<button class="on" data-i18n="th_dark" data-theme-val="dark" type="button">White on black</button>
+<button data-i18n="th_light" data-theme-val="light" type="button">Black on white</button>
+<button data-i18n="th_brand" data-theme-val="brand" type="button">Black on yellow</button>
+</div>
+</div>
+<div>
+<label class="flabel" data-i18n="lbl_interval" for="intervalSel">Slide interval (multi-page)</label>
+<select id="intervalSel">
+<option data-i18n="iv_off" value="0">No auto-play</option>
+<option value="3">3 seconds</option>
+<option selected="" value="5">5 seconds</option>
+<option value="8">8 seconds</option>
+<option value="12">12 seconds</option>
+</select>
+</div>
+</div>
+<div class="ctrl-row">
+<div>
+<label class="flabel" data-i18n="lbl_cd" for="cdMode">Countdown</label>
+<select id="cdMode">
+<option data-i18n="cd_none" value="none">None</option>
+<option data-i18n="cd_until" value="until">Count down to a time</option>
+<option data-i18n="cd_timer" value="timer">Count down a duration</option>
+</select>
+</div>
+<div id="cdUntilWrap" style="display:none">
+<label class="flabel" data-i18n="lbl_until" for="cdUntil">Target time</label>
+<input id="cdUntil" type="datetime-local"/>
+</div>
+<div id="cdTimerWrap" style="display:none">
+<label class="flabel" data-i18n="lbl_mins" for="cdMins">Duration (minutes)</label>
+<input id="cdMins" max="9999" min="1" type="number" value="10"/>
+</div>
+</div>
+<div class="actions">
+<button class="btn btn-primary" data-i18n="btn_present" id="btnPresent" type="button">▶ Present full-screen</button>
+<button class="btn btn-ghost" data-i18n="btn_link" id="btnLink" type="button">Create share link</button>
+</div>
+<div class="linkbox" id="linkbox">
+<label class="flabel" data-i18n="lbl_link">Your sign link (everything lives after the #, never sent to a server)</label>
+<div class="linkrow">
+<input id="linkOut" readonly="" type="text"/>
+<button class="btn btn-primary" data-i18n="btn_copy" id="btnCopy" type="button">Copy</button>
+</div>
+</div>
+</div>
+<div class="preview-pane">
+<label class="flabel" data-i18n="lbl_preview">Live preview</label>
+<div class="preview-frame th-dark" id="previewFrame">
+<div class="preview-text" id="previewText"></div>
+<div class="dots" id="previewDots"></div>
+</div>
+<p class="hint" data-i18n="preview_hint">Type auto-scales to fill the screen, portrait or landscape.</p>
+</div>
+</div>
+<div class="qr-panel" id="qrtool">
+<label class="flabel" data-i18n="lbl_qr">QR code (generated locally in your browser, no server involved)</label>
+<div class="qr-grid">
+<div>
+<div class="seg" id="qrSeg" style="max-width:520px">
+<button class="on" data-i18n="qr_link" data-qr="link" type="button">Sign link</button>
+<button data-qr="wifi" type="button">Wi-Fi</button>
+<button data-i18n="qr_tel" data-qr="tel" type="button">Phone</button>
+<button data-i18n="qr_sms" data-qr="sms" type="button">SMS</button>
+<button data-i18n="qr_email" data-qr="email" type="button">Email</button>
+</div>
+<div class="qr-fields" id="qrFields"></div>
+<p class="qr-err" id="qrErr"></p>
+<div class="actions" style="margin-top:6px">
+<button class="btn btn-primary" data-i18n="btn_qr" id="btnQR" type="button">Generate QR code</button>
+</div>
+</div>
+<div class="qr-out">
+<canvas height="264" id="qrCanvas" width="264"></canvas>
+<a class="dl" data-i18n="qr_dl" download="giantsign-qr.png" href="#" id="qrDownload">Download PNG</a>
+</div>
+</div>
+</div>
+</div>
+
+      <!-- Guides & FAQs (Collapsible) -->
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <section class="block" id="how">
+<h2 data-i18n="how_h">Three steps and your sign is up</h2>
+<p class="sub" data-i18n="how_sub">No design skills, no printing, no waiting for delivery.</p>
+<div class="steps" id="steps"><div class="step"><div class="n">1</div><h3>Write one line</h3><p>Type what the sign should say in the editor, pick a theme, and watch the live preview.</p></div><div class="step"><div class="n">2</div><h3>Get a link or QR code</h3><p>One click encodes the whole sign into a link's # fragment — or generate a QR code to print or post on site.</p></div><div class="step"><div class="n">3</div><h3>Open it anywhere</h3><p>Send the link to a TV, tablet or any phone. It opens as giant full-screen text that auto-fits and auto-plays pages.</p></div></div>
+</section>
+<section class="block" id="guides">
+<h2 data-i18n="guides_h">Scenario guides</h2>
+<p class="sub" data-i18n="guides_sub">Six everyday uses for a giant sign — what to write, how to place it, what to avoid. Hit the button in any guide and its sample loads into the editor above.</p>
+<div class="guides" id="guideGrid"><article class="guide"><span class="tag">Pickup</span><h3>Airport pickup signs: get spotted in the arrivals crowd</h3><p>Arrivals halls are chaos. Keep line one to just the name, made biggest with #. Line two: the flight number, so the right person knows it's them. If the flight is delayed, add the meeting point — it beats typing back and forth while holding a phone up.</p><p>Tips: white-on-black at full brightness reads furthest. Send the link to a travel companion in advance so whoever has battery becomes the sign. Landscape grip, screen set to never sleep.</p><div class="sample"># Xiaoyu Chen
+Flight ZH9132 · Waiting at Arrivals</div><button class="btn btn-ghost useit" data-guide-ex="0" type="button">Use this sample</button></article><article class="guide"><span class="tag">Wedding</span><h3>Wedding welcome signs: skip the printed foam board</h3><p>A tablet or TV at the entrance makes a perfectly elegant welcome sign. Names as the headline, then a second page rotating reception time and seating directions — no queue of guests asking staff. Table plan changed at the last minute? Edit the link and reopen it; print can't do that.</p><p>Tips: black-on-white or black-on-yellow looks best in photos. Set the slide interval to 8 seconds or more so guests can actually read the seating info.</p><div class="sample"># Li Xiang &amp; Zhou Ning
+Just Married</div><button class="btn btn-ghost useit" data-guide-ex="1" type="button">Use this sample</button></article><article class="guide"><span class="tag">Meetings</span><h3>Meeting agenda signs: put the agenda on the TV, not in a deck</h3><p>Agendas trapped on the organizer's laptop help nobody. Turn the agenda into pages on the meeting-room TV: title and start time first, one topic per page after that, and a {countdown} page for the break so nobody asks how long is left.</p><p>Tips: max three lines per page. 'Count down a duration' is the zero-fuss option — timing starts the moment the link opens. Arrow keys flip pages manually when discussion runs long.</p><div class="sample"># Product Review
+Starts 14:00</div><button class="btn btn-ghost useit" data-guide-ex="4" type="button">Use this sample</button></article><article class="guide"><span class="tag">Retail</span><h3>Today's-special signs: your shop window TV is free ad space</h3><p>That idle window TV or the screen behind the till is free advertising. Keep offers big and few: one headline, one price or deal — everything else is noise. When the deal ends, edit the link; no reprint, no new poster run.</p><p>Tips: black-on-yellow survives daylight glare best. Three offers can rotate through the day, but give each page at least 5 seconds. Double-check prices daily — what's on the sign is a promise.</p><div class="sample"># Today's Special
+Fresh croissants **buy 2 get 1 free**</div><button class="btn btn-ghost useit" data-guide-ex="2" type="button">Use this sample</button></article><article class="guide"><span class="tag">Front desk</span><h3>Front-desk Wi-Fi signs: let guests scan instead of asking</h3><p>The most-asked question at any front desk is the Wi-Fi password. Put the network name and password on a big desk sign and add a Wi-Fi QR code generated right here — guests scan once and they're online, no spelling out capitals and symbols.</p><p>Tips: QR codes matter most when passwords contain symbols. Keep the guest network separate from the office one, rotate the password regularly — updating the sign takes a minute.</p><div class="sample"># Guest Wi-Fi
+Network: Guest-2026</div><button class="btn btn-ghost useit" data-guide-ex="5" type="button">Use this sample</button></article><article class="guide"><span class="tag">Metro</span><h3>Metro meetup signs: at a huge exit, text beats waving</h3><p>Meeting grandparents, kids, or a friend visiting your city for the first time — waving rarely works in a metro hall. Put their name full-screen, add your exit number and one visual cue (your coat color), and they can spot you the second they clear the gates.</p><p>Tips: send them the link beforehand too — if you get separated, they can open the same sign for you. Two-way signage. Hold the phone overhead; white-on-black carries furthest.</p><div class="sample"># Auntie Wang
+I'm over here!</div><button class="btn btn-ghost useit" data-guide-ex="3" type="button">Use this sample</button></article></div>
+</section>
+<section class="block faq" id="faq">
+<h2 data-i18n="faq_h">FAQ</h2>
+<div id="faqList" style="margin-top:16px"><details><summary>Is my content really never uploaded?</summary><p>Correct. Your text is encoded into the part of the link after # (the fragment). Browsers never send fragments to servers, and the sign is decoded locally on the device that opens it. Don't share secrets this way though — anyone holding the link can read what's in it.</p></details><details><summary>Does the viewer need an app or an account?</summary><p>Neither. Any modern browser opens the link as a full-screen sign — phones, tablets, computers and TV browsers all work.</p></details><details><summary>How do slides and the countdown work?</summary><p>Separate pages with || in your text; they auto-play at your chosen interval and can also be flipped with arrow keys or buttons. For the countdown, pick a mode in the editor (a target time, or a duration), then write {countdown} wherever the timer should appear.</p></details><details><summary>Where is the QR code generated?</summary><p>Locally, in your own browser — no external service is called. Wi-Fi, phone, SMS and email codes use the standard formats any phone camera understands.</p></details><details><summary>The link looks long. Is that normal?</summary><p>Yes — longer text means a longer link. Pair it with a QR code when sharing in person. For very long content, two shorter signs usually display better than one huge one.</p></details></div>
+</section>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Expand 3-Step Setup, Guides &amp; FAQs</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Ecosystem & Friends:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">MoYu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case Studies</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">Free Open Digital Assets</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">MoneyLab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Doin Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://chigua.today/" target="_blank" rel="noopener" class="footer-link">Daily Gossip</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grok.itis.chat/" target="_blank" rel="noopener" class="footer-link">Grok in Practice</a>
+          <span class="footer-sep">·</span>
+          <a href="https://gemini.itis.chat/" target="_blank" rel="noopener" class="footer-link">Gemini in Practice</a>
+          <span class="footer-sep">·</span>
+          <a href="https://claude.itis.chat/" target="_blank" rel="noopener" class="footer-link">Claude in Practice</a>
+          <span class="footer-sep">·</span>
+          <a href="https://ai.itis.chat/" target="_blank" rel="noopener" class="footer-link">ChatGPT in Practice</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 NoHeartburn Tools · All rights reserved.</p>
+        <p class="disclaimer">100% Client-Side Computation · Zero Server Uploads · Protecting Privacy on Every Click</p>
+      </div>
+    </div>
+  </footer>
+
+<div id="stage" class="th-dark">
+  <div id="stageDots"></div>
+  <div class="stage-text" id="stageText"></div>
+  <div id="stageBar">
+    <button type="button" id="stPrev" data-i18n="st_prev">← Prev</button>
+    <button type="button" id="stNext" data-i18n="st_next">Next →</button>
+    <button type="button" id="stMinus">A−</button>
+    <button type="button" id="stPlus">A+</button>
+    <button type="button" id="stFs" data-i18n="st_fs">Fullscreen</button>
+    <button type="button" id="stExit" data-i18n="st_exit">Exit ✕</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+  <script>
+    window.__LANG = "en";
+  </script>
+  <script>
+
+"use strict";
+/* ============ i18n ============ */
+var LANG_KEY = "giantsign_lang_v1";
+var lang = "en";
+try { var sv = localStorage.getItem(LANG_KEY); if (sv === "en" || sv === "zh") lang = sv; } catch (e) {}
+if (!sv && (navigator.language || "").toLowerCase().indexOf("en") === 0) lang = "en";
+
+var I18N = { en: {"title": "GiantSign — Turn Any Screen into a Giant Sign", "brand": "GiantSign", "nav_make": "Make a sign", "nav_qr": "QR code", "nav_guides": "Guides", "nav_faq": "FAQ", "hero_h1": "One line becomes a <em class=\"hl\">full-screen sign</em>", "hero_p": "Type a line, get a link. Whoever opens it — on a phone, tablet or TV — sees giant full-screen text. The words live inside the link itself: no account, no app, nothing stored on a server.", "lbl_text": "Sign text", "hint_md": "Markdown works: <code>**bold**</code> <code>*italic*</code> <code># Heading</code>. Separate pages with <code>||</code> and insert a live timer with <code>{countdown}</code>.", "lbl_theme": "Theme", "th_dark": "White on black", "th_light": "Black on white", "th_brand": "Black on yellow", "lbl_interval": "Slide interval (multi-page)", "iv_off": "No auto-play", "lbl_cd": "Countdown", "cd_none": "None", "cd_until": "Count down to a time", "cd_timer": "Count down a duration", "lbl_until": "Target time", "lbl_mins": "Duration (minutes)", "btn_present": "▶ Present full-screen", "btn_link": "Create share link", "lbl_link": "Your sign link (everything lives after the #, never sent to a server)", "btn_copy": "Copy", "lbl_preview": "Live preview", "preview_hint": "Type auto-scales to fill the screen, portrait or landscape.", "lbl_qr": "QR code (generated locally in your browser, no server involved)", "qr_link": "Sign link", "qr_tel": "Phone", "qr_sms": "SMS", "qr_email": "Email", "btn_qr": "Generate QR code", "qr_dl": "Download PNG", "how_h": "Three steps and your sign is up", "how_sub": "No design skills, no printing, no waiting for delivery.", "guides_h": "Scenario guides", "guides_sub": "Six everyday uses for a giant sign — what to write, how to place it, what to avoid. Hit the button in any guide and its sample loads into the editor above.", "faq_h": "FAQ", "foot_line": "The link is the sign. Content lives only in the link's # fragment, which browsers never send to a server.", "sponsor": "☕ Buy us a coffee", "ad_slot": "Ad space", "foot_small": "Free to use, no sign-up. Tip: keep the screen awake and silence notifications before presenting.", "st_prev": "← Prev", "st_next": "Next →", "st_fs": "Fullscreen", "st_exit": "Exit ✕", "toast_copied": "Link copied — send it to anyone, it opens as a sign", "toast_copy_fail": "Copy failed — select the link and copy it manually", "toast_qr_long": "Content is too long for a QR code — shorten it and try again", "toast_qr_empty": "Enter some content first, then generate the QR code", "use_sample": "Use this sample", "f_ssid": "Wi-Fi name (SSID)", "f_wifipass": "Wi-Fi password", "f_phone": "Phone number", "f_smsbody": "Message (optional)", "f_email": "Email address", "f_subject": "Subject (optional)", "f_link_note": "Uses the sign link generated from the current editor content.", "default_text": "# Welcome!\nFresh today · Special offer", "examples": [{"name": "✈️ Airport pickup", "text": "# Xiaoyu Chen\nFlight ZH9132 · Waiting at Arrivals"}, {"name": "💍 Wedding welcome", "text": "# Li Xiang & Zhou Ning\nJust Married || Lunch reception · from 12:00\nPlease head to the 2F ballroom"}, {"name": "🏷️ Today's special", "text": "# Today's Special\nFresh croissants **buy 2 get 1 free**\nToday only"}, {"name": "🚇 Metro meetup", "text": "# Auntie Wang\nI'm over here!\nExit 3 · Red coat"}, {"name": "📋 Meeting agenda", "text": "# Product Review\nStarts 14:00 || Agenda 1: Release recap\nAgenda 2: Schedule lock || # Break · 10 min\n{countdown}", "cd": "timer", "mins": 10}, {"name": "📶 Front-desk Wi-Fi", "text": "# Guest Wi-Fi\nNetwork: Guest-2026\nPassword: **hello2026**"}], "steps": [{"h": "Write one line", "p": "Type what the sign should say in the editor, pick a theme, and watch the live preview."}, {"h": "Get a link or QR code", "p": "One click encodes the whole sign into a link's # fragment — or generate a QR code to print or post on site."}, {"h": "Open it anywhere", "p": "Send the link to a TV, tablet or any phone. It opens as giant full-screen text that auto-fits and auto-plays pages."}], "guides": [{"tag": "Pickup", "h": "Airport pickup signs: get spotted in the arrivals crowd", "p1": "Arrivals halls are chaos. Keep line one to just the name, made biggest with #. Line two: the flight number, so the right person knows it's them. If the flight is delayed, add the meeting point — it beats typing back and forth while holding a phone up.", "p2": "Tips: white-on-black at full brightness reads furthest. Send the link to a travel companion in advance so whoever has battery becomes the sign. Landscape grip, screen set to never sleep.", "sample": "# Xiaoyu Chen\nFlight ZH9132 · Waiting at Arrivals", "ex": 0}, {"tag": "Wedding", "h": "Wedding welcome signs: skip the printed foam board", "p1": "A tablet or TV at the entrance makes a perfectly elegant welcome sign. Names as the headline, then a second page rotating reception time and seating directions — no queue of guests asking staff. Table plan changed at the last minute? Edit the link and reopen it; print can't do that.", "p2": "Tips: black-on-white or black-on-yellow looks best in photos. Set the slide interval to 8 seconds or more so guests can actually read the seating info.", "sample": "# Li Xiang & Zhou Ning\nJust Married", "ex": 1}, {"tag": "Meetings", "h": "Meeting agenda signs: put the agenda on the TV, not in a deck", "p1": "Agendas trapped on the organizer's laptop help nobody. Turn the agenda into pages on the meeting-room TV: title and start time first, one topic per page after that, and a {countdown} page for the break so nobody asks how long is left.", "p2": "Tips: max three lines per page. 'Count down a duration' is the zero-fuss option — timing starts the moment the link opens. Arrow keys flip pages manually when discussion runs long.", "sample": "# Product Review\nStarts 14:00", "ex": 4}, {"tag": "Retail", "h": "Today's-special signs: your shop window TV is free ad space", "p1": "That idle window TV or the screen behind the till is free advertising. Keep offers big and few: one headline, one price or deal — everything else is noise. When the deal ends, edit the link; no reprint, no new poster run.", "p2": "Tips: black-on-yellow survives daylight glare best. Three offers can rotate through the day, but give each page at least 5 seconds. Double-check prices daily — what's on the sign is a promise.", "sample": "# Today's Special\nFresh croissants **buy 2 get 1 free**", "ex": 2}, {"tag": "Front desk", "h": "Front-desk Wi-Fi signs: let guests scan instead of asking", "p1": "The most-asked question at any front desk is the Wi-Fi password. Put the network name and password on a big desk sign and add a Wi-Fi QR code generated right here — guests scan once and they're online, no spelling out capitals and symbols.", "p2": "Tips: QR codes matter most when passwords contain symbols. Keep the guest network separate from the office one, rotate the password regularly — updating the sign takes a minute.", "sample": "# Guest Wi-Fi\nNetwork: Guest-2026", "ex": 5}, {"tag": "Metro", "h": "Metro meetup signs: at a huge exit, text beats waving", "p1": "Meeting grandparents, kids, or a friend visiting your city for the first time — waving rarely works in a metro hall. Put their name full-screen, add your exit number and one visual cue (your coat color), and they can spot you the second they clear the gates.", "p2": "Tips: send them the link beforehand too — if you get separated, they can open the same sign for you. Two-way signage. Hold the phone overhead; white-on-black carries furthest.", "sample": "# Auntie Wang\nI'm over here!", "ex": 3}], "faq": [{"q": "Is my content really never uploaded?", "a": "Correct. Your text is encoded into the part of the link after # (the fragment). Browsers never send fragments to servers, and the sign is decoded locally on the device that opens it. Don't share secrets this way though — anyone holding the link can read what's in it."}, {"q": "Does the viewer need an app or an account?", "a": "Neither. Any modern browser opens the link as a full-screen sign — phones, tablets, computers and TV browsers all work."}, {"q": "How do slides and the countdown work?", "a": "Separate pages with || in your text; they auto-play at your chosen interval and can also be flipped with arrow keys or buttons. For the countdown, pick a mode in the editor (a target time, or a duration), then write {countdown} wherever the timer should appear."}, {"q": "Where is the QR code generated?", "a": "Locally, in your own browser — no external service is called. Wi-Fi, phone, SMS and email codes use the standard formats any phone camera understands."}, {"q": "The link looks long. Is that normal?", "a": "Yes — longer text means a longer link. Pair it with a QR code when sharing in person. For very long content, two shorter signs usually display better than one huge one."}]} };
+function T() { return I18N.en; }
+/* ============ state & elements ============ */
+var $ = function (id) { return document.getElementById(id); };
+var els = {
+  input: $("inputText"), themeSeg: $("themeSeg"), interval: $("intervalSel"),
+  cdMode: $("cdMode"), cdUntil: $("cdUntil"), cdMins: $("cdMins"),
+  cdUntilWrap: $("cdUntilWrap"), cdTimerWrap: $("cdTimerWrap"),
+  previewFrame: $("previewFrame"), previewText: $("previewText"), previewDots: $("previewDots"),
+  linkbox: $("linkbox"), linkOut: $("linkOut"),
+  stage: $("stage"), stageText: $("stageText"), stageDots: $("stageDots"),
+  toast: $("toast")
+};
+var state = { theme: "dark", scale: 1 };
+var stageState = { pages: [], idx: 0, timerId: null, cdTimerId: null, cdEnd: 0, cfg: null, barTimer: null };
+
+function toast(msg) {
+  els.toast.textContent = msg;
+  els.toast.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { els.toast.classList.remove("show"); }, 2600);
+}
+
+/* ============ encoding (URL fragment) ============ */
+function encodeState(s) {
+  var json = JSON.stringify(s);
+  var b64 = btoa(unescape(encodeURIComponent(json)));
+  return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeState(hash) {
+  try {
+    var b64 = hash.replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    return JSON.parse(decodeURIComponent(escape(atob(b64))));
+  } catch (e) { return null; }
+}
+function currentConfig() {
+  var cfg = {
+    t: els.input.value,
+    th: state.theme,
+    iv: parseInt(els.interval.value, 10) || 0,
+    cd: els.cdMode.value
+  };
+  if (cfg.cd === "until") cfg.until = els.cdUntil.value || "";
+  if (cfg.cd === "timer") cfg.mins = Math.max(1, parseInt(els.cdMins.value, 10) || 10);
+  return cfg;
+}
+function buildLink() {
+  return location.href.split("#")[0] + "#" + encodeState(currentConfig());
+}
+
+/* ============ markdown (tiny) ============ */
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function inlineMd(s) {
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function pageToHtml(page, cdText) {
+  var txt = page;
+  if (cdText !== null && cdText !== undefined) txt = txt.split("{countdown}").join(cdText);
+  return txt.split("\n").map(function (line) {
+    var t = line.replace(/\s+$/, "");
+    if (/^#\s+/.test(t)) return '<p class="md-h1">' + inlineMd(t.replace(/^#\s+/, "")) + "</p>";
+    if (/^##\s+/.test(t)) return '<p class="md-h2">' + inlineMd(t.replace(/^##\s+/, "")) + "</p>";
+    if (t.trim() === "") return "<p>&nbsp;</p>";
+    return "<p>" + inlineMd(t) + "</p>";
+  }).join("");
+}
+function splitPages(text) {
+  return text.split("||").map(function (p) { return p.replace(/^\n+|\n+$/g, ""); });
+}
+
+/* ============ auto-fit font ============ */
+function fitText(el, scale) {
+  var inner = el.firstElementChild;
+  if (!inner) return;
+  var lo = 8, hi = 600, best = 8;
+  el.style.fontSize = hi + "px";
+  function fits() {
+    return inner.offsetHeight <= el.clientHeight + 2 && inner.scrollWidth <= el.clientWidth + 2;
+  }
+  if (fits()) { best = hi; }
+  else {
+    while (lo <= hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      el.style.fontSize = mid + "px";
+      if (fits()) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+  }
+  el.style.fontSize = Math.max(8, Math.round(best * (scale || 1))) + "px";
+}
+
+/* ============ countdown ============ */
+function cdRemaining(cfg, openedAt) {
+  if (!cfg || cfg.cd === "none" || !cfg.cd) return null;
+  var end;
+  if (cfg.cd === "until") { if (!cfg.until) return null; end = new Date(cfg.until).getTime(); }
+  else if (cfg.cd === "timer") { end = openedAt + (cfg.mins || 10) * 60000; }
+  else return null;
+  var ms = Math.max(0, end - Date.now());
+  var s = Math.floor(ms / 1000);
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  return (h > 0 ? p2(h) + ":" : "") + p2(m) + ":" + p2(ss);
+}
+
+/* ============ editor preview ============ */
+var previewIdx = 0, previewCdId = null, editorOpenedAt = Date.now();
+function renderPreview() {
+  var cfg = currentConfig();
+  var pages = splitPages(cfg.t || "");
+  if (previewIdx >= pages.length) previewIdx = 0;
+  var cd = cdRemaining(cfg, editorOpenedAt);
+  els.previewText.innerHTML = '<div class="fit-inner">' + pageToHtml(pages[previewIdx] || "", cd) + "</div>";
+  els.previewFrame.className = "preview-frame th-" + cfg.th;
+  els.previewDots.innerHTML = pages.length > 1
+    ? pages.map(function (_, i) { return "<i" + (i === previewIdx ? ' class="on"' : "") + "></i>"; }).join("")
+    : "";
+  fitText(els.previewText, 1);
+}
+function syncCdVisibility() {
+  els.cdUntilWrap.style.display = els.cdMode.value === "until" ? "" : "none";
+  els.cdTimerWrap.style.display = els.cdMode.value === "timer" ? "" : "none";
+}
+
+/* ============ stage (display mode) ============ */
+function showStagePage() {
+  var cfg = stageState.cfg;
+  var cd = cdRemaining(cfg, stageState.openedAt);
+  els.stageText.innerHTML = '<div class="fit-inner">' + pageToHtml(stageState.pages[stageState.idx] || "", cd) + "</div>";
+  els.stageDots.innerHTML = stageState.pages.length > 1
+    ? stageState.pages.map(function (_, i) { return "<i" + (i === stageState.idx ? ' class="on"' : "") + "></i>"; }).join("")
+    : "";
+  fitText(els.stageText, state.scale);
+}
+function stageGo(d) {
+  var n = stageState.pages.length;
+  if (n < 2) return;
+  stageState.idx = (stageState.idx + d + n) % n;
+  showStagePage();
+  restartStageAutoplay();
+}
+function restartStageAutoplay() {
+  if (stageState.timerId) { clearInterval(stageState.timerId); stageState.timerId = null; }
+  var iv = stageState.cfg && stageState.cfg.iv;
+  if (iv && stageState.pages.length > 1) {
+    stageState.timerId = setInterval(function () {
+      stageState.idx = (stageState.idx + 1) % stageState.pages.length;
+      showStagePage();
+    }, iv * 1000);
+  }
+}
+function openStage(cfg, pushHash) {
+  if (pushHash) { try { history.replaceState(null, "", "#" + encodeState(cfg)); } catch (e) {} }
+  stageState.cfg = cfg;
+  stageState.pages = splitPages(cfg.t || "");
+  stageState.idx = 0;
+  stageState.openedAt = Date.now();
+  els.stage.className = "th-" + (cfg.th || "dark") + " show showbar";
+  els.stage.style.display = "flex";
+  document.body.style.overflow = "hidden";
+  showStagePage();
+  restartStageAutoplay();
+  if (stageState.cdTimerId) clearInterval(stageState.cdTimerId);
+  if (cfg.cd && cfg.cd !== "none" && (cfg.t || "").indexOf("{countdown}") >= 0) {
+    stageState.cdTimerId = setInterval(showStagePage, 500);
+  }
+  clearTimeout(stageState.barTimer);
+  stageState.barTimer = setTimeout(function () { els.stage.classList.remove("showbar"); }, 3200);
+}
+function closeStage() {
+  els.stage.classList.remove("show");
+  els.stage.style.display = "none";
+  document.body.style.overflow = "";
+  if (stageState.timerId) clearInterval(stageState.timerId);
+  if (stageState.cdTimerId) clearInterval(stageState.cdTimerId);
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+function toggleBar() {
+  els.stage.classList.add("showbar");
+  clearTimeout(stageState.barTimer);
+  stageState.barTimer = setTimeout(function () { els.stage.classList.remove("showbar"); }, 3200);
+}
+
+/* ============ i18n rendering ============ */
+function applyLang() {
+  var d = T();
+  document.documentElement.lang = "en";
+  document.title = d.title;
+  if($("langZh")) $("langZh").classList.toggle("on", lang === "zh");
+  if($("langEn")) $("langEn").classList.toggle("on", lang === "en");
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n-html"); if (d[k]) el.innerHTML = d[k];
+  });
+  // examples
+  $("examples").innerHTML = d.examples.map(function (ex, i) {
+    return '<button type="button" class="chip" data-ex="' + i + '">' + esc(ex.name) + "</button>";
+  }).join("");
+  document.querySelectorAll("[data-ex]").forEach(function (b) {
+    b.addEventListener("click", function () { loadExample(parseInt(b.getAttribute("data-ex"), 10)); });
+  });
+  // steps
+  $("steps").innerHTML = d.steps.map(function (s, i) {
+    return '<div class="step"><div class="n">' + (i + 1) + "</div><h3>" + esc(s.h) + "</h3><p>" + esc(s.p) + "</p></div>";
+  }).join("");
+  // guides
+  $("guideGrid").innerHTML = d.guides.map(function (g) {
+    return '<article class="guide"><span class="tag">' + esc(g.tag) + "</span><h3>" + esc(g.h) + "</h3><p>" +
+      esc(g.p1) + "</p><p>" + esc(g.p2) + '</p><div class="sample">' + esc(g.sample) + '</div>' +
+      '<button type="button" class="btn btn-ghost useit" data-guide-ex="' + g.ex + '">' + esc(d.use_sample) + "</button></article>";
+  }).join("");
+  document.querySelectorAll("[data-guide-ex]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      loadExample(parseInt(b.getAttribute("data-guide-ex"), 10));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  // faq
+  $("faqList").innerHTML = d.faq.map(function (f) {
+    return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>";
+  }).join("");
+  renderQrFields();
+  renderPreview();
+}
+function setLang(l) {
+  lang = "en";
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  applyLang();
+}
+function loadExample(i) {
+  var ex = T().examples[i];
+  if (!ex) return;
+  els.input.value = ex.text;
+  if (ex.cd) {
+    els.cdMode.value = ex.cd;
+    if (ex.mins) els.cdMins.value = ex.mins;
+  } else { els.cdMode.value = "none"; }
+  editorOpenedAt = Date.now();
+  syncCdVisibility();
+  renderPreview();
+}
+
+/* ============ QR fields ============ */
+var qrType = "link";
+function renderQrFields() {
+  var d = T(), box = $("qrFields"), html = "";
+  if (qrType === "link") html = '<p class="hint" style="margin:0">' + esc(d.f_link_note) + "</p>";
+  else if (qrType === "wifi") html =
+    '<div><label class="flabel">' + esc(d.f_ssid) + '</label><input type="text" id="qSsid" value="Guest-2026"></div>' +
+    '<div><label class="flabel">' + esc(d.f_wifipass) + '</label><input type="text" id="qPass" value="hello2026"></div>';
+  else if (qrType === "tel") html =
+    '<div><label class="flabel">' + esc(d.f_phone) + '</label><input type="tel" id="qPhone" value="+86 138 0000 0000"></div>';
+  else if (qrType === "sms") html =
+    '<div><label class="flabel">' + esc(d.f_phone) + '</label><input type="tel" id="qPhone" value="+86 138 0000 0000"></div>' +
+    '<div><label class="flabel">' + esc(d.f_smsbody) + '</label><input type="text" id="qBody" value=""></div>';
+  else if (qrType === "email") html =
+    '<div><label class="flabel">' + esc(d.f_email) + '</label><input type="email" id="qEmail" value="hello@example.com"></div>' +
+    '<div><label class="flabel">' + esc(d.f_subject) + '</label><input type="text" id="qSubject" value=""></div>';
+  box.innerHTML = html;
+}
+function qrPayload() {
+  function v(id) { var e = $(id); return e ? e.value.trim() : ""; }
+  if (qrType === "link") return buildLink();
+  if (qrType === "wifi") return "WIFI:T:WPA;S:" + v("qSsid").replace(/([\\;,:\"])/g, "\\$1") + ";P:" + v("qPass").replace(/([\\;,:\"])/g, "\\$1") + ";;";
+  if (qrType === "tel") return "tel:" + v("qPhone").replace(/[\s()-]/g, "");
+  if (qrType === "sms") return "SMSTO:" + v("qPhone").replace(/[\s()-]/g, "") + ":" + v("qBody");
+  if (qrType === "email") return "mailto:" + v("qEmail") + (v("qSubject") ? "?subject=" + encodeURIComponent(v("qSubject")) : "");
+  return "";
+}
+function drawQR() {
+  var payload = qrPayload();
+  var errEl = $("qrErr");
+  errEl.textContent = "";
+  if (!payload || (qrType === "link" && !els.input.value.trim())) { errEl.textContent = T().toast_qr_empty; return; }
+  var qr = makeQR(payload);
+  var canvas = $("qrCanvas"), ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!qr) { errEl.textContent = T().toast_qr_long; return; }
+  var n = qr.size, quiet = 4, cell = Math.floor(canvas.width / (n + quiet * 2));
+  var off = Math.floor((canvas.width - cell * n) / 2);
+  ctx.fillStyle = "#000";
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
+    if (qr.modules[y][x]) ctx.fillRect(off + x * cell, off + y * cell, cell, cell);
+  $("qrDownload").href = canvas.toDataURL("image/png");
+}
+/* ============ QR generator (byte mode, ECC M, versions 1-15, mask 0) ============ */
+function makeQR(text) {
+  var ECC_PER = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24];
+  var NUM_BLK = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10];
+  var ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70]];
+  var bytes = [];
+  var utf8 = unescape(encodeURIComponent(text));
+  for (var i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i) & 0xFF);
+  function rawModules(v) {
+    var r = (16 * v + 128) * v + 64;
+    if (v >= 2) { var a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v >= 7) r -= 36; }
+    return r;
+  }
+  function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC_PER[v] * NUM_BLK[v]; }
+  var ver = -1;
+  for (var v = 1; v <= 15; v++) {
+    var cap = dataCodewords(v) * 8, cntBits = v < 10 ? 8 : 16;
+    if (4 + cntBits + bytes.length * 8 <= cap) { ver = v; break; }
+  }
+  if (ver < 0) return null;
+  var bits = [];
+  function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+  push(0x4, 4); push(bytes.length, ver < 10 ? 8 : 16);
+  bytes.forEach(function (b) { push(b, 8); });
+  var capBits = dataCodewords(ver) * 8;
+  push(0, Math.min(4, capBits - bits.length));
+  push(0, (8 - (bits.length % 8)) % 8);
+  for (var pad = 0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) push(pad, 8);
+  var dataBytes = [];
+  for (var i2 = 0; i2 < bits.length; i2 += 8) { var bb = 0; for (var j = 0; j < 8; j++) bb = (bb << 1) | bits[i2 + j]; dataBytes.push(bb); }
+  // Reed-Solomon over GF(256)
+  var exp = [], log = [], xv = 1;
+  for (var i3 = 0; i3 < 255; i3++) { exp.push(xv); log[xv] = i3; xv <<= 1; if (xv >= 256) xv ^= 0x11D; }
+  function gfMul(x, y) { return (x && y) ? exp[(log[x] + log[y]) % 255] : 0; }
+  function rsDivisor(deg) {
+    var res = []; for (var i4 = 0; i4 < deg - 1; i4++) res.push(0); res.push(1);
+    var root = 1;
+    for (var i5 = 0; i5 < deg; i5++) {
+      for (var j2 = 0; j2 < res.length; j2++) {
+        res[j2] = gfMul(res[j2], root);
+        if (j2 + 1 < res.length) res[j2] ^= res[j2 + 1];
+      }
+      root = gfMul(root, 0x02);
+    }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = []; for (var i6 = 0; i6 < div.length; i6++) res.push(0);
+    data.forEach(function (b2) {
+      var factor = b2 ^ res.shift(); res.push(0);
+      div.forEach(function (coef, idx) { res[idx] ^= gfMul(coef, factor); });
+    });
+    return res;
+  }
+  var numBlocks = NUM_BLK[ver], eccLen = ECC_PER[ver];
+  var totalCW = Math.floor(rawModules(ver) / 8);
+  var numShort = numBlocks - (totalCW % numBlocks);
+  var shortLen = Math.floor(totalCW / numBlocks);
+  var div = rsDivisor(eccLen), blocks = [], k = 0;
+  for (var bi = 0; bi < numBlocks; bi++) {
+    var datLen = shortLen - eccLen + (bi >= numShort ? 1 : 0);
+    var dat = dataBytes.slice(k, k + datLen); k += datLen;
+    blocks.push({ dat: dat, ecc: rsRemainder(dat, div) });
+  }
+  var result = [];
+  var maxDat = Math.max.apply(null, blocks.map(function (b) { return b.dat.length; }));
+  for (var i7 = 0; i7 < maxDat; i7++) blocks.forEach(function (b) { if (i7 < b.dat.length) result.push(b.dat[i7]); });
+  for (var i8 = 0; i8 < eccLen; i8++) blocks.forEach(function (b) { result.push(b.ecc[i8]); });
+  // Draw matrix
+  var size = ver * 4 + 17;
+  var modules = [], isFunc = [];
+  for (var y0 = 0; y0 < size; y0++) { modules.push(new Array(size).fill(false)); isFunc.push(new Array(size).fill(false)); }
+  function setF(x, y, val) { if (x >= 0 && x < size && y >= 0 && y < size) { modules[y][x] = !!val; isFunc[y][x] = true; } }
+  function getBit(x2, i9) { return ((x2 >>> i9) & 1) !== 0; }
+  // timing
+  for (var i10 = 0; i10 < size; i10++) { setF(6, i10, i10 % 2 === 0); setF(i10, 6, i10 % 2 === 0); }
+  // finders
+  function finder(cx, cy) {
+    for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+      var dist = Math.max(Math.abs(dx), Math.abs(dy));
+      setF(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+    }
+  }
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  // alignment
+  var pos = ALIGN[ver];
+  pos.forEach(function (ax) { pos.forEach(function (ay) {
+    if (!((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6))) {
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++)
+        setF(ax + dx2, ay + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+  }); });
+  // format bits (ECC M = 00, mask 0)
+  (function () {
+    var data = 0, rem = data;
+    for (var i11 = 0; i11 < 10; i11++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    var fbits = ((data << 10) | rem) ^ 0x5412;
+    for (var i12 = 0; i12 <= 5; i12++) setF(8, i12, getBit(fbits, i12));
+    setF(8, 7, getBit(fbits, 6)); setF(8, 8, getBit(fbits, 7)); setF(7, 8, getBit(fbits, 8));
+    for (var i13 = 9; i13 < 15; i13++) setF(14 - i13, 8, getBit(fbits, i13));
+    for (var i14 = 0; i14 < 8; i14++) setF(size - 1 - i14, 8, getBit(fbits, i14));
+    for (var i15 = 8; i15 < 15; i15++) setF(8, size - 15 + i15, getBit(fbits, i15));
+    setF(8, size - 8, true);
+  })();
+  // version info
+  if (ver >= 7) {
+    var rem2 = ver;
+    for (var i16 = 0; i16 < 12; i16++) rem2 = (rem2 << 1) ^ ((rem2 >>> 11) * 0x1F25);
+    var vbits = (ver << 12) | rem2;
+    for (var i17 = 0; i17 < 18; i17++) {
+      var bit = getBit(vbits, i17);
+      setF(size - 11 + (i17 % 3), Math.floor(i17 / 3), bit);
+      setF(Math.floor(i17 / 3), size - 11 + (i17 % 3), bit);
+    }
+  }
+  // data placement, mask 0: flip when (row+col) even
+  var idx2 = 0;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var vert = 0; vert < size; vert++) {
+      for (var jj = 0; jj < 2; jj++) {
+        var xx = right - jj;
+        var upward = ((right + 1) & 2) === 0;
+        var yy = upward ? size - 1 - vert : vert;
+        if (!isFunc[yy][xx] && idx2 < result.length * 8) {
+          var bitv = getBit(result[idx2 >>> 3], 7 - (idx2 & 7)) ? 1 : 0;
+          if ((yy + xx) % 2 === 0) bitv ^= 1;
+          modules[yy][xx] = !!bitv;
+          idx2++;
+        }
+      }
+    }
+  }
+  return { size: size, modules: modules };
+}
+
+/* ============ events ============ */
+els.input.addEventListener("input", function () { editorOpenedAt = Date.now(); renderPreview(); });
+els.interval.addEventListener("change", renderPreview);
+els.cdMode.addEventListener("change", function () { editorOpenedAt = Date.now(); syncCdVisibility(); renderPreview(); });
+els.cdUntil.addEventListener("change", renderPreview);
+els.cdMins.addEventListener("input", function () { editorOpenedAt = Date.now(); renderPreview(); });
+els.themeSeg.querySelectorAll("button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    state.theme = b.getAttribute("data-theme-val");
+    els.themeSeg.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    renderPreview();
+  });
+});
+$("qrSeg").querySelectorAll("button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    qrType = b.getAttribute("data-qr");
+    $("qrSeg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    renderQrFields();
+  });
+});
+$("btnQR").addEventListener("click", drawQR);
+$("btnPresent").addEventListener("click", function () { openStage(currentConfig(), true); });
+$("btnLink").addEventListener("click", function () {
+  els.linkOut.value = buildLink();
+  els.linkbox.classList.add("show");
+  drawQRIfLink();
+});
+function drawQRIfLink() { if (qrType === "link") drawQR(); }
+$("btnCopy").addEventListener("click", function () {
+  var val = els.linkOut.value;
+  function ok() { toast(T().toast_copied); }
+  function fail() { els.linkOut.select(); toast(T().toast_copy_fail); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).then(ok, fail);
+  else { els.linkOut.select(); try { document.execCommand("copy") ? ok() : fail(); } catch (e) { fail(); } }
+});
+$("langZh").addEventListener("click", function () { setLang("zh"); });
+$("langEn").addEventListener("click", function () { setLang("en"); });
+$("logoHome").addEventListener("click", function (e) { e.preventDefault(); closeStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+// stage controls
+$("stPrev").addEventListener("click", function (e) { e.stopPropagation(); stageGo(-1); });
+$("stNext").addEventListener("click", function (e) { e.stopPropagation(); stageGo(1); });
+$("stMinus").addEventListener("click", function (e) { e.stopPropagation(); state.scale = Math.max(0.4, state.scale - 0.1); showStagePage(); });
+$("stPlus").addEventListener("click", function (e) { e.stopPropagation(); state.scale = Math.min(2, state.scale + 0.1); showStagePage(); });
+$("stFs").addEventListener("click", function (e) {
+  e.stopPropagation();
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  else if (els.stage.requestFullscreen) els.stage.requestFullscreen().catch(function () {});
+});
+$("stExit").addEventListener("click", function (e) { e.stopPropagation(); closeStage(); });
+els.stage.addEventListener("click", toggleBar);
+document.addEventListener("keydown", function (e) {
+  if (!els.stage.classList.contains("show")) return;
+  if (e.key === "ArrowRight") stageGo(1);
+  else if (e.key === "ArrowLeft") stageGo(-1);
+  else if (e.key === "Escape") closeStage();
+});
+window.addEventListener("resize", function () {
+  if (els.stage.classList.contains("show")) showStagePage(); else renderPreview();
+});
+window.addEventListener("hashchange", function () {
+  var h = location.hash.slice(1);
+  if (h) { var cfg = decodeState(h); if (cfg && typeof cfg.t === "string") openStage(cfg, false); }
+});
+// preview page cycling click
+els.previewFrame.addEventListener("click", function () {
+  var pages = splitPages(els.input.value || "");
+  if (pages.length > 1) { previewIdx = (previewIdx + 1) % pages.length; renderPreview(); }
+});
+// editor countdown tick for preview
+setInterval(function () {
+  var cfg = currentConfig();
+  if (cfg.cd !== "none" && (cfg.t || "").indexOf("{countdown}") >= 0 && !els.stage.classList.contains("show")) renderPreview();
+}, 1000);
+
+/* ============ init ============ */
+(function init() {
+  // default target time: next hour
+  var d = new Date(Date.now() + 60 * 60000); d.setSeconds(0, 0);
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  els.cdUntil.value = d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + "T" + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  els.input.value = T().default_text;
+  applyLang();
+  syncCdVisibility();
+  renderPreview();
+  drawQR();
+  var h = location.hash.slice(1);
+  if (h) { var cfg = decodeState(h); if (cfg && typeof cfg.t === "string") openStage(cfg, false); }
+})();
+
+  </script>
+  <script>
+    (function() {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btn = document.getElementById('btnToggleGuide');
+      var txt = document.getElementById('guideToggleText');
+      if (btn && wrap) {
+        btn.addEventListener('click', function() {
+          var isCollapsed = wrap.classList.contains('collapsed');
+          if (isCollapsed) {
+            wrap.classList.remove('collapsed');
+            txt.textContent = '🔼 Collapse Guides & FAQs';
+          } else {
+            wrap.classList.add('collapsed');
+            txt.textContent = '📖 Expand 3-Step Setup, Guides & FAQs';
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="../assets/js/common.js"></script>
+</body>
+</html>
