@@ -1007,7 +1007,13 @@ window.addEventListener("resize", function () {
 });
 window.addEventListener("hashchange", function () {
   var h = location.hash.slice(1);
-  if (h) { var cfg = decodeState(h); if (cfg && typeof cfg.t === "string") openStage(cfg, false); }
+  if (h) {
+    var cfg = decodeState(h);
+    if (cfg && typeof cfg.t === "string") {
+      applyConfigToEditor(cfg);
+      openStage(cfg, false);
+    }
+  }
 });
 // preview page cycling click
 els.previewFrame.addEventListener("click", function () {
@@ -1019,6 +1025,27 @@ setInterval(function () {
   var cfg = currentConfig();
   if (cfg.cd !== "none" && (cfg.t || "").indexOf("{countdown}") >= 0 && !els.stage.classList.contains("show")) renderPreview();
 }, 1000);
+
+function applyConfigToEditor(cfg) {
+  if (!cfg) return;
+  if (typeof cfg.t === "string") els.input.value = cfg.t;
+  if (cfg.th) {
+    state.theme = cfg.th;
+    els.themeSeg.querySelectorAll("button").forEach(function (x) {
+      x.classList.toggle("on", x.getAttribute("data-theme-val") === cfg.th);
+    });
+  }
+  if (cfg.iv !== undefined) els.interval.value = String(cfg.iv);
+  if (cfg.cd) {
+    els.cdMode.value = cfg.cd;
+    if (cfg.until) els.cdUntil.value = cfg.until;
+    if (cfg.mins) els.cdMins.value = cfg.mins;
+  }
+  editorOpenedAt = Date.now();
+  syncCdVisibility();
+  renderPreview();
+  drawQRIfLink();
+}
 
 /* ============ init ============ */
 (function init() {
@@ -1032,7 +1059,13 @@ setInterval(function () {
   renderPreview();
   drawQR();
   var h = location.hash.slice(1);
-  if (h) { var cfg = decodeState(h); if (cfg && typeof cfg.t === "string") openStage(cfg, false); }
+  if (h) {
+    var cfg = decodeState(h);
+    if (cfg && typeof cfg.t === "string") {
+      applyConfigToEditor(cfg);
+      openStage(cfg, false);
+    }
+  }
 })();
 
   </script>
