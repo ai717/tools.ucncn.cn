@@ -88,10 +88,10 @@
         },
         {
           "@type": "Question",
-          "name": "免费版和 Pro 有什么区别？",
+          "name": "所有高级功能（如 3 倍高清导出、Mesh 背景）真的完全免费吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "免费版包含全部基础功能与 6 套模板；Pro 解锁全部模板、Mesh 光晕背景与 3 倍高清导出，一次买断，没有订阅。"
+            "text": "是的，完全免费！本站恪守“真免费、不套路”承诺，包括 10 套渐变配色模板、Mesh 弥散光晕背景、macOS 浏览器窗口栏与 3× 超清导出（3600px 宽）全部功能即开即用，无任何付费门槛或隐藏限制。"
           }
         },
         {
@@ -256,14 +256,7 @@
     .tool-workbench details.faq:first-of-type {border-top: 0;}
     .tool-workbench details.faq summary {font-weight: 650; cursor: pointer; padding: .3rem 0; font-size: .95rem;}
     .tool-workbench details.faq p {margin: .3rem 0 .5rem; color: var(--sf-muted); font-size: .9rem;}
-    dialog#pro-dialog {border: 1px solid var(--sf-line); border-radius: 16px; background: var(--sf-surface); color: var(--sf-ink);
-        padding: 1.5rem; max-width: min(430px, calc(100vw - 2rem)); width: 100%;
-        box-shadow: 0 24px 60px rgba(0,0,0,.3);}
-    dialog#pro-dialog::backdrop {background: rgba(10,10,8,.5);}
-    dialog#pro-dialog h2 {margin: 0 0 .4rem; font-size: 1.2rem;}
-    dialog#pro-dialog p {color: var(--sf-muted); font-size: .9rem; margin: .35rem 0;}
-    dialog#pro-dialog ul {margin: .6rem 0; padding-left: 1.15rem; font-size: .9rem;}
-    .tool-workbench .code-row {display: flex; gap: .5rem; margin-top: .9rem;}
+
     .tool-workbench .code-row input {flex: 1; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface);
         color: var(--sf-ink); padding: 0 .7rem; font: inherit; min-height: 2.75rem; min-width: 0;
         text-transform: uppercase; letter-spacing: .08em;}
@@ -276,8 +269,7 @@
     .tool-workbench, .tool-workbench * { box-sizing: border-box; }
     .tool-workbench .hidden { display: none !important; }
     #file-input { display: none; }
-    #pro-open { border: 1px solid var(--sf-gold); color: var(--sf-gold); background: var(--sf-gold-soft); border-radius: 999px; padding: 0 .9rem; font-weight: 700; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; }
-    #pro-open.unlocked { background: var(--sf-gold); color: #fff; border-color: var(--sf-gold); }
+
   </style>
 </head>
 <body>
@@ -324,10 +316,7 @@
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Canvas 离线渲染</span>
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">免费无水印</span>
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">最高 3× 导出</span>
-        <button type="button" id="pro-open">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.4 1.6 6.6L12 16.5 6.4 20 8 13.4 3 9l6.4-.8z"/></svg>
-          <span>解锁 Pro</span>
-        </button>
+<span style="font-size:0.8rem;border-radius:999px;border:1px solid #c3e6cb;background:#e8f5e9;color:#2e7d32;padding:2px 10px;font-weight:600">✨ 全功能完全免费</span>
       </div>
     </div>
       <div class="tool-workbench">
@@ -443,7 +432,7 @@
             <select id="scale-sel" aria-label="Export scale">
               <option value="1">1×</option>
               <option value="2" selected>2×</option>
-              <option value="3" id="scale-3x">3× · PRO</option>
+              <option value="3" id="scale-3x">3× (超清)</option>
             </select>
             <button type="button" class="btn primary" id="download-btn" disabled>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
@@ -469,8 +458,8 @@
             <p>不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。</p>
           </details>
           <details class="faq">
-            <summary>免费版和 Pro 有什么区别？</summary>
-            <p>免费版包含全部基础功能与 6 套模板；Pro 解锁全部模板、Mesh 光晕背景与 3 倍高清导出，一次买断，没有订阅。</p>
+            <summary>所有高级功能（如 3 倍高清导出、Mesh 背景）真的完全免费吗？</summary>
+            <p>是的，完全免费！本站恪守“真免费、不套路”承诺，包括 10 套渐变配色模板、Mesh 弥散光晕背景、macOS 浏览器窗口栏与 3× 超清导出（3600px 宽）全部功能即开即用，无任何付费门槛或隐藏限制。</p>
           </details>
           <details class="faq">
             <summary>导出的图片是什么规格？</summary>
@@ -527,23 +516,7 @@
     <div id="toast" role="status" aria-live="polite"></div>
     <input type="file" id="file-input" accept="image/*" class="hidden" />
 
-    <dialog id="pro-dialog" aria-labelledby="pro-h">
-      <h2 id="pro-h">解锁 Shotframe Pro</h2>
-      <p>一次买断，解锁全部高级功能，本设备即刻生效：</p>
-      <ul>
-        <li>全部 10 套配色模板与渐变（含 Mesh 光晕背景）</li>
-        <li>3× 超清导出（3600px 宽）</li>
-        <li>后续新增模板免费更新</li>
-      </ul>
-      <p>在 BOOTH / Gumroad / 小红书店铺购买后，你会收到一条带专属参数的链接（形如 ?pro=1），打开即自动解锁；也可以在下方输入订单里附带的解锁码。</p>
-      <div class="code-row">
-        <input type="text" id="pro-code" placeholder="输入解锁码" autocomplete="off" />
-        <button type="button" class="btn gold" id="pro-apply">解锁</button>
-      </div>
-      <div class="dialog-actions">
-        <button type="button" class="btn" id="pro-close">先用免费版</button>
-      </div>
-    </dialog>
+
 
   <script src="assets/js/common.js"></script>
     <script>
@@ -656,7 +629,7 @@
         chrome: false, title: '', subtitle: '', capSize: 44,
         scale: 2, tplIndex: 0
       };
-      var pro = false;
+      var pro = true;
       try { pro = new URLSearchParams(location.search).get('pro') === '1'; } catch (e) {}
 
       /* ================= data ================= */
@@ -664,8 +637,8 @@
         { a: '#ff9966', b: '#ff5e62' }, { a: '#36d1dc', b: '#5b86e5' },
         { a: '#a1ffce', b: '#faffd1' }, { a: '#ffdee9', b: '#b5fffc' },
         { a: '#f7971e', b: '#ffd200' }, { a: '#23252a', b: '#3a3d44' },
-        { a: '#da22ff', b: '#9733ee', pro: true }, { a: '#0f2027', b: '#2c5364', pro: true },
-        { a: '#11998e', b: '#38ef7d', pro: true }, { a: '#fc4a1a', b: '#f7b733', pro: true }
+        { a: '#da22ff', b: '#9733ee' }, { a: '#0f2027', b: '#2c5364' },
+        { a: '#11998e', b: '#38ef7d' }, { a: '#fc4a1a', b: '#f7b733' }
       ];
       var TEMPLATES = [
         { bg: 'gradient', a: '#ff9966', b: '#ff5e62', angle: 135, pad: 72, rad: 20, sh: 50, chrome: false },
@@ -674,10 +647,10 @@
         { bg: 'gradient', a: '#ffdee9', b: '#b5fffc', angle: 135, pad: 76, rad: 28, sh: 40, chrome: false },
         { bg: 'solid', solid: '#23252a', pad: 84, rad: 16, sh: 70, chrome: false },
         { bg: 'solid', solid: '#f5f1ea', pad: 96, rad: 12, sh: 28, chrome: false },
-        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false, pro: true },
-        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true, pro: true },
-        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false, pro: true },
-        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false, pro: true }
+        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false },
+        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true },
+        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false },
+        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false }
       ];
 
       /* ================= helpers ================= */
@@ -867,11 +840,9 @@
           b.type = 'button';
           b.className = 'tpl' + (S.tplIndex === i ? ' on' : '');
           b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span>' +
-            '<span class="nm"></span>' +
-            (tp.pro && !pro ? '<span class="lock">PRO</span>' : '');
+            '<span class="nm"></span>';
           b.querySelector('.nm').textContent = t('tpl_names')[i];
           b.addEventListener('click', function () {
-            if (tp.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             applyTemplate(i);
           });
           grid.appendChild(b);
@@ -897,9 +868,7 @@
           b.className = 'swatch';
           b.style.background = 'linear-gradient(135deg,' + g.a + ',' + g.b + ')';
           b.setAttribute('aria-label', 'gradient ' + (i + 1));
-          if (g.pro && !pro) b.innerHTML = '<span class="lock">PRO</span>';
           b.addEventListener('click', function () {
-            if (g.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             S.bgType = 'gradient'; S.gradA = g.a; S.gradB = g.b; S.tplIndex = -1;
             syncControls(); scheduleRender();
           });
@@ -1003,16 +972,7 @@
         } catch (e) { toast(t('toast_copy_fail')); }
       }
 
-      /* ================= pro ================= */
-      var dlg = $('pro-dialog');
-      function openPro() { if (pro) { toast(t('pro_on')); return; } if (dlg.showModal) dlg.showModal(); }
-      function setPro() {
-        pro = true;
-        $('pro-open').classList.add('unlocked');
-        $('pro-open').querySelector('span').textContent = t('pro_on');
-        $('scale-3x').textContent = '3×';
-        buildTemplates(); buildSwatches();
-      }
+
 
       /* ================= events ================= */
       function bind() {
@@ -1044,7 +1004,6 @@
         document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
           b.addEventListener('click', function () {
             var v = b.getAttribute('data-bgt');
-            if (v === 'mesh' && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             S.bgType = v; S.tplIndex = -1; syncControls(); scheduleRender();
           });
         });
@@ -1079,13 +1038,10 @@
 
         $('scale-sel').addEventListener('change', function () {
           var v = parseInt(this.value, 10);
-          if (v === 3 && !pro) { this.value = String(S.scale); openPro(); toast(t('toast_pro_need')); return; }
           S.scale = v; updateMeta();
         });
         $('download-btn').addEventListener('click', doDownload);
         $('copy-btn').addEventListener('click', doCopy);
-
-        $('pro-open').addEventListener('click', openPro);
 
         var gw = $('guide-wrap');
         var gt = $('guide-toggle');
@@ -1096,13 +1052,6 @@
             gt.querySelector('.gt-label').textContent = collapsed ? t('guide_show') : t('guide_hide');
           });
         }
-        $('pro-close').addEventListener('click', function () { dlg.close(); });
-        $('pro-apply').addEventListener('click', function () {
-          var code = $('pro-code').value.trim().toUpperCase();
-          if (code === 'PRO2026' || code === 'SHOTFRAME') {
-            setPro(); dlg.close(); toast(t('toast_pro_ok'));
-          } else { toast(t('toast_pro_bad')); }
-        });
       }
       function syncSegOnly() {
         document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
@@ -1147,7 +1096,6 @@
       buildTemplates();
       buildSwatches();
       syncControls();
-      if (pro) setPro();
       render();
     })();
     </script>  </body>

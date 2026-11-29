@@ -88,10 +88,10 @@
         },
         {
           "@type": "Question",
-          "name": "What is the difference between Free and Pro?",
+          "name": "Are all advanced features (like 3x Ultra HD export & Mesh backgrounds) really 100% free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free includes all core features and 6 templates. Pro unlocks every template, Mesh glow backgrounds and 3× exports — one-time purchase, no subscription."
+            "text": "Yes, completely free! Adhering to our core promise of zero gimmicks and no heartburn, all features including 10 gradient templates, Mesh glow backgrounds, macOS window frames, and 3x Ultra HD export (up to 3600px) are fully accessible with no paywalls or signups."
           }
         },
         {
@@ -256,14 +256,7 @@
     .tool-workbench details.faq:first-of-type {border-top: 0;}
     .tool-workbench details.faq summary {font-weight: 650; cursor: pointer; padding: .3rem 0; font-size: .95rem;}
     .tool-workbench details.faq p {margin: .3rem 0 .5rem; color: var(--sf-muted); font-size: .9rem;}
-    dialog#pro-dialog {border: 1px solid var(--sf-line); border-radius: 16px; background: var(--sf-surface); color: var(--sf-ink);
-        padding: 1.5rem; max-width: min(430px, calc(100vw - 2rem)); width: 100%;
-        box-shadow: 0 24px 60px rgba(0,0,0,.3);}
-    dialog#pro-dialog::backdrop {background: rgba(10,10,8,.5);}
-    dialog#pro-dialog h2 {margin: 0 0 .4rem; font-size: 1.2rem;}
-    dialog#pro-dialog p {color: var(--sf-muted); font-size: .9rem; margin: .35rem 0;}
-    dialog#pro-dialog ul {margin: .6rem 0; padding-left: 1.15rem; font-size: .9rem;}
-    .tool-workbench .code-row {display: flex; gap: .5rem; margin-top: .9rem;}
+
     .tool-workbench .code-row input {flex: 1; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-surface);
         color: var(--sf-ink); padding: 0 .7rem; font: inherit; min-height: 2.75rem; min-width: 0;
         text-transform: uppercase; letter-spacing: .08em;}
@@ -276,8 +269,7 @@
     .tool-workbench, .tool-workbench * { box-sizing: border-box; }
     .tool-workbench .hidden { display: none !important; }
     #file-input { display: none; }
-    #pro-open { border: 1px solid var(--sf-gold); color: var(--sf-gold); background: var(--sf-gold-soft); border-radius: 999px; padding: 0 .9rem; font-weight: 700; font-size: .85rem; display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; }
-    #pro-open.unlocked { background: var(--sf-gold); color: #fff; border-color: var(--sf-gold); }
+
   </style>
 </head>
 <body>
@@ -324,10 +316,7 @@
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Canvas, works offline</span>
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Free, no watermark</span>
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Up to 3× export</span>
-        <button type="button" id="pro-open">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.4 1.6 6.6L12 16.5 6.4 20 8 13.4 3 9l6.4-.8z"/></svg>
-          <span>Unlock Pro</span>
-        </button>
+<span style="font-size:0.8rem;border-radius:999px;border:1px solid #c3e6cb;background:#e8f5e9;color:#2e7d32;padding:2px 10px;font-weight:600">✨ 100% Free All Features</span>
       </div>
     </div>
       <div class="tool-workbench">
@@ -443,7 +432,7 @@
             <select id="scale-sel" aria-label="Export scale">
               <option value="1">1×</option>
               <option value="2" selected>2×</option>
-              <option value="3" id="scale-3x">3× · PRO</option>
+              <option value="3" id="scale-3x">3× (Ultra HD)</option>
             </select>
             <button type="button" class="btn primary" id="download-btn" disabled>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
@@ -469,8 +458,8 @@
             <p>No. Everything is rendered locally with Canvas in your browser. Your image never leaves your device, disappears when you close the tab, and the tool even works offline.</p>
           </details>
           <details class="faq">
-            <summary>What is the difference between Free and Pro?</summary>
-            <p>Free includes all core features and 6 templates. Pro unlocks every template, Mesh glow backgrounds and 3× exports — one-time purchase, no subscription.</p>
+            <summary>Are all advanced features (like 3x Ultra HD export & Mesh backgrounds) really 100% free?</summary>
+            <p>Yes, completely free! Adhering to our core promise of zero gimmicks and no heartburn, all features including 10 gradient templates, Mesh glow backgrounds, macOS window frames, and 3x Ultra HD export (up to 3600px) are fully accessible with no paywalls or signups.</p>
           </details>
           <details class="faq">
             <summary>What do I get when I export?</summary>
@@ -527,23 +516,7 @@
     <div id="toast" role="status" aria-live="polite"></div>
     <input type="file" id="file-input" accept="image/*" class="hidden" />
 
-    <dialog id="pro-dialog" aria-labelledby="pro-h">
-      <h2 id="pro-h">Unlock Shotframe Pro</h2>
-      <p>One-time purchase. Unlocks everything, effective immediately:</p>
-      <ul>
-        <li>All 10 templates &amp; gradients, incl. Mesh glow backgrounds</li>
-        <li>3× ultra-crisp export (3600px wide)</li>
-        <li>Free updates for future templates</li>
-      </ul>
-      <p>After buying on BOOTH / Gumroad, you receive a personal link with a special parameter (like ?pro=1) that unlocks Pro automatically — or enter the unlock code from your order below.</p>
-      <div class="code-row">
-        <input type="text" id="pro-code" placeholder="Enter unlock code" autocomplete="off" />
-        <button type="button" class="btn gold" id="pro-apply">Unlock</button>
-      </div>
-      <div class="dialog-actions">
-        <button type="button" class="btn" id="pro-close">Keep using Free</button>
-      </div>
-    </dialog>
+
 
   <script src="../assets/js/common.js"></script>
     <script>
@@ -656,7 +629,7 @@
         chrome: false, title: '', subtitle: '', capSize: 44,
         scale: 2, tplIndex: 0
       };
-      var pro = false;
+      var pro = true;
       try { pro = new URLSearchParams(location.search).get('pro') === '1'; } catch (e) {}
 
       /* ================= data ================= */
@@ -664,8 +637,8 @@
         { a: '#ff9966', b: '#ff5e62' }, { a: '#36d1dc', b: '#5b86e5' },
         { a: '#a1ffce', b: '#faffd1' }, { a: '#ffdee9', b: '#b5fffc' },
         { a: '#f7971e', b: '#ffd200' }, { a: '#23252a', b: '#3a3d44' },
-        { a: '#da22ff', b: '#9733ee', pro: true }, { a: '#0f2027', b: '#2c5364', pro: true },
-        { a: '#11998e', b: '#38ef7d', pro: true }, { a: '#fc4a1a', b: '#f7b733', pro: true }
+        { a: '#da22ff', b: '#9733ee' }, { a: '#0f2027', b: '#2c5364' },
+        { a: '#11998e', b: '#38ef7d' }, { a: '#fc4a1a', b: '#f7b733' }
       ];
       var TEMPLATES = [
         { bg: 'gradient', a: '#ff9966', b: '#ff5e62', angle: 135, pad: 72, rad: 20, sh: 50, chrome: false },
@@ -674,10 +647,10 @@
         { bg: 'gradient', a: '#ffdee9', b: '#b5fffc', angle: 135, pad: 76, rad: 28, sh: 40, chrome: false },
         { bg: 'solid', solid: '#23252a', pad: 84, rad: 16, sh: 70, chrome: false },
         { bg: 'solid', solid: '#f5f1ea', pad: 96, rad: 12, sh: 28, chrome: false },
-        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false, pro: true },
-        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true, pro: true },
-        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false, pro: true },
-        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false, pro: true }
+        { bg: 'mesh', a: '#7b5cff', b: '#ff5e9c', c: '#2dd4ff', pad: 80, rad: 24, sh: 60, chrome: false },
+        { bg: 'gradient', a: '#0f2027', b: '#2c5364', angle: 150, pad: 72, rad: 14, sh: 75, chrome: true },
+        { bg: 'gradient', a: '#f7971e', b: '#ffd200', angle: 125, pad: 68, rad: 26, sh: 45, chrome: false },
+        { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, chrome: false }
       ];
 
       /* ================= helpers ================= */
@@ -867,11 +840,9 @@
           b.type = 'button';
           b.className = 'tpl' + (S.tplIndex === i ? ' on' : '');
           b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span>' +
-            '<span class="nm"></span>' +
-            (tp.pro && !pro ? '<span class="lock">PRO</span>' : '');
+            '<span class="nm"></span>';
           b.querySelector('.nm').textContent = t('tpl_names')[i];
           b.addEventListener('click', function () {
-            if (tp.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             applyTemplate(i);
           });
           grid.appendChild(b);
@@ -897,9 +868,7 @@
           b.className = 'swatch';
           b.style.background = 'linear-gradient(135deg,' + g.a + ',' + g.b + ')';
           b.setAttribute('aria-label', 'gradient ' + (i + 1));
-          if (g.pro && !pro) b.innerHTML = '<span class="lock">PRO</span>';
           b.addEventListener('click', function () {
-            if (g.pro && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             S.bgType = 'gradient'; S.gradA = g.a; S.gradB = g.b; S.tplIndex = -1;
             syncControls(); scheduleRender();
           });
@@ -1003,16 +972,7 @@
         } catch (e) { toast(t('toast_copy_fail')); }
       }
 
-      /* ================= pro ================= */
-      var dlg = $('pro-dialog');
-      function openPro() { if (pro) { toast(t('pro_on')); return; } if (dlg.showModal) dlg.showModal(); }
-      function setPro() {
-        pro = true;
-        $('pro-open').classList.add('unlocked');
-        $('pro-open').querySelector('span').textContent = t('pro_on');
-        $('scale-3x').textContent = '3×';
-        buildTemplates(); buildSwatches();
-      }
+
 
       /* ================= events ================= */
       function bind() {
@@ -1044,7 +1004,6 @@
         document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
           b.addEventListener('click', function () {
             var v = b.getAttribute('data-bgt');
-            if (v === 'mesh' && !pro) { openPro(); toast(t('toast_pro_need')); return; }
             S.bgType = v; S.tplIndex = -1; syncControls(); scheduleRender();
           });
         });
@@ -1079,13 +1038,10 @@
 
         $('scale-sel').addEventListener('change', function () {
           var v = parseInt(this.value, 10);
-          if (v === 3 && !pro) { this.value = String(S.scale); openPro(); toast(t('toast_pro_need')); return; }
           S.scale = v; updateMeta();
         });
         $('download-btn').addEventListener('click', doDownload);
         $('copy-btn').addEventListener('click', doCopy);
-
-        $('pro-open').addEventListener('click', openPro);
 
         var gw = $('guide-wrap');
         var gt = $('guide-toggle');
@@ -1096,13 +1052,6 @@
             gt.querySelector('.gt-label').textContent = collapsed ? t('guide_show') : t('guide_hide');
           });
         }
-        $('pro-close').addEventListener('click', function () { dlg.close(); });
-        $('pro-apply').addEventListener('click', function () {
-          var code = $('pro-code').value.trim().toUpperCase();
-          if (code === 'PRO2026' || code === 'SHOTFRAME') {
-            setPro(); dlg.close(); toast(t('toast_pro_ok'));
-          } else { toast(t('toast_pro_bad')); }
-        });
       }
       function syncSegOnly() {
         document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
@@ -1147,7 +1096,6 @@
       buildTemplates();
       buildSwatches();
       syncControls();
-      if (pro) setPro();
       render();
     })();
     </script>  </body>
