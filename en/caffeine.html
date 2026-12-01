@@ -180,15 +180,137 @@
       transition: width 0.3s ease, background 0.3s ease;
     }
 
-    /* Main Split Layout */
+    /* Hero Stage: Human Body Gauge + Decay Curve */
+    .tool-workbench .cf-hero-stage {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .tool-workbench .cf-hero-stage { grid-template-columns: 1fr; }
+    }
+
+    /* Main Split Layout: Logger + History */
     .tool-workbench .cf-main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
     @media (max-width: 960px) {
       .tool-workbench .cf-main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Body Gauge Styles */
+    .tool-workbench .cf-body-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tool-workbench .cf-body-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .tool-workbench .cf-body-svg-wrap {
+      width: 110px;
+      height: 202px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #f8fbf9;
+      border: 1px solid var(--cf-border);
+      border-radius: 14px;
+      padding: 6px;
+    }
+    .tool-workbench .cf-body-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    @keyframes cfBodyShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5px, 0.5px); }
+      50% { transform: translate(1.5px, -0.5px); }
+      75% { transform: translate(-1px, -0.5px); }
+    }
+    .tool-workbench .cf-body-svg.is-jitter {
+      animation: cfBodyShake 0.25s infinite linear;
+    }
+    .tool-workbench #body-fill-group {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tool-workbench .cf-body-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tool-workbench .cf-body-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .tool-workbench .cf-body-state-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--cf-ink);
+      line-height: 1.25;
+    }
+    .tool-workbench .cf-body-state-desc {
+      font-size: 0.78rem;
+      color: var(--cf-muted);
+      line-height: 1.45;
+    }
+    .tool-workbench .cf-stages-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid var(--cf-border);
+      padding-top: 10px;
+    }
+    .tool-workbench .cf-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      color: var(--cf-muted);
+      transition: all 0.15s;
+    }
+    .tool-workbench .cf-stage-row.active {
+      font-weight: 700;
+      color: var(--cf-ink);
+      background: var(--cf-green-soft);
+      box-shadow: inset 3px 0 0 var(--cf-green);
+    }
+    .tool-workbench .cf-stage-row.active.lvl-warn {
+      background: #fef3c7;
+      box-shadow: inset 3px 0 0 #d97706;
+    }
+    .tool-workbench .cf-stage-row.active.lvl-danger {
+      background: #fee2e2;
+      box-shadow: inset 3px 0 0 #dc2626;
+    }
+    .tool-workbench .cf-settings-grid-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .tool-workbench .cf-settings-grid-inner { grid-template-columns: 1fr; }
     }
 
     .tool-workbench .cf-panel {
@@ -361,6 +483,7 @@
       font-size: 0.84rem;
     }
     .tool-workbench .cf-time-bar select,
+    .tool-workbench .cf-time-bar input[type="date"],
     .tool-workbench .cf-time-bar input[type="time"],
     .tool-workbench .cf-input {
       border: 1px solid var(--cf-border);
@@ -705,14 +828,73 @@
           </div>
         </div>
 
-        <!-- Chart + Drink Logger -->
-        <div class="cf-main-grid">
-          <!-- Left: Curve Canvas & What-If -->
+        <!-- Hero Stage: Human Body Gauge + Curve -->
+        <div class="cf-hero-stage">
+          <!-- Left: Human Silhouette Tank & Body State -->
+          <div class="cf-panel cf-body-panel">
+            <div>
+              <div class="cf-panel-head" style="margin-bottom:10px;">
+                <h2 class="cf-panel-title">🧍 Body Load &amp; Live State</h2>
+                <span class="cf-panel-hint" id="body-time-lbl">Live Right Now</span>
+              </div>
+
+              <div class="cf-body-visual-row">
+                <div class="cf-body-svg-wrap">
+                  <svg viewBox="0 0 120 218" class="cf-body-svg" id="cf-body-svg" aria-label="Body caffeine level figure">
+                    <defs>
+                      <clipPath id="cfBodyClip">
+                        <circle cx="60" cy="30" r="18.5"></circle>
+                        <path d="M 52 46 L 68 46 L 68 54 C 84 55, 94 63, 96 79 L 101 121 C 102 127, 92 129, 90 122 L 84 85 L 80 131 L 82 199 C 82 207, 67 207, 66 199 L 63 143 L 57 143 L 54 199 C 53 207, 38 207, 38 199 L 40 131 L 36 85 L 30 122 C 28 129, 18 127, 19 121 L 24 79 C 26 63, 36 55, 52 54 Z"></path>
+                      </clipPath>
+                      <linearGradient id="cfBodyLiqGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" id="body-grad-top" stop-color="#386641" stop-opacity="0.85"></stop>
+                        <stop offset="100%" id="body-grad-bot" stop-color="#2b5133" stop-opacity="0.98"></stop>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Unfilled silhouette base -->
+                    <circle cx="60" cy="30" r="18.5" fill="#eaf0eb"></circle>
+                    <path d="M 52 46 L 68 46 L 68 54 C 84 55, 94 63, 96 79 L 101 121 C 102 127, 92 129, 90 122 L 84 85 L 80 131 L 82 199 C 82 207, 67 207, 66 199 L 63 143 L 57 143 L 54 199 C 53 207, 38 207, 38 199 L 40 131 L 36 85 L 30 122 C 28 129, 18 127, 19 121 L 24 79 C 26 63, 36 55, 52 54 Z" fill="#eaf0eb"></path>
+
+                    <!-- Liquid Level Clip Group -->
+                    <g clip-path="url(#cfBodyClip)">
+                      <g id="body-fill-group" transform="translate(0, 210)">
+                        <path d="M -10 0 Q 25 -7, 60 0 T 130 0 L 130 230 L -10 230 Z" fill="url(#cfBodyLiqGrad)"></path>
+                      </g>
+                    </g>
+
+                    <!-- Silhouette Border -->
+                    <circle cx="60" cy="30" r="18.5" fill="none" stroke="#386641" stroke-width="2.2" id="body-head-stroke"></circle>
+                    <path d="M 52 47 L 68 47 L 68 54 C 84 55, 94 63, 96 79 L 101 121 C 102 127, 92 129, 90 122 L 84 85 L 80 131 L 82 199 C 82 207, 67 207, 66 199 L 63 143 L 57 143 L 54 199 C 53 207, 38 207, 38 199 L 40 131 L 36 85 L 30 122 C 28 129, 18 127, 19 121 L 24 79 C 26 63, 36 55, 52 54 Z" fill="none" stroke="#386641" stroke-width="2.2" stroke-linejoin="round" id="body-outline-stroke"></path>
+
+                    <!-- Dynamic Face & Effects -->
+                    <g id="body-face"></g>
+                  </svg>
+                </div>
+
+                <div class="cf-body-info">
+                  <span class="cf-body-badge" id="body-mg-badge" style="background:#eaf3ed;color:#386641;">0 mg · 0%</span>
+                  <div class="cf-body-state-title" id="body-state-title">--</div>
+                  <div class="cf-body-state-desc" id="body-state-desc">--</div>
+                </div>
+              </div>
+            </div>
+
+              <div class="cf-stages-ladder" id="body-stages-ladder">
+                <div class="cf-stage-row" data-lvl="0"><span>🌿 0–25 mg</span><span>Cleared / Sleep-Ready</span></div>
+                <div class="cf-stage-row" data-lvl="1"><span>☕ 26–100 mg</span><span>Mild Buzz / Calm Lift</span></div>
+                <div class="cf-stage-row" data-lvl="2"><span>⚡ 101–220 mg</span><span>Peak Focus Zone</span></div>
+                <div class="cf-stage-row" data-lvl="3"><span>🔥 221–350 mg</span><span>High Load / Wired</span></div>
+                <div class="cf-stage-row" data-lvl="4"><span>🚨 &gt;350 mg</span><span>Overload / Jittery</span></div>
+              </div>
+          </div>
+
+          <!-- Right: Decay Curve Canvas & What-If -->
           <div class="cf-panel">
             <div class="cf-panel-head">
               <div>
                 <h2 class="cf-panel-title">📈 Caffeine Decay Curve (30-Hour View)</h2>
-                <div class="cf-panel-hint">Hover or scrub across the curve to inspect any time</div>
+                <div class="cf-panel-hint">Hover or scrub the curve — the body gauge updates live</div>
               </div>
               <button type="button" class="cf-btn" id="btn-load-sample">✨ Load Sample Day</button>
             </div>
@@ -728,7 +910,6 @@
               </div>
             </div>
 
-            <!-- What-if simulator -->
             <div class="cf-whatif-box">
               <div class="cf-whatif-title">🔮 "What If I Have One More Drink Now?" Simulator</div>
               <div class="cf-whatif-chips" id="whatif-chips">
@@ -742,20 +923,19 @@
               <div class="cf-whatif-res" id="whatif-res" style="display:none;"></div>
             </div>
           </div>
+        </div>
 
-          <!-- Right: Log a Drink -->
+        <!-- Logger + Full Saved History -->
+        <div class="cf-main-grid">
           <div class="cf-panel">
             <div class="cf-panel-head">
               <h2 class="cf-panel-title">🥤 Log a Drink</h2>
             </div>
 
             <div class="cf-time-bar">
-              <span>Day:</span>
-              <select id="log-day">
-                <option value="0" selected>Today</option>
-                <option value="-1">Yesterday</option>
-              </select>
-              <span>Time Consumed:</span>
+              <span>Date:</span>
+              <input type="date" id="log-date">
+              <span>Time:</span>
               <input type="time" id="log-time">
               <div style="display:flex;gap:4px;margin-left:auto;">
                 <button type="button" class="cf-chip" id="btn-time-now">Now</button>
@@ -779,85 +959,87 @@
               <button type="button" class="cf-btn primary" id="btn-add-custom">+ Log Drink</button>
             </div>
           </div>
-        </div>
 
-        <!-- Bottom Split: Drink Log + Settings -->
-        <div class="cf-bottom-grid">
           <div class="cf-panel">
             <div class="cf-panel-head">
-              <h2 class="cf-panel-title">📝 Drink Log <span id="log-count" style="color:var(--cf-muted);font-weight:500;font-size:0.88rem;">(0)</span></h2>
+              <h2 class="cf-panel-title">📝 Saved Drink History <span id="log-count" style="color:var(--cf-muted);font-weight:500;font-size:0.86rem;">(0)</span></h2>
               <button type="button" class="cf-btn danger" id="btn-clear-logs">Clear All</button>
             </div>
-            <div class="cf-log-list" id="log-list"></div>
+            <div class="cf-log-list" id="log-list" style="max-height: 410px;"></div>
           </div>
+        </div>
 
-          <div class="cf-panel">
-            <div class="cf-panel-head">
-              <h2 class="cf-panel-title">⚙️ Personal Sensitivity &amp; Sleep Settings</h2>
-            </div>
-
-            <div class="cf-wizard-box">
-              <div class="cf-wizard-head">
-                <span>🪄 2-Sec Sensitivity &amp; Limit Estimator</span>
-                <label style="font-size:0.8rem;font-weight:600;color:var(--cf-ink);display:flex;align-items:center;gap:4px;">
-                  Weight <input type="number" class="cf-input" id="wiz-weight" value="68" min="35" max="150" style="width:62px;padding:2px 6px;text-align:center;"> kg
-                </label>
-              </div>
-              <div class="cf-presets-inline" id="wiz-factors">
-                <button type="button" class="cf-chip" data-factor="sensitive">🧬 Caffeine sensitive</button>
-                <button type="button" class="cf-chip" data-factor="smoker">🚬 Regular smoker (faster)</button>
-                <button type="button" class="cf-chip" data-factor="pregnant">🤰 Pregnant / Oral pill</button>
-              </div>
-              <div class="cf-wizard-preview">
-                <span id="wiz-rec-txt">Est: 5.0h half-life · 390mg max</span>
-                <button type="button" class="cf-btn primary" id="btn-apply-wiz" style="padding:4px 10px;font-size:0.78rem;">Apply</button>
-              </div>
-            </div>
-
-            <div class="cf-setting-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div class="cf-setting-head" style="margin-bottom:0;">
-                <label for="pref-bedtime">🌙 Bedtime</label>
-                <input type="time" class="cf-input" id="pref-bedtime" value="23:00">
-              </div>
-              <div class="cf-setting-head" style="margin-bottom:0;">
-                <label for="pref-waketime">☀️ Wake-Up</label>
-                <input type="time" class="cf-input" id="pref-waketime" value="07:00">
+        <!-- Settings Panel Full Width -->
+        <div class="cf-panel">
+          <div class="cf-panel-head">
+            <h2 class="cf-panel-title">⚙️ Personal Sensitivity &amp; Sleep Settings</h2>
+          </div>
+          <div class="cf-settings-grid-inner">
+            <div>
+              <div class="cf-wizard-box" style="margin-bottom:0;">
+                <div class="cf-wizard-head">
+                  <span>🪄 2-Sec Sensitivity &amp; Limit Estimator</span>
+                  <label style="font-size:0.8rem;font-weight:600;color:var(--cf-ink);display:flex;align-items:center;gap:4px;">
+                    Weight <input type="number" class="cf-input" id="wiz-weight" value="68" min="35" max="150" style="width:62px;padding:2px 6px;text-align:center;"> kg
+                  </label>
+                </div>
+                <div class="cf-presets-inline" id="wiz-factors">
+                  <button type="button" class="cf-chip" data-factor="sensitive">🧬 Caffeine sensitive</button>
+                  <button type="button" class="cf-chip" data-factor="smoker">🚬 Regular smoker (faster)</button>
+                  <button type="button" class="cf-chip" data-factor="pregnant">🤰 Pregnant / Oral pill</button>
+                </div>
+                <div class="cf-wizard-preview">
+                  <span id="wiz-rec-txt">Est: 5.0h half-life · 390mg max</span>
+                  <button type="button" class="cf-btn primary" id="btn-apply-wiz" style="padding:4px 10px;font-size:0.78rem;">Apply</button>
+                </div>
               </div>
             </div>
+            <div>
+              <div class="cf-setting-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="cf-setting-head" style="margin-bottom:0;">
+                  <label for="pref-bedtime">🌙 Bedtime</label>
+                  <input type="time" class="cf-input" id="pref-bedtime" value="23:00">
+                </div>
+                <div class="cf-setting-head" style="margin-bottom:0;">
+                  <label for="pref-waketime">☀️ Wake-Up</label>
+                  <input type="time" class="cf-input" id="pref-waketime" value="07:00">
+                </div>
+              </div>
 
-            <div class="cf-setting-row">
-              <div class="cf-setting-head">
-                <label for="pref-halflife">Caffeine Half-Life (Hours)</label>
-                <span id="pref-halflife-val" style="color:var(--cf-green);font-weight:700;">5.0 h</span>
+              <div class="cf-setting-row">
+                <div class="cf-setting-head">
+                  <label for="pref-halflife">Caffeine Half-Life (Hours)</label>
+                  <span id="pref-halflife-val" style="color:var(--cf-green);font-weight:700;">5.0 h</span>
+                </div>
+                <input type="range" class="cf-range" id="pref-halflife" min="2.0" max="10.0" step="0.5" value="5.0">
+                <div class="cf-presets-inline" id="hl-presets">
+                  <button type="button" class="cf-chip" data-hl="3.5">Fast (3.5h)</button>
+                  <button type="button" class="cf-chip active" data-hl="5.0">Average (5.0h)</button>
+                  <button type="button" class="cf-chip" data-hl="7.0">Sensitive (7.0h)</button>
+                  <button type="button" class="cf-chip" data-hl="9.0">Very Slow (9.0h)</button>
+                </div>
               </div>
-              <input type="range" class="cf-range" id="pref-halflife" min="2.0" max="10.0" step="0.5" value="5.0">
-              <div class="cf-presets-inline" id="hl-presets">
-                <button type="button" class="cf-chip" data-hl="3.5">Fast (3.5h)</button>
-                <button type="button" class="cf-chip active" data-hl="5.0">Average (5.0h)</button>
-                <button type="button" class="cf-chip" data-hl="7.0">Sensitive (7.0h)</button>
-                <button type="button" class="cf-chip" data-hl="9.0">Very Slow (9.0h)</button>
-              </div>
-            </div>
 
-            <div class="cf-setting-row">
-              <div class="cf-setting-head">
-                <label for="pref-thresh">Bedtime Safe Threshold (mg)</label>
-                <span id="pref-thresh-val" style="color:var(--cf-green);font-weight:700;">50 mg</span>
+              <div class="cf-setting-row">
+                <div class="cf-setting-head">
+                  <label for="pref-thresh">Bedtime Safe Threshold (mg)</label>
+                  <span id="pref-thresh-val" style="color:var(--cf-green);font-weight:700;">50 mg</span>
+                </div>
+                <input type="range" class="cf-range" id="pref-thresh" min="15" max="150" step="5" value="50">
+                <div class="cf-presets-inline" id="th-presets">
+                  <button type="button" class="cf-chip" data-th="25">Light Sleeper 25mg</button>
+                  <button type="button" class="cf-chip active" data-th="50">Balanced 50mg</button>
+                  <button type="button" class="cf-chip" data-th="100">Tolerant 100mg</button>
+                </div>
               </div>
-              <input type="range" class="cf-range" id="pref-thresh" min="15" max="150" step="5" value="50">
-              <div class="cf-presets-inline" id="th-presets">
-                <button type="button" class="cf-chip" data-th="25">Light Sleeper 25mg</button>
-                <button type="button" class="cf-chip active" data-th="50">Balanced 50mg</button>
-                <button type="button" class="cf-chip" data-th="100">Tolerant 100mg</button>
-              </div>
-            </div>
 
-            <div class="cf-setting-row">
-              <div class="cf-setting-head">
-                <label for="pref-limit">Daily Limit (mg)</label>
-                <span id="pref-limit-val" style="color:var(--cf-green);font-weight:700;">400 mg</span>
+              <div class="cf-setting-row">
+                <div class="cf-setting-head">
+                  <label for="pref-limit">Daily Limit (mg)</label>
+                  <span id="pref-limit-val" style="color:var(--cf-green);font-weight:700;">400 mg</span>
+                </div>
+                <input type="range" class="cf-range" id="pref-limit" min="100" max="600" step="50" value="400">
               </div>
-              <input type="range" class="cf-range" id="pref-limit" min="100" max="600" step="50" value="400">
             </div>
           </div>
         </div>
@@ -1011,7 +1193,19 @@
         half_title: "Toggle half cup (50%) / full cup (100%)",
         wiz_tpl: "Rec: {hl}h half-life · {lim}mg limit · {th}mg threshold",
         toast_wiz: "Applied personalized metabolism profile!",
-        report_wake: "• Est. at Wake-up ({wake}): {wakemg} mg"
+        report_wake: "• Est. at Wake-up ({wake}): {wakemg} mg",
+        cleared_tag: "✓ Cleared",
+        log_stats: "{all} saved · {today} today",
+        confirm_clear: "Clear all {all} saved drink logs from local storage?",
+        body_live: "Live Right Now",
+        body_preview: "Preview {time}",
+        states: [
+          { title: "🌿 Cleared / Sleep-Ready", desc: "Adenosine receptors are mostly clear. Your nervous system is relaxed and primed for restorative deep sleep.", top: "#52b788", bot: "#386641", stroke: "#386641", badgeBg: "#eaf3ed", badgeInk: "#2e7d4a", lvl: 0 },
+          { title: "☕ Mild Buzz / Gentle Lift", desc: "Light alertness without jitteriness. Heart rate remains steady; ideal for smooth everyday focus.", top: "#40916c", bot: "#2d6a4f", stroke: "#2d6a4f", badgeBg: "#e6f4ea", badgeInk: "#1e6b3a", lvl: 1 },
+          { title: "⚡ Peak Focus / Flow Zone", desc: "You are in the cognitive sweet spot with crisp reaction speed and alertness. Keep an eye on your cutoff time.", top: "#e9c46a", bot: "#d97706", stroke: "#b45309", badgeBg: "#fef3c7", badgeInk: "#b45309", lvl: 2 },
+          { title: "🔥 High Load / Wired Alert", desc: "Sympathetic arousal is elevated—you may feel restless or fast-pulsed. Hydrate with water and pause refills.", top: "#f97316", bot: "#ea580c", stroke: "#c2410c", badgeBg: "#ffedd5", badgeInk: "#c2410c", lvl: 3 },
+          { title: "🚨 Caffeine Overload / Jittery", desc: "Heavy nervous system load! High risk of racing heart, hand tremors, stomach discomfort, and disrupted sleep.", top: "#ef4444", bot: "#b91c1c", stroke: "#991b1b", badgeBg: "#fee2e2", badgeInk: "#b91c1c", lvl: 4 }
+        ]
       };
       var DRINKS = [
         { "cat": "coffee", "icon": "☕", "name": "Americano / Drip (Medium)", "mg": 150, "note": "~12 oz · Double shot" },
@@ -1063,9 +1257,8 @@
             }
           }
         } catch (e) {}
-        // prune logs older than 48h to keep localStorage clean
-        var cutoff = Date.now() - 48 * 3600 * 1000;
-        logs = logs.filter(function(item) { return item && item.ts > cutoff; });
+        // Keep all valid user history permanently in localStorage
+        logs = logs.filter(function(item) { return item && typeof item.ts === 'number' && item.mg > 0; });
       }
       function saveState() {
         try {
@@ -1080,18 +1273,19 @@
         var d = new Date(ts);
         return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
       }
+      function fmtDateStr(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
       function setLogTimeOffset(hoursAgo) {
         var d = new Date(Date.now() - hoursAgo * 3600 * 1000);
-        var today = new Date();
-        var isYesterday = d.getDate() !== today.getDate();
-        $('log-day').value = isYesterday ? '-1' : '0';
+        $('log-date').value = fmtDateStr(d);
         $('log-time').value = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
       }
       function getInputTimestamp() {
-        var dayOffset = parseInt($('log-day').value, 10) || 0;
+        var dateStr = $('log-date').value;
         var hm = ($('log-time').value || fmtTime(Date.now())).split(':');
-        var d = new Date();
-        d.setDate(d.getDate() + dayOffset);
+        var d = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+        if (isNaN(d.getTime())) d = new Date();
         d.setHours(parseInt(hm[0], 10) || 0, parseInt(hm[1], 10) || 0, 0, 0);
         return d.getTime();
       }
@@ -1132,7 +1326,9 @@
       }
       function totalAt(targetTs, extraDrink) {
         var sum = 0;
+        var maxAgeMs = 7 * 24 * 3600 * 1000;
         for (var i = 0; i < logs.length; i++) {
+          if (targetTs - logs[i].ts > maxAgeMs) continue;
           sum += singleDoseAt(logs[i].mg, logs[i].ts, targetTs, prefs.halfLife);
         }
         if (extraDrink && extraDrink.mg > 0) {
@@ -1203,19 +1399,38 @@
       /* Render Logs List */
       function renderLogs() {
         var list = $('log-list');
-        $('log-count').textContent = '(' + logs.length + ')';
+        var nowD = new Date();
+        var todayStr = fmtDateStr(nowD);
+        var yestD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - 1);
+        var yestStr = fmtDateStr(yestD);
+        var todayCount = 0;
+        for (var k = 0; k < logs.length; k++) {
+          if (fmtDateStr(new Date(logs[k].ts)) === todayStr) todayCount++;
+        }
+        $('log-count').textContent = '(' + T.log_stats.replace('{all}', logs.length).replace('{today}', todayCount) + ')';
+
         if (logs.length === 0) {
-          list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--cf-muted);font-size:0.86rem;">No drinks logged yet. Click any preset above or load the sample day.</div>';
+          list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--cf-muted);font-size:0.86rem;">No records yet. All logged drinks stay saved locally in your browser!</div>';
           return;
         }
         list.innerHTML = '';
         var now = Date.now();
-        var todayDate = new Date().getDate();
         logs.forEach(function(item) {
           var d = new Date(item.ts);
-          var dayTag = d.getDate() === todayDate ? T.today_prefix : T.yest_prefix;
+          var ds = fmtDateStr(d);
+          var dayTag = ds === todayStr ? T.today_prefix : (ds === yestStr ? T.yest_prefix : pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()));
           var rem = singleDoseAt(item.mg, item.ts, now, prefs.halfLife);
-          var statusTxt = item.ts > now ? T.future_tag : ((now - item.ts) < 1800000 ? T.peak_tag : T.rem_tag.replace('{mg}', Math.round(rem)));
+          var remRound = Math.round(rem);
+          var statusTxt;
+          if (item.ts > now) {
+            statusTxt = T.future_tag;
+          } else if ((now - item.ts) < 1800000) {
+            statusTxt = T.peak_tag;
+          } else if (remRound <= 0) {
+            statusTxt = T.cleared_tag;
+          } else {
+            statusTxt = T.rem_tag.replace('{mg}', remRound);
+          }
 
           var row = document.createElement('div');
           row.className = 'cf-log-item';
@@ -1229,7 +1444,7 @@
             '</div>' +
             '<div class="cf-log-right">' +
               '<button type="button" class="cf-half-btn' + (item.isHalf ? ' is-half' : '') + '" title="' + T.half_title + '">' + T.half_btn + '</button>' +
-              '<span class="cf-rem-badge">' + statusTxt + '</span>' +
+              '<span class="cf-rem-badge"' + (remRound <= 0 && item.ts <= now ? ' style="background:#f3f4f6;color:#6b7280;"' : '') + '>' + statusTxt + '</span>' +
               '<button type="button" class="cf-del-btn" title="' + T.del_title + '">✕</button>' +
             '</div>';
           row.querySelector('.cf-log-main div div').textContent = item.name;
@@ -1669,9 +1884,100 @@
         }
       }
 
+      function updateBodyGauge(mgVal, timeLabel) {
+        var mg = Math.max(0, Math.round(mgVal));
+        var st;
+        if (mg <= 25) st = T.states[0];
+        else if (mg <= 100) st = T.states[1];
+        else if (mg <= 220) st = T.states[2];
+        else if (mg <= 350) st = T.states[3];
+        else st = T.states[4];
+
+        // Fill height inside 210px height (y=210 empty -> y=10 full head)
+        var cap = Math.max(prefs.dailyLimit, 380);
+        var pct = Math.min(100, Math.round((mg / cap) * 100));
+        var yTranslate = Math.round(205 - (pct / 100) * 192);
+        var fillG = $('body-fill-group');
+        if (fillG) fillG.setAttribute('transform', 'translate(0, ' + yTranslate + ')');
+
+        $('body-grad-top').setAttribute('stop-color', st.top);
+        $('body-grad-bot').setAttribute('stop-color', st.bot);
+        $('body-head-stroke').setAttribute('stroke', st.stroke);
+        $('body-outline-stroke').setAttribute('stroke', st.stroke);
+
+        var svg = $('cf-body-svg');
+        if (svg) svg.classList.toggle('is-jitter', st.lvl === 4);
+
+        var faceG = $('body-face');
+        if (faceG) {
+          var fc = st.lvl >= 2 && pct > 84 ? '#ffffff' : st.stroke;
+          if (st.lvl === 0) {
+            // Peaceful resting face
+            faceG.innerHTML =
+              '<path d="M51 28 Q54 31 57 28" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M63 28 Q66 31 69 28" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M55 36 Q60 40 65 36" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>';
+          } else if (st.lvl === 1) {
+            // Cheerful alert face
+            faceG.innerHTML =
+              '<circle cx="54" cy="28" r="2" fill="' + fc + '"/>' +
+              '<circle cx="66" cy="28" r="2" fill="' + fc + '"/>' +
+              '<path d="M54 35 Q60 40 66 35" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>';
+          } else if (st.lvl === 2) {
+            // Peak energized grin + spark
+            faceG.innerHTML =
+              '<circle cx="53.5" cy="27.5" r="2.5" fill="' + fc + '"/>' +
+              '<circle cx="66.5" cy="27.5" r="2.5" fill="' + fc + '"/>' +
+              '<circle cx="54.2" cy="26.8" r="0.8" fill="#fff"/>' +
+              '<circle cx="67.2" cy="26.8" r="0.8" fill="#fff"/>' +
+              '<path d="M53 35 Q60 42 67 35" fill="none" stroke="' + fc + '" stroke-width="2" stroke-linecap="round"/>' +
+              '<path d="M84 18 L89 10 L87 18 L92 18 L86 27 L88 18 Z" fill="#d97706"/>';
+          } else if (st.lvl === 3) {
+            // Wide wired eyes + tense grin + side pulse arcs
+            faceG.innerHTML =
+              '<circle cx="53.5" cy="27" r="3" fill="none" stroke="' + fc + '" stroke-width="1.8"/>' +
+              '<circle cx="53.5" cy="27" r="1.1" fill="' + fc + '"/>' +
+              '<circle cx="66.5" cy="27" r="3" fill="none" stroke="' + fc + '" stroke-width="1.8"/>' +
+              '<circle cx="66.5" cy="27" r="1.1" fill="' + fc + '"/>' +
+              '<path d="M53 36 L56 34 L60 36 L64 34 L67 36" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M16 68 Q10 76 14 85" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M104 68 Q110 76 106 85" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>';
+          } else {
+            // Dizzy jittering overload face + warning waves
+            faceG.innerHTML =
+              '<circle cx="53" cy="27" r="3.5" fill="#fff" stroke="' + fc + '" stroke-width="1.6"/>' +
+              '<circle cx="53" cy="27" r="1.2" fill="' + fc + '"/>' +
+              '<circle cx="67" cy="27" r="3.5" fill="#fff" stroke="' + fc + '" stroke-width="1.6"/>' +
+              '<circle cx="67" cy="27" r="1.2" fill="' + fc + '"/>' +
+              '<path d="M52 37 Q56 33 60 37 T68 37" fill="none" stroke="' + fc + '" stroke-width="1.8" stroke-linecap="round"/>' +
+              '<path d="M13 62 Q6 75 11 90" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>' +
+              '<path d="M107 62 Q114 75 109 90" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>';
+          }
+        }
+
+        $('body-time-lbl').textContent = timeLabel || T.body_live;
+        var badge = $('body-mg-badge');
+        badge.textContent = mg + ' mg · ' + pct + '%';
+        badge.style.background = st.badgeBg;
+        badge.style.color = st.badgeInk;
+        $('body-state-title').textContent = st.title;
+        $('body-state-desc').textContent = st.desc;
+
+        document.querySelectorAll('#body-stages-ladder .cf-stage-row').forEach(function(row) {
+          var lvl = parseInt(row.getAttribute('data-lvl'), 10);
+          row.classList.remove('active', 'lvl-warn', 'lvl-danger');
+          if (lvl === st.lvl) {
+            row.classList.add('active');
+            if (lvl === 3) row.classList.add('lvl-warn');
+            if (lvl === 4) row.classList.add('lvl-danger');
+          }
+        });
+      }
+
       function updateAll() {
         renderLogs();
         updateKPIs();
+        updateBodyGauge(totalAt(Date.now()), T.body_live);
         drawCurve($('cf-canvas'));
       }
 
@@ -1719,6 +2025,8 @@
         });
 
         $('btn-clear-logs').addEventListener('click', function() {
+          if (logs.length === 0) return;
+          if (!window.confirm(T.confirm_clear.replace('{all}', logs.length))) return;
           logs = [];
           saveState();
           updateAll();
@@ -1730,11 +2038,14 @@
           function todayAt(h, m) {
             return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m, 0, 0).getTime();
           }
-          logs = [
+          logs = logs.filter(function(x) { return x.id !== 's1' && x.id !== 's2' && x.id !== 's3'; });
+          var samples = [
             { id: 's1', name: 'Morning Americano', mg: 150, icon: '☕', ts: todayAt(9, 15) },
             { id: 's2', name: 'Afternoon Milk Tea', mg: 140, icon: '🧋', ts: todayAt(14, 30) },
             { id: 's3', name: 'Evening Oolong Tea', mg: 45, icon: '🍃', ts: todayAt(18, 45) }
           ];
+          logs = samples.concat(logs);
+          logs.sort(function(a, b) { return b.ts - a.ts; });
           saveState();
           updateAll();
           toast(T.toast_sample);
@@ -1834,17 +2145,29 @@
           var x = clientX - rect.left - padL;
           if (x < 0 || x > gW) {
             hoverRatio = null;
+            updateBodyGauge(totalAt(Date.now()), T.body_live);
           } else {
             hoverRatio = Math.max(0, Math.min(1, x / gW));
+            var win = getChartWindow();
+            var hTs = win.start + hoverRatio * win.span;
+            updateBodyGauge(totalAt(hTs), T.body_preview.replace('{time}', fmtTime(hTs)));
           }
           drawCurve(cv);
         }
         cv.addEventListener('mousemove', function(e) { handleMove(e.clientX); });
-        cv.addEventListener('mouseleave', function() { hoverRatio = null; drawCurve(cv); });
+        cv.addEventListener('mouseleave', function() {
+          hoverRatio = null;
+          updateBodyGauge(totalAt(Date.now()), T.body_live);
+          drawCurve(cv);
+        });
         cv.addEventListener('touchmove', function(e) {
           if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
         }, { passive: true });
-        cv.addEventListener('touchend', function() { hoverRatio = null; drawCurve(cv); });
+        cv.addEventListener('touchend', function() {
+          hoverRatio = null;
+          updateBodyGauge(totalAt(Date.now()), T.body_live);
+          drawCurve(cv);
+        });
 
         window.addEventListener('resize', function() { drawCurve(cv); });
         setInterval(function() { updateKPIs(); drawCurve(cv); }, 60000);
