@@ -434,4 +434,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/shotframe"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/shotframe"/>
   </url>
+  <url>
+    <loc>https://tools.ucncn.cn/caffeine</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/caffeine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/caffeine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/caffeine"/>
+  </url>
+  <url>
+    <loc>https://tools.ucncn.cn/en/caffeine</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/caffeine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/caffeine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/caffeine"/>
+  </url>
 </urlset>
