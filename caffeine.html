@@ -509,6 +509,84 @@
       color: var(--cf-red);
       background: var(--cf-red-bg);
     }
+    .tool-workbench .cf-wake-pill {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #8f6e52;
+      background: #faf6f2;
+      border: 1px solid #ede4da;
+      border-radius: 7px;
+      padding: 3px 8px;
+      display: inline-block;
+      width: fit-content;
+    }
+    .tool-workbench .cf-half-btn {
+      border: 1px solid var(--cf-border);
+      background: #ffffff;
+      color: var(--cf-muted);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tool-workbench .cf-half-btn:hover {
+      border-color: var(--cf-green);
+      color: var(--cf-green);
+    }
+    .tool-workbench .cf-half-btn.is-half {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .tool-workbench .cf-log-time-edit {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--cf-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 1px 4px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tool-workbench .cf-log-time-edit:hover,
+    .tool-workbench .cf-log-time-edit:focus {
+      border-color: var(--cf-border);
+      background: #ffffff;
+      color: var(--cf-ink);
+      outline: none;
+    }
+    .tool-workbench .cf-wizard-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--cf-green-soft);
+      border: 1px solid #cbe0d0;
+      margin-bottom: 14px;
+    }
+    .tool-workbench .cf-wizard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cf-green);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tool-workbench .cf-wizard-preview {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--cf-ink);
+    }
 
     /* Settings Form */
     .tool-workbench .cf-setting-row {
@@ -610,6 +688,7 @@
             <div class="cf-kpi-label"><span>睡前预计剩余</span><span id="kpi-bed-time">23:00</span></div>
             <div class="cf-kpi-val"><span id="kpi-bed-val">0</span><span class="cf-kpi-unit">mg</span></div>
             <div class="cf-kpi-sub" id="kpi-bed-sub">--</div>
+            <div class="cf-wake-pill" id="kpi-wake-pill">☀️ --</div>
           </div>
 
           <div class="cf-kpi-card" id="kpi-cut-card">
@@ -717,10 +796,32 @@
               <h2 class="cf-panel-title">⚙️ 个人代谢敏感度与作息设置</h2>
             </div>
 
-            <div class="cf-setting-row">
-              <div class="cf-setting-head">
-                <label for="pref-bedtime">今晚计划睡觉时间</label>
+            <div class="cf-wizard-box">
+              <div class="cf-wizard-head">
+                <span>🪄 2秒智能测算个人半衰期与每日上限</span>
+                <label style="font-size:0.8rem;font-weight:600;color:var(--cf-ink);display:flex;align-items:center;gap:4px;">
+                  体重 <input type="number" class="cf-input" id="wiz-weight" value="62" min="35" max="150" style="width:62px;padding:2px 6px;text-align:center;"> kg
+                </label>
+              </div>
+              <div class="cf-presets-inline" id="wiz-factors">
+                <button type="button" class="cf-chip" data-factor="sensitive">🧬 喝茶/咖啡易心慌失眠</button>
+                <button type="button" class="cf-chip" data-factor="smoker">🚬 吸烟/快代谢体质</button>
+                <button type="button" class="cf-chip" data-factor="pregnant">🤰 孕期/哺乳/避孕药</button>
+              </div>
+              <div class="cf-wizard-preview">
+                <span id="wiz-rec-txt">推荐：半衰期 5.0h · 上限 350mg</span>
+                <button type="button" class="cf-btn primary" id="btn-apply-wiz" style="padding:4px 10px;font-size:0.78rem;">应用推荐</button>
+              </div>
+            </div>
+
+            <div class="cf-setting-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="cf-setting-head" style="margin-bottom:0;">
+                <label for="pref-bedtime">🌙 睡觉时间</label>
                 <input type="time" class="cf-input" id="pref-bedtime" value="23:00">
+              </div>
+              <div class="cf-setting-head" style="margin-bottom:0;">
+                <label for="pref-waketime">☀️ 起床时间</label>
+                <input type="time" class="cf-input" id="pref-waketime" value="07:00">
               </div>
             </div>
 
@@ -903,7 +1004,14 @@
         card_now: "此刻体内剩余",
         card_bed: "睡前预计剩余",
         card_tot: "今日累计摄入",
-        card_hl: "个人半衰期"
+        card_hl: "个人半衰期",
+        wake_pill: "☀️ 明早 {time} 醒来预计还剩 {mg} mg",
+        wake_label: "醒来",
+        half_btn: "½ 半杯",
+        half_title: "切换半杯 (50%) / 整杯 (100%)",
+        wiz_tpl: "推荐：半衰期 {hl}h · 日上限 {lim}mg · 睡前阈值 {th}mg",
+        toast_wiz: "已为你应用个性化代谢参数！",
+        report_wake: "• 明早 {wake} 醒来预计剩余：{wakemg} mg"
       };
       var DRINKS = [
         { "cat": "coffee", "icon": "☕", "name": "冰美式 / 美式咖啡 (中杯)", "mg": 150, "note": "约 355ml · 双份浓缩" },
@@ -927,7 +1035,8 @@
       var KEY_PREFS = 'noheartburn_caffeine_prefs_v1';
 
       var logs = [];
-      var prefs = { bedtime: '23:00', halfLife: 5.0, sleepThresh: 50, dailyLimit: 400 };
+      var prefs = { bedtime: '23:00', waketime: '07:00', halfLife: 5.0, sleepThresh: 50, dailyLimit: 400 };
+      var wizFactors = { sensitive: false, smoker: false, pregnant: false };
       var activeCat = 'all';
       var whatIf = { mg: 0, name: '' };
       var hoverRatio = null;
@@ -947,6 +1056,7 @@
             var p = JSON.parse(sPrefs);
             if (p) {
               if (p.bedtime) prefs.bedtime = p.bedtime;
+              if (p.waketime) prefs.waketime = p.waketime;
               if (p.halfLife) prefs.halfLife = parseFloat(p.halfLife);
               if (p.sleepThresh) prefs.sleepThresh = parseInt(p.sleepThresh, 10);
               if (p.dailyLimit) prefs.dailyLimit = parseInt(p.dailyLimit, 10);
@@ -998,6 +1108,17 @@
           }
         }
         return bed.getTime();
+      }
+      function getWaketimeTimestamp(bedTs) {
+        var hm = (prefs.waketime || '07:00').split(':');
+        var wh = parseInt(hm[0], 10) || 7;
+        var wm = parseInt(hm[1], 10) || 0;
+        var bd = new Date(bedTs);
+        var wake = new Date(bd.getFullYear(), bd.getMonth(), bd.getDate(), wh, wm, 0, 0);
+        if (wake.getTime() <= bedTs) {
+          wake.setDate(wake.getDate() + 1);
+        }
+        return wake.getTime();
       }
 
       /* Pharmacokinetic Model: 30m smooth rise + exponential half-life decay */
@@ -1072,7 +1193,7 @@
 
       function addDrink(name, mg, icon) {
         var ts = getInputTimestamp();
-        logs.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name, mg: mg, icon: icon || '☕', ts: ts });
+        logs.push({ id: Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name, mg: mg, fullMg: mg, isHalf: false, icon: icon || '☕', ts: ts });
         logs.sort(function(a, b) { return b.ts - a.ts; });
         saveState();
         updateAll();
@@ -1103,14 +1224,33 @@
               '<span style="font-size:1.3rem;">' + (item.icon || '☕') + '</span>' +
               '<div>' +
                 '<div style="font-weight:700;font-size:0.88rem;color:var(--cf-ink);"></div>' +
-                '<div class="cf-log-meta">' + dayTag + ' ' + fmtTime(item.ts) + ' · ' + item.mg + ' mg</div>' +
+                '<div class="cf-log-meta">' + dayTag + ' <input type="time" class="cf-log-time-edit" value="' + fmtTime(item.ts) + '"> · <strong>' + item.mg + ' mg</strong></div>' +
               '</div>' +
             '</div>' +
             '<div class="cf-log-right">' +
+              '<button type="button" class="cf-half-btn' + (item.isHalf ? ' is-half' : '') + '" title="' + T.half_title + '">' + T.half_btn + '</button>' +
               '<span class="cf-rem-badge">' + statusTxt + '</span>' +
               '<button type="button" class="cf-del-btn" title="' + T.del_title + '">✕</button>' +
             '</div>';
           row.querySelector('.cf-log-main div div').textContent = item.name;
+          row.querySelector('.cf-log-time-edit').addEventListener('change', function() {
+            if (!this.value) return;
+            var parts = this.value.split(':');
+            var nd = new Date(item.ts);
+            nd.setHours(parseInt(parts[0], 10) || 0, parseInt(parts[1], 10) || 0, 0, 0);
+            item.ts = nd.getTime();
+            logs.sort(function(a, b) { return b.ts - a.ts; });
+            saveState();
+            updateAll();
+          });
+          row.querySelector('.cf-half-btn').addEventListener('click', function() {
+            var base = item.fullMg || (item.isHalf ? item.mg * 2 : item.mg);
+            item.fullMg = base;
+            item.isHalf = !item.isHalf;
+            item.mg = item.isHalf ? Math.max(1, Math.round(base * 0.5)) : base;
+            saveState();
+            updateAll();
+          });
           row.querySelector('.cf-del-btn').addEventListener('click', function() {
             logs = logs.filter(function(x) { return x.id !== item.id; });
             saveState();
@@ -1124,8 +1264,10 @@
       function updateKPIs() {
         var now = Date.now();
         var bedTs = getBedtimeTimestamp();
+        var wakeTs = getWaketimeTimestamp(bedTs);
         var nowMg = Math.round(totalAt(now));
         var bedMg = Math.round(totalAt(bedTs));
+        var wakeMg = Math.round(totalAt(wakeTs));
         var totMg = Math.round(getTodayIntake());
 
         $('kpi-now-time').textContent = fmtTime(now);
@@ -1148,6 +1290,7 @@
 
         $('kpi-bed-time').textContent = prefs.bedtime;
         $('kpi-bed-val').textContent = bedMg;
+        $('kpi-wake-pill').textContent = T.wake_pill.replace('{time}', prefs.waketime).replace('{mg}', wakeMg);
         var bedCard = $('kpi-bed-card');
         bedCard.classList.remove('is-safe', 'is-warn', 'is-danger');
         if (bedMg <= prefs.sleepThresh) {
@@ -1230,6 +1373,7 @@
 
         var win = getChartWindow();
         var bedTs = getBedtimeTimestamp();
+        var wakeTs = getWaketimeTimestamp(bedTs);
         var nowTs = Date.now();
 
         // Sample points every 10 mins (180 points)
@@ -1251,7 +1395,7 @@
 
         // Bedtime Night Shading (Bedtime -> +8h)
         var nightStart = Math.max(win.start, Math.min(win.end, bedTs));
-        var nightEnd = Math.max(win.start, Math.min(win.end, bedTs + 8 * 3600000));
+        var nightEnd = Math.max(win.start, Math.min(win.end, wakeTs));
         if (nightEnd > nightStart) {
           var nx1 = xOf(nightStart), nx2 = xOf(nightEnd);
           ctx.fillStyle = 'rgba(30, 58, 45, 0.06)';
@@ -1367,6 +1511,20 @@
           ctx.fillStyle = bVal > prefs.sleepThresh ? '#dc2626' : '#2e7d4a';
           ctx.beginPath(); ctx.arc(xBed, yBed, 5.5, 0, Math.PI * 2); ctx.fill();
           ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+        }
+
+        // Waketime Dot
+        if (wakeTs >= win.start && wakeTs <= win.end) {
+          var xWake = xOf(wakeTs);
+          var wVal = totalAt(wakeTs);
+          var yWake = yOf(wVal);
+          ctx.fillStyle = '#eab308';
+          ctx.beginPath(); ctx.arc(xWake, yWake, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#92400e';
+          ctx.font = '700 11px sans-serif';
+          ctx.textAlign = xWake > W - 80 ? 'right' : 'left';
+          ctx.fillText('☀️ ' + T.wake_label + ' ' + Math.round(wVal) + 'mg', xWake + (xWake > W - 80 ? -6 : 6), Math.max(padT + 14, yWake - 10));
         }
 
         // Interactive Hover Scrub Crosshair & Tooltip
@@ -1491,8 +1649,11 @@
       }
 
       function copyTextReport() {
+        var bedTs = getBedtimeTimestamp();
+        var wakeTs = getWaketimeTimestamp(bedTs);
         var nowMg = Math.round(totalAt(Date.now()));
-        var bedMg = Math.round(totalAt(getBedtimeTimestamp()));
+        var bedMg = Math.round(totalAt(bedTs));
+        var wakeMg = Math.round(totalAt(wakeTs));
         var totMg = Math.round(getTodayIntake());
         var verdict = bedMg <= prefs.sleepThresh ? T.bed_safe : T.bed_warn;
         var text = [
@@ -1500,6 +1661,7 @@
           T.report_line1.replace('{tot}', totMg).replace('{lim}', prefs.dailyLimit),
           T.report_line2.replace('{now}', nowMg),
           T.report_line3.replace('{bed}', prefs.bedtime).replace('{bedmg}', bedMg).replace('{verdict}', verdict),
+          T.report_wake.replace('{wake}', prefs.waketime).replace('{wakemg}', wakeMg),
           T.report_line4
         ].join('\n');
         if (window.CleanTools && window.CleanTools.copyText) {
@@ -1515,6 +1677,7 @@
 
       function syncPrefsUI() {
         $('pref-bedtime').value = prefs.bedtime;
+        $('pref-waketime').value = prefs.waketime;
         $('pref-halflife').value = prefs.halfLife;
         $('pref-halflife-val').textContent = prefs.halfLife.toFixed(1) + ' h';
         $('pref-thresh').value = prefs.sleepThresh;
@@ -1593,6 +1756,47 @@
           prefs.bedtime = this.value || '23:00';
           saveState(); updateAll();
         });
+        $('pref-waketime').addEventListener('change', function() {
+          prefs.waketime = this.value || '07:00';
+          saveState(); updateAll();
+        });
+
+        function calcWizard() {
+          var wt = Math.max(35, Math.min(150, parseFloat($('wiz-weight').value) || 65));
+          var hl = 5.0;
+          if (wizFactors.sensitive) hl += 2.0;
+          if (wizFactors.smoker) hl -= 1.5;
+          if (wizFactors.pregnant) hl += 3.5;
+          hl = Math.max(2.0, Math.min(10.0, Math.round(hl * 2) / 2));
+
+          var lim = Math.round((wt * 5.7) / 50) * 50;
+          lim = Math.max(150, Math.min(400, lim));
+          if (wizFactors.pregnant) lim = Math.min(lim, 200);
+          var th = (wizFactors.sensitive || wizFactors.pregnant) ? 25 : 50;
+
+          $('wiz-rec-txt').textContent = T.wiz_tpl.replace('{hl}', hl.toFixed(1)).replace('{lim}', lim).replace('{th}', th);
+          return { hl: hl, lim: lim, th: th };
+        }
+        $('wiz-weight').addEventListener('input', calcWizard);
+        document.querySelectorAll('#wiz-factors button').forEach(function(b) {
+          b.addEventListener('click', function() {
+            var fac = b.getAttribute('data-factor');
+            wizFactors[fac] = !wizFactors[fac];
+            b.classList.toggle('active', wizFactors[fac]);
+            calcWizard();
+          });
+        });
+        $('btn-apply-wiz').addEventListener('click', function() {
+          var res = calcWizard();
+          prefs.halfLife = res.hl;
+          prefs.dailyLimit = res.lim;
+          prefs.sleepThresh = res.th;
+          syncPrefsUI();
+          saveState();
+          updateAll();
+          toast(T.toast_wiz);
+        });
+        calcWizard();
         $('pref-halflife').addEventListener('input', function() {
           prefs.halfLife = parseFloat(this.value);
           syncPrefsUI(); saveState(); updateAll();
