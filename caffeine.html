@@ -183,7 +183,7 @@
     /* Hero Stage: Human Body Gauge + Decay Curve */
     .tool-workbench .cf-hero-stage {
       display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -283,6 +283,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.75rem;
       padding: 4px 8px;
       border-radius: 7px;
@@ -500,7 +501,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      max-height: 290px;
+      max-height: 325px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -533,12 +534,11 @@
       min-width: 0;
     }
     .tool-workbench .cf-drink-name {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--cf-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.28;
+      margin-bottom: 2px;
     }
     .tool-workbench .cf-drink-note {
       font-size: 0.72rem;
@@ -614,7 +614,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 290px;
+      max-height: 325px;
       overflow-y: auto;
     }
     .tool-workbench .cf-panel.is-primary-focus {
@@ -653,7 +653,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
     }
     .tool-workbench .cf-log-prog-row {
       display: flex;
@@ -677,14 +678,17 @@
       font-weight: 700;
       color: var(--cf-muted);
       font-variant-numeric: tabular-nums;
-      min-width: 72px;
+      min-width: 98px;
+      white-space: nowrap;
+      flex-shrink: 0;
       text-align: right;
     }
     .tool-workbench .cf-log-main {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
+      flex: 1;
+      min-width: 175px;
     }
     .tool-workbench .cf-log-meta {
       font-size: 0.76rem;
@@ -2380,7 +2384,7 @@
         });
 
         window.addEventListener('resize', function() { drawCurve(cv); });
-        setInterval(function() { updateKPIs(); drawCurve(cv); }, 60000);
+        setInterval(function() { if (hoverRatio === null) updateAll(); }, 60000);
       }
 
       /* Init */

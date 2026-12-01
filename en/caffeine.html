@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google 代码 (GTM-W435M5M8) -->
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <!-- End Google 代码 -->
+  <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -183,7 +183,7 @@
     /* Hero Stage: Human Body Gauge + Decay Curve */
     .tool-workbench .cf-hero-stage {
       display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 20px;
       align-items: stretch;
     }
@@ -283,6 +283,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.75rem;
       padding: 4px 8px;
       border-radius: 7px;
@@ -500,7 +501,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      max-height: 290px;
+      max-height: 325px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -533,12 +534,11 @@
       min-width: 0;
     }
     .tool-workbench .cf-drink-name {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--cf-ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.28;
+      margin-bottom: 2px;
     }
     .tool-workbench .cf-drink-note {
       font-size: 0.72rem;
@@ -614,7 +614,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 290px;
+      max-height: 325px;
       overflow-y: auto;
     }
     .tool-workbench .cf-panel.is-primary-focus {
@@ -653,7 +653,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
     }
     .tool-workbench .cf-log-prog-row {
       display: flex;
@@ -677,14 +678,17 @@
       font-weight: 700;
       color: var(--cf-muted);
       font-variant-numeric: tabular-nums;
-      min-width: 72px;
+      min-width: 98px;
+      white-space: nowrap;
+      flex-shrink: 0;
       text-align: right;
     }
     .tool-workbench .cf-log-main {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
+      flex: 1;
+      min-width: 175px;
     }
     .tool-workbench .cf-log-meta {
       font-size: 0.76rem;
@@ -835,7 +839,7 @@
   </style>
 </head>
 <body>
-  <!-- 统一标准页头 -->
+  <!-- Standard Site Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="./" class="brand" title="Back to Tools Hub">
@@ -1269,10 +1273,10 @@
           var collapsed = wrap.classList.contains('collapsed');
           if (collapsed) {
             wrap.classList.remove('collapsed');
-            gTxt.textContent = '🔼 Collapse Guide &amp; FAQ';
+            gTxt.textContent = '🔼 Collapse Guide & FAQ';
           } else {
             wrap.classList.add('collapsed');
-            gTxt.textContent = '📖 Expand Pharmacology Guide &amp; FAQ';
+            gTxt.textContent = '📖 Expand Pharmacology Guide & FAQ';
             wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
@@ -1300,7 +1304,7 @@
         hover_time: "Time",
         hover_cur: "Active",
         hover_whatif: "With extra cup",
-        rem_tag: "{mg} mg left now",
+        rem_tag: "{mg} mg left",
         peak_tag: "Absorbing",
         future_tag: "Scheduled",
         today_prefix: "Today",
@@ -1357,7 +1361,7 @@
         { "cat": "coffee", "icon": "🥄", "name": "Freeze-Dried / Instant Coffee", "mg": 80, "note": "Single cup packet or capsule" },
         { "cat": "tea", "icon": "🧋", "name": "Craft Milk Tea / Boba Medium (470ml)", "mg": 105, "note": "Steeped tea base · Hidden caffeine" },
         { "cat": "tea", "icon": "🧋", "name": "Craft Milk Tea / Boba Large (700ml)", "mg": 155, "note": "Large tea base · Exceeds 1 Americano" },
-        { "cat": "tea", "icon": "🍋", "name": "Oolong / Lemon Iced Tea (700ml)", "mg": 115, "note": "Strong steeped tea base · Sleep sleeper" },
+        { "cat": "tea", "icon": "🍋", "name": "Oolong / Lemon Iced Tea (700ml)", "mg": 115, "note": "Strong steeped tea · Watch sleep" },
         { "cat": "tea", "icon": "🫧", "name": "Classic Pearl Milk Tea (500ml)", "mg": 80, "note": "Regular black tea milk tea" },
         { "cat": "tea", "icon": "🇭🇰", "name": "HK Style Milk Tea (500ml)", "mg": 180, "note": "Strong steeped Ceylon black tea" },
         { "cat": "tea", "icon": "🍃", "name": "Bottled Unsweetened Tea (500ml)", "mg": 70, "note": "Standard bottled oolong/green tea" },
@@ -2379,7 +2383,7 @@
         });
 
         window.addEventListener('resize', function() { drawCurve(cv); });
-        setInterval(function() { updateKPIs(); drawCurve(cv); }, 60000);
+        setInterval(function() { if (hoverRatio === null) updateAll(); }, 60000);
       }
 
       /* Init */
