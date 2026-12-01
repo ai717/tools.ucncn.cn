@@ -567,6 +567,38 @@
     }
     .tool-workbench .cf-custom-row input[type="text"] { flex: 1; min-width: 140px; }
     .tool-workbench .cf-custom-row input[type="number"] { width: 92px; }
+    .tool-workbench .cf-est-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fbf9;
+      border: 1px solid var(--cf-border);
+    }
+    .tool-workbench .cf-est-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-workbench .cf-est-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 520px) {
+      .tool-workbench .cf-est-grid { grid-template-columns: 1fr; }
+    }
+    .tool-workbench .cf-est-result {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* Logs & Settings Split */
     .tool-workbench .cf-bottom-grid {
@@ -953,10 +985,60 @@
 
             <div class="cf-drinks-grid" id="drinks-grid"></div>
 
-            <div class="cf-custom-row">
-              <input type="text" class="cf-input" id="custom-name" placeholder="Drink name (e.g. Iced Latte)" maxlength="30">
-              <input type="number" class="cf-input" id="custom-mg" placeholder="mg" min="1" max="1000">
-              <button type="button" class="cf-btn primary" id="btn-add-custom">+ Log Drink</button>
+            <div class="cf-est-box">
+              <div class="cf-est-head">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--cf-ink);">📏 Custom Drink Estimator (No need to guess mg)</span>
+                <div class="cf-tabs" id="custom-mode-tabs" style="margin-bottom:0;">
+                  <button type="button" class="cf-tab active" data-mode="ml" style="padding:3px 10px;font-size:0.76rem;">By ml / Size</button>
+                  <button type="button" class="cf-tab" data-mode="mg" style="padding:3px 10px;font-size:0.76rem;">Exact mg</button>
+                </div>
+              </div>
+
+              <!-- Mode A: Estimate by Base + ml -->
+              <div id="custom-panel-ml">
+                <div class="cf-est-grid">
+                  <select class="cf-input" id="est-base" aria-label="Beverage base">
+                    <option value="22|🧋">🧋 Craft Milk Tea / Boba (≈22mg/100ml)</option>
+                    <option value="36|🇭🇰">🇭🇰 HK / Thai Strong Milk Tea (≈36mg/100ml)</option>
+                    <option value="25|🥛">🥛 Latte / Iced Flavored Coffee (≈25mg/100ml)</option>
+                    <option value="38|☕">☕ Americano / Drip Coffee (≈38mg/100ml)</option>
+                    <option value="60|🧊">🧊 Cold Brew / Pour-Over (≈60mg/100ml)</option>
+                    <option value="14|🍃">🍃 Bottled Unsweetened Tea (≈14mg/100ml)</option>
+                    <option value="10|🥤">🥤 Iced Tea / Cola / Soda (≈10mg/100ml)</option>
+                    <option value="32|🔋">🔋 Energy Drink Can (≈32mg/100ml)</option>
+                  </select>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <input type="number" class="cf-input" id="est-ml" value="473" min="30" max="2000" step="10" style="width:100%;">
+                    <span style="font-size:0.82rem;font-weight:600;color:var(--cf-muted);">ml</span>
+                  </div>
+                </div>
+
+                <div class="cf-presets-inline" id="est-size-chips">
+                  <button type="button" class="cf-chip" data-ml="250">250ml (8.4oz)</button>
+                  <button type="button" class="cf-chip" data-ml="355">355ml Tall (12oz)</button>
+                  <button type="button" class="cf-chip active" data-ml="473">473ml Grande (16oz)</button>
+                  <button type="button" class="cf-chip" data-ml="590">590ml Venti (20oz)</button>
+                  <button type="button" class="cf-chip" data-ml="700">700ml Large Boba</button>
+                </div>
+
+                <div style="margin-top:8px;">
+                  <input type="text" class="cf-input" id="est-name" placeholder="Optional label (e.g. Iced Matcha / Grande Latte)" maxlength="30" style="width:100%;">
+                </div>
+
+                <div class="cf-est-result">
+                  <span style="font-size:0.84rem;color:var(--cf-ink);">Estimated Caffeine: <strong id="est-mg-out" style="color:var(--cf-green);font-size:1.05rem;">118 mg</strong> <span id="est-rate-hint" style="font-size:0.75rem;color:var(--cf-muted);"></span></span>
+                  <button type="button" class="cf-btn primary" id="btn-add-est">+ Log Estimated</button>
+                </div>
+              </div>
+
+              <!-- Mode B: Exact mg -->
+              <div id="custom-panel-mg" style="display:none;">
+                <div class="cf-custom-row" style="margin-top:0;padding-top:0;border-top:0;">
+                  <input type="text" class="cf-input" id="custom-name" placeholder="Drink name (e.g. Canned Nitro Brew)" maxlength="30">
+                  <input type="number" class="cf-input" id="custom-mg" placeholder="mg" min="1" max="1000">
+                  <button type="button" class="cf-btn primary" id="btn-add-custom">+ Log Drink</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1208,21 +1290,22 @@
         ]
       };
       var DRINKS = [
-        { "cat": "coffee", "icon": "☕", "name": "Americano / Drip (Medium)", "mg": 150, "note": "~12 oz · Double shot" },
-        { "cat": "coffee", "icon": "🥛", "name": "Latte / Cappuccino", "mg": 120, "note": "Standard cafe pour" },
-        { "cat": "coffee", "icon": "⚡", "name": "Single Espresso Shot", "mg": 64, "note": "1 oz standard extraction" },
-        { "cat": "coffee", "icon": "🧊", "name": "Cold Brew Coffee", "mg": 200, "note": "High-strength slow steep" },
-        { "cat": "coffee", "icon": "🫖", "name": "Pour-Over Black Coffee", "mg": 180, "note": "~10 oz brewed filter" },
-        { "cat": "coffee", "icon": "🥄", "name": "Instant Coffee (1 sachet)", "mg": 65, "note": "Standard 2g packet" },
-        { "cat": "tea", "icon": "🧋", "name": "Boba / Strong Milk Tea", "mg": 140, "note": "Brewed tea base · Hidden caffeine" },
-        { "cat": "tea", "icon": "🇭🇰", "name": "HK Style Milk Tea", "mg": 180, "note": "Strong steeped black tea" },
-        { "cat": "tea", "icon": "🍵", "name": "Matcha Latte", "mg": 70, "note": "Whole-leaf green tea powder" },
-        { "cat": "tea", "icon": "🍃", "name": "Green / Oolong Tea", "mg": 45, "note": "10 oz steeped cup" },
-        { "cat": "tea", "icon": "🍂", "name": "Black Tea / Earl Grey", "mg": 60, "note": "10 oz steeped cup" },
+        { "cat": "coffee", "icon": "☕", "name": "Americano / Drip (12oz / 355ml)", "mg": 135, "note": "Double espresso or medium filter" },
+        { "cat": "coffee", "icon": "🥛", "name": "Latte / Iced Flavored Coffee (16oz)", "mg": 120, "note": "Larger volume due to milk/ice" },
+        { "cat": "coffee", "icon": "⚡", "name": "Single Espresso Shot (1oz)", "mg": 64, "note": "+64mg per extra shot added" },
+        { "cat": "coffee", "icon": "🧊", "name": "Cold Brew Coffee (12oz / 355ml)", "mg": 200, "note": "High-strength slow steep" },
+        { "cat": "coffee", "icon": "🫖", "name": "Pour-Over Black Coffee (10oz / 300ml)", "mg": 180, "note": "Light/medium roast extraction" },
+        { "cat": "coffee", "icon": "🥄", "name": "Instant Coffee (1 sachet / 2g)", "mg": 65, "note": "Single packet brew" },
+        { "cat": "tea", "icon": "🧋", "name": "Craft Milk Tea / Boba Medium (470ml)", "mg": 105, "note": "Steeped tea base · Hidden caffeine" },
+        { "cat": "tea", "icon": "🧋", "name": "Craft Milk Tea / Boba Large (700ml)", "mg": 155, "note": "Large tea base · Exceeds 1 Americano" },
+        { "cat": "tea", "icon": "🇭🇰", "name": "HK Style Milk Tea (500ml)", "mg": 180, "note": "Strong steeped Ceylon black tea" },
+        { "cat": "tea", "icon": "🍃", "name": "Bottled Unsweetened Tea (500ml)", "mg": 70, "note": "Standard bottled oolong/green tea" },
+        { "cat": "tea", "icon": "🍵", "name": "Matcha Latte (16oz / 470ml)", "mg": 75, "note": "Whole-leaf green tea powder" },
+        { "cat": "tea", "icon": "🍂", "name": "Brewed Green / Black Tea (300ml)", "mg": 50, "note": "10 oz steeped mug" },
         { "cat": "energy", "icon": "🔋", "name": "Red Bull (250ml / 8.4oz)", "mg": 80, "note": "Standard slim can" },
-        { "cat": "energy", "icon": "🦖", "name": "Monster Energy (16 oz)", "mg": 160, "note": "Large energy can" },
+        { "cat": "energy", "icon": "🦖", "name": "Monster Energy (16oz / 473ml)", "mg": 160, "note": "Large energy can" },
         { "cat": "energy", "icon": "🥤", "name": "Cola / Diet Cola (330ml)", "mg": 34, "note": "Regular soda can" },
-        { "cat": "coffee", "icon": "🌿", "name": "Decaf Coffee", "mg": 5, "note": "Bedtime-friendly alternative" }
+        { "cat": "coffee", "icon": "🌿", "name": "Decaf Coffee (355ml)", "mg": 5, "note": "Bedtime-friendly alternative" }
       ];
 
       var KEY_LOGS = 'noheartburn_caffeine_logs_v1';
@@ -2023,6 +2106,50 @@
           $('custom-name').value = '';
           $('custom-mg').value = '';
         });
+
+        /* Custom ml/size Estimator Logic */
+        document.querySelectorAll('#custom-mode-tabs button').forEach(function(b) {
+          b.addEventListener('click', function() {
+            var mode = b.getAttribute('data-mode');
+            document.querySelectorAll('#custom-mode-tabs button').forEach(function(x) { x.classList.toggle('active', x === b); });
+            $('custom-panel-ml').style.display = mode === 'ml' ? 'block' : 'none';
+            $('custom-panel-mg').style.display = mode === 'mg' ? 'block' : 'none';
+          });
+        });
+
+        function updateEst() {
+          var raw = ($('est-base').value || '22|🧋').split('|');
+          var rate = parseFloat(raw[0]) || 22;
+          var ml = Math.max(10, Math.min(3000, parseFloat($('est-ml').value) || 0));
+          var mg = Math.max(1, Math.round((ml / 100) * rate));
+          $('est-mg-out').textContent = mg + ' mg';
+          $('est-rate-hint').textContent = '(' + ml + 'ml × ' + rate + 'mg/100ml)';
+          return { mg: mg, icon: raw[1] || '🥤', ml: ml };
+        }
+        $('est-base').addEventListener('change', updateEst);
+        $('est-ml').addEventListener('input', function() {
+          var curMl = parseInt(this.value, 10);
+          document.querySelectorAll('#est-size-chips button').forEach(function(b) {
+            b.classList.toggle('active', parseInt(b.getAttribute('data-ml'), 10) === curMl);
+          });
+          updateEst();
+        });
+        document.querySelectorAll('#est-size-chips button').forEach(function(b) {
+          b.addEventListener('click', function() {
+            $('est-ml').value = b.getAttribute('data-ml');
+            document.querySelectorAll('#est-size-chips button').forEach(function(x) { x.classList.toggle('active', x === b); });
+            updateEst();
+          });
+        });
+        $('btn-add-est').addEventListener('click', function() {
+          var est = updateEst();
+          var selText = $('est-base').options[$('est-base').selectedIndex].text.split('(')[0].replace(/^\S+\s+/, '').trim();
+          var customLabel = ($('est-name').value || '').trim();
+          var finalName = (customLabel || selText) + ' (' + est.ml + 'ml)';
+          addDrink(finalName, est.mg, est.icon);
+          $('est-name').value = '';
+        });
+        updateEst();
 
         $('btn-clear-logs').addEventListener('click', function() {
           if (logs.length === 0) return;

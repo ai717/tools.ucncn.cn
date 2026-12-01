@@ -567,6 +567,38 @@
     }
     .tool-workbench .cf-custom-row input[type="text"] { flex: 1; min-width: 140px; }
     .tool-workbench .cf-custom-row input[type="number"] { width: 92px; }
+    .tool-workbench .cf-est-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fbf9;
+      border: 1px solid var(--cf-border);
+    }
+    .tool-workbench .cf-est-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-workbench .cf-est-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 520px) {
+      .tool-workbench .cf-est-grid { grid-template-columns: 1fr; }
+    }
+    .tool-workbench .cf-est-result {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* Logs & Settings Split */
     .tool-workbench .cf-bottom-grid {
@@ -953,10 +985,60 @@
 
             <div class="cf-drinks-grid" id="drinks-grid"></div>
 
-            <div class="cf-custom-row">
-              <input type="text" class="cf-input" id="custom-name" placeholder="饮品名称（如：生椰拿铁）" maxlength="30">
-              <input type="number" class="cf-input" id="custom-mg" placeholder="毫克 mg" min="1" max="1000">
-              <button type="button" class="cf-btn primary" id="btn-add-custom">+ 记一笔</button>
+            <div class="cf-est-box">
+              <div class="cf-est-head">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--cf-ink);">📏 没找到这款？直接按毫升/杯型估算</span>
+                <div class="cf-tabs" id="custom-mode-tabs" style="margin-bottom:0;">
+                  <button type="button" class="cf-tab active" data-mode="ml" style="padding:3px 10px;font-size:0.76rem;">按毫升 (ml)</button>
+                  <button type="button" class="cf-tab" data-mode="mg" style="padding:3px 10px;font-size:0.76rem;">已知 mg</button>
+                </div>
+              </div>
+
+              <!-- Mode A: Estimate by Base + ml -->
+              <div id="custom-panel-ml">
+                <div class="cf-est-grid">
+                  <select class="cf-input" id="est-base" aria-label="Beverage base">
+                    <option value="22|🧋">🧋 原叶轻乳茶/鲜奶茶 (≈22mg/100ml)</option>
+                    <option value="36|🇭🇰">🇭🇰 港式丝袜/浓茶奶茶 (≈36mg/100ml)</option>
+                    <option value="25|🥛">🥛 奶咖/生椰/果咖特调 (≈25mg/100ml)</option>
+                    <option value="38|☕">☕ 现煮美式/意式黑咖 (≈38mg/100ml)</option>
+                    <option value="60|🧊">🧊 冷萃/浅烘手冲黑咖 (≈60mg/100ml)</option>
+                    <option value="14|🍃">🍃 瓶装无糖茶(东方树叶等 ≈14mg/100ml)</option>
+                    <option value="10|🥤">🥤 冰红茶/柠檬茶/可乐 (≈10mg/100ml)</option>
+                    <option value="25|🔋">🔋 功能饮料(东鹏/魔爪等 ≈25mg/100ml)</option>
+                  </select>
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    <input type="number" class="cf-input" id="est-ml" value="500" min="30" max="2000" step="10" style="width:100%;">
+                    <span style="font-size:0.82rem;font-weight:600;color:var(--cf-muted);">ml</span>
+                  </div>
+                </div>
+
+                <div class="cf-presets-inline" id="est-size-chips">
+                  <button type="button" class="cf-chip" data-ml="250">250ml 小瓶</button>
+                  <button type="button" class="cf-chip" data-ml="355">355ml 中杯</button>
+                  <button type="button" class="cf-chip" data-ml="473">473ml 大杯</button>
+                  <button type="button" class="cf-chip active" data-ml="500">500ml 标准瓶</button>
+                  <button type="button" class="cf-chip" data-ml="700">700ml 奶茶大杯</button>
+                </div>
+
+                <div style="margin-top:8px;">
+                  <input type="text" class="cf-input" id="est-name" placeholder="可选：给这杯起个名字（如：霸王茶姬大杯 / 东方树叶）" maxlength="30" style="width:100%;">
+                </div>
+
+                <div class="cf-est-result">
+                  <span style="font-size:0.84rem;color:var(--cf-ink);">自动估算含量：<strong id="est-mg-out" style="color:var(--cf-green);font-size:1.05rem;">70 mg</strong> <span id="est-rate-hint" style="font-size:0.75rem;color:var(--cf-muted);"></span></span>
+                  <button type="button" class="cf-btn primary" id="btn-add-est">+ 按估算记一笔</button>
+                </div>
+              </div>
+
+              <!-- Mode B: Exact mg -->
+              <div id="custom-panel-mg" style="display:none;">
+                <div class="cf-custom-row" style="margin-top:0;padding-top:0;border-top:0;">
+                  <input type="text" class="cf-input" id="custom-name" placeholder="饮品名称（如：进口黑咖啡）" maxlength="30">
+                  <input type="number" class="cf-input" id="custom-mg" placeholder="毫克 mg" min="1" max="1000">
+                  <button type="button" class="cf-btn primary" id="btn-add-custom">+ 记一笔</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1208,21 +1290,22 @@
         ]
       };
       var DRINKS = [
-        { "cat": "coffee", "icon": "☕", "name": "冰美式 / 美式咖啡 (中杯)", "mg": 150, "note": "约 355ml · 双份浓缩" },
-        { "cat": "coffee", "icon": "🥛", "name": "拿铁 / 生椰拿铁 (中杯)", "mg": 110, "note": "约 1.5 份浓缩" },
-        { "cat": "coffee", "icon": "⚡", "name": "单份浓缩 Espresso", "mg": 64, "note": "30ml 标准萃取" },
-        { "cat": "coffee", "icon": "🧊", "name": "冷萃咖啡 Cold Brew", "mg": 200, "note": "高浓度冷浸萃取" },
-        { "cat": "coffee", "icon": "🫖", "name": "手冲 / 滴滤黑咖啡", "mg": 180, "note": "约 300ml · 浅中烘更高" },
-        { "cat": "coffee", "icon": "🥄", "name": "速溶黑咖啡 (1条)", "mg": 65, "note": "约 2g 独立条装" },
-        { "cat": "tea", "icon": "🧋", "name": "原叶轻乳茶 / 霸王大杯", "mg": 140, "note": "浓茶底奶茶·小心隐藏咖啡因" },
-        { "cat": "tea", "icon": "🇭🇰", "name": "港式丝袜 / 浓茶奶茶", "mg": 180, "note": "红茶久煮·咖啡因常超美式" },
-        { "cat": "tea", "icon": "🍵", "name": "抹茶拿铁 / 日式抹茶", "mg": 70, "note": "抹茶粉连叶摄入" },
-        { "cat": "tea", "icon": "🍃", "name": "现泡绿茶 / 乌龙茶", "mg": 45, "note": "300ml 常规冲泡" },
-        { "cat": "tea", "icon": "🍂", "name": "红茶 / 伯爵茶", "mg": 60, "note": "300ml 全发酵茶" },
-        { "cat": "energy", "icon": "🔋", "name": "红牛 / 维生素饮料 (250ml)", "mg": 50, "note": "国内金罐常见 50mg" },
-        { "cat": "energy", "icon": "🦖", "name": "魔爪 / 高能功能饮料 (500ml)", "mg": 160, "note": "大罐高咖啡因" },
-        { "cat": "energy", "icon": "🥤", "name": "可乐 / 无糖可乐 (330ml)", "mg": 34, "note": "一听易拉罐" },
-        { "cat": "coffee", "icon": "🌿", "name": "低因咖啡 Decaf", "mg": 5, "note": "睡前友好·几乎零负担" }
+        { "cat": "coffee", "icon": "☕", "name": "美式 / 冰美式 (中杯 355ml)", "mg": 130, "note": "双份浓缩基底 · 瑞幸/星巴克常规" },
+        { "cat": "coffee", "icon": "🥛", "name": "生椰拿铁 / 果咖特调 (470ml)", "mg": 115, "note": "虽大杯但含奶/椰浆·约1.5~2份浓缩" },
+        { "cat": "coffee", "icon": "⚡", "name": "单份浓缩 (1 Shot / 加浓)", "mg": 64, "note": "每多加1份浓缩按+64mg计" },
+        { "cat": "coffee", "icon": "🧊", "name": "冷萃咖啡 Cold Brew (355ml)", "mg": 200, "note": "长时冷浸高浓度萃取" },
+        { "cat": "coffee", "icon": "🫖", "name": "手冲 / 滴滤黑咖啡 (300ml)", "mg": 180, "note": "浅中烘单品含量通常偏高" },
+        { "cat": "coffee", "icon": "🥄", "name": "速溶黑咖啡 (1条 2g)", "mg": 65, "note": "冻干/挂耳≈65~95mg" },
+        { "cat": "tea", "icon": "🧋", "name": "原叶轻乳茶 中杯 (470ml)", "mg": 105, "note": "现萃茶底·含咖啡因约1.5份浓缩" },
+        { "cat": "tea", "icon": "🧋", "name": "原叶轻乳茶 大杯 (700ml)", "mg": 155, "note": "霸王/喜茶等大杯·超1杯中杯美式" },
+        { "cat": "tea", "icon": "🇭🇰", "name": "港式丝袜 / 浓茶奶茶 (500ml)", "mg": 180, "note": "锡兰红茶久煮·睡前高危" },
+        { "cat": "tea", "icon": "🍃", "name": "瓶装无糖茶 (500ml 东方树叶等)", "mg": 70, "note": "整瓶500ml乌龙/绿茶约70mg" },
+        { "cat": "tea", "icon": "🍵", "name": "抹茶拿铁 / 日式抹茶 (470ml)", "mg": 75, "note": "抹茶微粉全叶摄入" },
+        { "cat": "tea", "icon": "🍂", "name": "功夫茶 / 现泡红茶绿茶 (300ml)", "mg": 50, "note": "常规泡茶一杯量" },
+        { "cat": "energy", "icon": "🔋", "name": "金罐红牛 / 功能饮料 (250ml)", "mg": 50, "note": "国内标准金罐 50mg" },
+        { "cat": "energy", "icon": "🦖", "name": "东鹏大瓶 / 魔爪 (500ml)", "mg": 145, "note": "大包装能量饮料" },
+        { "cat": "energy", "icon": "🥤", "name": "可乐 / 气泡茶 (330ml~500ml)", "mg": 40, "note": "易拉罐34mg / 500ml瓶约50mg" },
+        { "cat": "coffee", "icon": "🌿", "name": "低因咖啡 Decaf (355ml)", "mg": 5, "note": "睡前解馋·几乎零负担" }
       ];
 
       var KEY_LOGS = 'noheartburn_caffeine_logs_v1';
@@ -2023,6 +2106,50 @@
           $('custom-name').value = '';
           $('custom-mg').value = '';
         });
+
+        /* Custom ml/size Estimator Logic */
+        document.querySelectorAll('#custom-mode-tabs button').forEach(function(b) {
+          b.addEventListener('click', function() {
+            var mode = b.getAttribute('data-mode');
+            document.querySelectorAll('#custom-mode-tabs button').forEach(function(x) { x.classList.toggle('active', x === b); });
+            $('custom-panel-ml').style.display = mode === 'ml' ? 'block' : 'none';
+            $('custom-panel-mg').style.display = mode === 'mg' ? 'block' : 'none';
+          });
+        });
+
+        function updateEst() {
+          var raw = ($('est-base').value || '22|🧋').split('|');
+          var rate = parseFloat(raw[0]) || 22;
+          var ml = Math.max(10, Math.min(3000, parseFloat($('est-ml').value) || 0));
+          var mg = Math.max(1, Math.round((ml / 100) * rate));
+          $('est-mg-out').textContent = mg + ' mg';
+          $('est-rate-hint').textContent = '(' + ml + 'ml × ' + rate + 'mg/100ml)';
+          return { mg: mg, icon: raw[1] || '🥤', ml: ml };
+        }
+        $('est-base').addEventListener('change', updateEst);
+        $('est-ml').addEventListener('input', function() {
+          var curMl = parseInt(this.value, 10);
+          document.querySelectorAll('#est-size-chips button').forEach(function(b) {
+            b.classList.toggle('active', parseInt(b.getAttribute('data-ml'), 10) === curMl);
+          });
+          updateEst();
+        });
+        document.querySelectorAll('#est-size-chips button').forEach(function(b) {
+          b.addEventListener('click', function() {
+            $('est-ml').value = b.getAttribute('data-ml');
+            document.querySelectorAll('#est-size-chips button').forEach(function(x) { x.classList.toggle('active', x === b); });
+            updateEst();
+          });
+        });
+        $('btn-add-est').addEventListener('click', function() {
+          var est = updateEst();
+          var selText = $('est-base').options[$('est-base').selectedIndex].text.split('(')[0].replace(/^\S+\s+/, '').trim();
+          var customLabel = ($('est-name').value || '').trim();
+          var finalName = (customLabel || selText) + ' (' + est.ml + 'ml)';
+          addDrink(finalName, est.mg, est.icon);
+          $('est-name').value = '';
+        });
+        updateEst();
 
         $('btn-clear-logs').addEventListener('click', function() {
           if (logs.length === 0) return;
