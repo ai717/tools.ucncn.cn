@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>ShotFrame Privacy Blur & Capture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      background: #f7faf8;
+      color: #191914;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 14px;
+      color: #386641;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: #eaf3ed;
+      color: #2b5133;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dfe7e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(26, 46, 32, 0.04);
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5b6d62;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .checks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .chk input { accent-color: #386641; width: 15px; height: 15px; cursor: pointer; }
+    .btn {
+      width: 100%;
+      border: 1px solid #d5dfd7;
+      background: #ffffff;
+      color: #191914;
+      font-weight: 650;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f0f5f1; border-color: #386641; }
+    .btn.primary {
+      background: #386641;
+      border-color: #386641;
+      color: #ffffff;
+    }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.warn {
+      background: #fff8eb;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .btn.warn:hover { background: #fef3c7; }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 7px;
+    }
+    .status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #386641;
+      min-height: 18px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #6b705c;
+      margin-top: 2px;
+    }
+    select.lang-sel {
+      border: 1px solid #d5dfd7;
+      border-radius: 6px;
+      padding: 2px 5px;
+      font-size: 11px;
+      background: #fff;
+      color: #191914;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">🖼️ ShotFrame 隐私糊码</div>
+    <span class="badge">100% 本地无上传</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">1. 截图前自动糊掉网页隐私</div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="chk-email" checked> 📧 邮箱地址 (Email)</label>
+      <label class="chk"><input type="checkbox" id="chk-money" checked> 💰 金额与价格 (¥ / $ / 元)</label>
+      <label class="chk"><input type="checkbox" id="chk-secret" checked> 🔑 手机号 / API Key / 长数字串</label>
+    </div>
+    <button type="button" class="btn warn" id="btn-auto-blur">🫧 一键糊掉选中敏感内容</button>
+    <div class="row2">
+      <button type="button" class="btn" id="btn-pick-blur">🎯 点选元素糊码</button>
+      <button type="button" class="btn" id="btn-unblur">↩️ 还原全部</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2. 拍照并打开 ShotFrame 美化</div>
+    <button type="button" class="btn primary" id="btn-capture-sf">📸 截取当前页 ➔ ShotFrame 美化</button>
+    <div class="row2">
+      <button type="button" class="btn" id="btn-capture-dl">💾 下载原图 PNG</button>
+      <button type="button" class="btn" id="btn-open-sf">🚀 仅打开编辑器</button>
+    </div>
+  </div>
+
+  <div class="status" id="status-msg"></div>
+
+  <div class="foot">
+    <span>按 Esc 退出点选糊码模式</span>
+    <select id="target-lang" class="lang-sel" title="ShotFrame 目标语言">
+      <option value="zh">中文版</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

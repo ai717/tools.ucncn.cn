@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "ShotFrame 隐私糊码与截图助手",
+  "short_name": "ShotFrame Blur",
+  "version": "1.0.0",
+  "description": "截图前一键糊掉网页中的邮箱、金额、手机号/Token或任意敏感区域，拍照直通 ShotFrame 免费美化标注。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://tools.ucncn.cn/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ShotFrame 隐私糊码 & 截图",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tools.ucncn.cn/shotframe*",
+        "https://tools.ucncn.cn/en/shotframe*"
+      ],
+      "js": ["handoff.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

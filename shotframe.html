@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<!-- Shotframe 截图工坊 — tools.ucncn.cn 子工具（v2.1 全免费高质感升级版）
-     磁盘路径：tools/shotframe.html
-     公开地址：https://tools.ucncn.cn/shotframe
-     单文件、零后端、纯本地 Canvas 处理，图片不上传。 -->
+<!-- Shotframe v2 Callout & Redact Studio — tools.ucncn.cn
+     Disk: tools/shotframe.html
+     URL: https://tools.ucncn.cn/shotframe -->
 <html lang="zh-CN">
 <head>
-  <!-- Google 代码 (GTM-W435M5M8) -->
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <!-- End Google 代码 -->
+  <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>截图美化 — 拖入截图，一键生成精美配图 | 不烧心免费工具</title>
-  <meta name="description" content="免费在线截图美化工具：拖入截图，一键加上渐变背景、留白、圆角、阴影、macOS/iPhone机壳样机、隐私脱敏打码与磨砂质感，导出高清 PNG。纯浏览器 Canvas 处理，无需上传，离线可用。">
-  <meta name="keywords" content="截图美化,Shotframe,截图加背景,截图加圆角阴影,截图隐私打码,样机截图,iPhone样机,macOS窗口栏,截图去敏,小红书配图,社交媒体配图">
+  <title>截图美化与标注工坊 (Shotframe v2) — 强打码·红箭头·放大镜·小红书3:4配图 | 不烧心免费工具</title>
+  <meta name="description" content="免费在线截图美化与 Callout 标注工具：拖入截图一键加渐变背景、小红书 3:4 与公众号 2.35:1 封面尺寸、iPhone/macOS 样机、强隐私打码（马赛克/重度模糊/黑条遮盖）、红色箭头、序号标注与局部放大镜；支持 IndexedDB 草稿自动保存，纯本地不上传。">
+  <meta name="keywords" content="截图美化,Shotframe,Callout标注,截图画红色箭头,截图序号标注,局部放大镜,截图强打码,小红书3:4配图,公众号封面2.35:1,隐私模糊浏览器插件">
   <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#386641">
@@ -28,22 +27,13 @@
   <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/shotframe">
   <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/shotframe">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="截图美化 — 拖入截图，一键生成精美配图">
-  <meta property="og:description" content="拖入截图，秒变精美配图：渐变背景、留白、圆角、阴影、多设备样机、隐私打码脱敏。纯本地处理，不上传服务器。">
+  <meta property="og:title" content="截图美化与标注工坊 (Shotframe v2) — 强打码·红箭头·放大镜·小红书3:4配图 | 不烧心免费工具">
+  <meta property="og:description" content="免费在线截图美化与 Callout 标注工具：拖入截图一键加渐变背景、小红书 3:4 与公众号 2.35:1 封面尺寸、iPhone/macOS 样机、强隐私打码（马赛克/重度模糊/黑条遮盖）、红色箭头、序号标注与局部放大镜；支持 IndexedDB 草稿自动保存，纯本地不上传。">
   <meta property="og:url" content="https://tools.ucncn.cn/shotframe">
   <meta property="og:site_name" content="不烧心免费工具">
-  <meta property="og:locale" content="zh_CN">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="截图美化 — 拖入截图，一键生成精美配图">
-  <meta name="twitter:description" content="拖入截图，秒变精美配图：渐变背景、留白、圆角、阴影、多设备样机、隐私打码脱敏。纯本地处理，不上传服务器。">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
-
-  <!-- 公共样式基座 -->
   <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
 
   <script type="application/ld+json">
@@ -52,65 +42,32 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "截图美化 (Shotframe)",
-      "alternateName": "Shotframe 截图工坊",
+      "name": "截图美化与标注工坊 (Shotframe v2)",
+      "alternateName": "Shotframe Callout & Redact Studio",
       "url": "https://tools.ucncn.cn/shotframe",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Any (Web Browser)",
       "inLanguage": "zh-CN",
-      "description": "免费在线截图美化工具：拖入截图，一键加上渐变背景、留白、圆角、阴影、macOS/iPhone机壳样机、隐私脱敏打码与磨砂质感，导出高清 PNG。纯浏览器 Canvas 处理，无需上传，离线可用。",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "CNY"
-      },
-      "featureList": [
-        "拖入 / 粘贴截图导入",
-        "10 套一键配色模板",
-        "渐变 / 纯色 / Mesh 弥散光晕背景",
-        "磨砂胶片微颗粒质感",
-        "macOS / 浏览器 / iPhone 灵动岛多样机外壳",
-        "隐私脱敏打码（马赛克与高斯模糊）",
-        "小红书 3:4 / 公众号 2.35:1 社媒比例预设",
-        "主副标题与创作者水印",
-        "1× / 2× / 3× 超清 PNG 导出",
-        "一键复制图片到剪贴板"
-      ]
+      "description": "免费纯本地截图美化与标注工坊：渐变背景、小红书3:4与公众号2.35:1封面尺寸、红色箭头、序号标注、2×局部放大镜、强打码脱敏及IndexedDB自动保存草稿。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "我的截图会被上传到服务器吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。"
-          }
+          "name": "Shotframe v2 支持哪些 Callout 标注与打码功能？",
+          "acceptedAnswer": { "@type": "Answer", "text": "支持直接在截图上拖拽画红色/多色箭头、点击生成①②③递增序号气泡、拖拽绘制 2× 局部放大镜、框选重点矩形，以及马赛克/重度模糊/纯黑遮盖三种强隐私打码，支持 Ctrl+Z 撤销。" }
         },
         {
           "@type": "Question",
-          "name": "所有高级功能（如 3 倍高清导出、Mesh 背景、iPhone 样机）真的完全免费吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "是的，完全免费！本站恪守“真免费、不套路”承诺，包括 10 套渐变配色模板、Mesh 弥散光晕背景、macOS/iPhone 样机外壳、隐私脱敏打码与 3× 超清导出（3600px 宽）全部功能即开即用，无任何付费门槛或隐藏限制。"
-          }
+          "name": "刷新页面后正在编辑的截图会丢吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。Shotframe v2 内置 IndexedDB 本地草稿自动保存引擎，图片原图与所有箭头、打码、排版参数均会自动存入你的浏览器本地，下次打开直接恢复。" }
         },
         {
           "@type": "Question",
-          "name": "导出的图片是什么规格？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PNG 格式，基准宽度 1200px，可选 1× / 2× / 3× 导出。画布比例支持自适应、小红书 3:4、公众号 2.35:1、横屏 16:9 及 1:1 方形等常用社媒规格。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "手机上能用吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "可以。页面针对手机触屏做了适配，在相册里选好截图即可美化，导出后直接保存到相册或分享。"
-          }
+          "name": "配套 Chrome 隐私糊码扩展有什么用？",
+          "acceptedAnswer": { "@type": "Answer", "text": "截图前先在网页上自动模糊所有邮箱、金额、手机号/密钥，或用鼠标点选任意敏感网页区块糊掉，再一键拍照直传 ShotFrame 美化，避免敏感信息先出现在系统剪贴板或硬盘里。" }
         }
       ]
     }
@@ -119,7 +76,7 @@
   </script>
 
   <style>
-    /* 局部作用域样式 */
+    /* Scoped Shotframe v2 Workbench Styles */
     .tool-workbench {
       --sf-bg: var(--bg-primary, #f6f7f5);
       --sf-surface: var(--bg-card, #ffffff);
@@ -128,39 +85,39 @@
       --sf-line: var(--border-color, #e5e7eb);
       --sf-accent: var(--brand-primary, #386641);
       --sf-accent-soft: rgba(56, 102, 65, 0.12);
-      --sf-gold: #c88a2c;
-      --sf-gold-soft: rgba(200, 138, 44, 0.14);
       --sf-radius: 12px;
       --sf-shadow-ui: 0 1px 3px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04);
       font-family: inherit;
       color: var(--sf-ink);
       line-height: 1.5;
     }
-    .tool-workbench button, .tool-workbench [role="button"], .tool-workbench select, .tool-workbench summary, .tool-workbench input:not([type="checkbox"], [type="radio"]) {min-height: 2.25rem;}
+    .tool-workbench button, .tool-workbench [role="button"], .tool-workbench select, .tool-workbench summary, .tool-workbench input:not([type="checkbox"], [type="radio"]) {min-height: 2.15rem;}
     .tool-workbench :focus-visible {outline: 2px solid var(--sf-accent); outline-offset: 2px;}
-    .tool-workbench .tool {display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 1rem; align-items: start;}
-    @media (max-width: 920px) {
+    .tool-workbench .tool {display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: 1rem; align-items: start;}
+    @media (max-width: 960px) {
       .tool-workbench .tool {display: flex; flex-direction: column;}
       .tool-workbench .tool .stage {order: -1; width: 100%;}
       .tool-workbench .tool .controls {width: 100%;}
     }
     .tool-workbench .panel {background: var(--sf-surface); border: 1px solid var(--sf-line);
         border-radius: var(--sf-radius); box-shadow: var(--sf-shadow-ui);}
+    .tool-workbench .panel.studio-focus {border: 2px solid var(--sf-accent); background: linear-gradient(180deg, #ffffff 0%, #fafdfb 100%);}
     .tool-workbench .stage {padding: 1rem; position: sticky; top: 4.2rem;}
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .tool-workbench .stage {position: static;}
     }
     .tool-workbench .stage-head {display: flex; align-items: center; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap;}
-    .tool-workbench .stage-head .fname {font-size: .85rem; color: var(--sf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46%;}
+    .tool-workbench .stage-head .fname {font-size: .83rem; color: var(--sf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 36%;}
+    .tool-workbench .draft-pill {font-size: .75rem; font-weight: 600; color: #2e7d32; background: #eaf6ee; border: 1px solid #cce6d4; padding: 2px 8px; border-radius: 999px;}
     .tool-workbench .stage-head .spacer {flex: 1;}
     .tool-workbench .mini-btn {border: 1px solid var(--sf-line); background: var(--sf-surface); color: var(--sf-ink);
-        border-radius: 9px; padding: 0 .7rem; font-size: .83rem; font-weight: 600; cursor: pointer; transition: all .15s;}
+        border-radius: 9px; padding: 0 .7rem; font-size: .82rem; font-weight: 600; cursor: pointer; transition: all .15s;}
     .tool-workbench .mini-btn:hover {background: var(--sf-bg); border-color: var(--sf-accent);}
     .tool-workbench .canvas-box {border-radius: 10px; overflow: hidden;
         display: flex; align-items: center; justify-content: center;
         background: repeating-conic-gradient(#00000008 0% 25%, transparent 0% 50%) 50% / 16px 16px;
-        min-height: 380px; max-height: calc(100vh - 180px);}
-    .tool-workbench .canvas-box canvas {max-width: 100%; max-height: calc(100vh - 190px); height: auto; display: block; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.08); cursor: crosshair;}
+        min-height: 390px; max-height: calc(100vh - 180px);}
+    .tool-workbench .canvas-box canvas {max-width: 100%; max-height: calc(100vh - 190px); height: auto; display: block; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.08); touch-action: none;}
     .tool-workbench .dropzone {border: 2px dashed var(--sf-line); border-radius: 12px; padding: 2.4rem 1.2rem;
         text-align: center; background: var(--sf-surface); transition: border-color .15s, background .15s;
         cursor: pointer;}
@@ -175,9 +132,9 @@
     .tool-workbench .export-bar select {border: 1px solid var(--sf-line); border-radius: 10px; padding: 0 .8rem;
         background: var(--sf-surface); color: var(--sf-ink); font-weight: 600; font-size: .88rem; cursor: pointer;}
     .tool-workbench .export-meta {font-size: .78rem; color: var(--sf-muted); width: 100%; margin-top: .2rem;}
-    .tool-workbench .controls {display: flex; flex-direction: column; gap: .9rem;}
-    .tool-workbench .card {padding: .95rem;}
-    .tool-workbench .card h3 {font-size: .88rem; margin: 0 0 .7rem; font-weight: 700; text-transform: uppercase;
+    .tool-workbench .controls {display: flex; flex-direction: column; gap: .85rem;}
+    .tool-workbench .card {padding: .9rem;}
+    .tool-workbench .card h3 {font-size: .88rem; margin: 0 0 .65rem; font-weight: 700; text-transform: uppercase;
         letter-spacing: .04em; color: var(--sf-muted); display: flex; align-items: center; justify-content: space-between;}
     .tool-workbench .card h3 .tag {font-size: .7rem; font-weight: 600; text-transform: none; letter-spacing: 0;
         color: var(--sf-accent); background: var(--sf-accent-soft); padding: 1px 7px; border-radius: 999px;}
@@ -191,11 +148,15 @@
     .tool-workbench .tpl .nm {font-size: .72rem; color: var(--sf-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;}
     .tool-workbench .seg {display: inline-flex; border: 1px solid var(--sf-line); border-radius: 9px; padding: 2px;
         background: var(--sf-bg); width: 100%;}
-    .tool-workbench .seg.wrap {flex-wrap: wrap; height: auto;}
+    .tool-workbench .seg.wrap {flex-wrap: wrap; height: auto; gap: 2px;}
     .tool-workbench .seg button {flex: 1 1 auto; border: 0; background: transparent; color: var(--sf-muted);
-        font-weight: 600; font-size: .82rem; border-radius: 7px; padding: .32rem .55rem; cursor: pointer;
-        transition: background .12s, color .12s; min-height: 2rem; white-space: nowrap;}
+        font-weight: 600; font-size: .8rem; border-radius: 7px; padding: .3rem .5rem; cursor: pointer;
+        transition: background .12s, color .12s; min-height: 1.95rem; white-space: nowrap;}
     .tool-workbench .seg button.on {background: var(--sf-surface); color: var(--sf-ink); box-shadow: 0 1px 3px rgba(0,0,0,.08);}
+    .tool-workbench .seg.tools-grid button.on {background: var(--sf-accent); color: #ffffff;}
+    .tool-workbench .color-dots {display: flex; align-items: center; gap: 8px; margin-top: .55rem; flex-wrap: wrap;}
+    .tool-workbench .cdot {width: 24px; height: 24px; min-height: 24px !important; border-radius: 999px; border: 2px solid transparent; cursor: pointer; transition: transform .12s; padding: 0;}
+    .tool-workbench .cdot.on {border-color: #191914; transform: scale(1.14); box-shadow: 0 0 0 2px #fff inset;}
     .tool-workbench .sw-grid {display: grid; grid-template-columns: repeat(5, 1fr); gap: .45rem; margin-top: .6rem;}
     .tool-workbench .swatch {aspect-ratio: 1; border-radius: 8px; border: 1px solid rgba(0,0,0,.12);
         cursor: pointer; padding: 0; min-height: 0; transition: transform .12s; position: relative;}
@@ -249,7 +210,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <span>English</span>
         </a>
-        <div class="header-badge" title="Data stays 100% inside your browser">
+        <div class="header-badge" title="100% Client-Side">
           <span class="pulse-dot"></span>
           <span>纯本地沙盒已就绪</span>
         </div>
@@ -268,74 +229,72 @@
       </a>
       <h1 class="tool-page-title">
         <span>🖼️</span>
-        <span>截图美化 — 拖入截图，一键生成精美配图</span>
+        <span>截图美化与标注工坊 — 强打码·红箭头·放大镜·一键社媒尺寸</span>
       </h1>
-      <p class="tool-page-desc">
-        拖入截图，一键加上渐变背景、留白、圆角与阴影，支持 macOS / 浏览器 / iPhone 样机外壳、隐私脱敏打码与磨砂质感；最高 3 倍高清导出 PNG。所有处理都在你的浏览器本地完成，图片绝不上传。
-      </p>
+      <p class="tool-page-desc">拖入截图，一站式完成<strong>强隐私打码（马赛克/重度模糊/纯黑条）、红色箭头、序号标注、2× 局部放大镜</strong>，一键套用<strong>小红书 3:4 / 公众号封面 2.35:1</strong> 与 macOS/iPhone 样机；草稿自动存入浏览器 IndexedDB，刷新不丢失。</p>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:12px">
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">纯本地处理</span>
-        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">Canvas 离线渲染</span>
-        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">免费无水印</span>
-        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">最高 3× 导出</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">标注 + 强打码</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">IndexedDB 草稿自动保存</span>
+        <span style="font-size:0.8rem;border-radius:999px;border:1px solid #d2ddd4;background:#f2f6f3;color:#4a5a50;padding:2px 10px">最高 3× 超清导出</span>
         <span style="font-size:0.8rem;border-radius:999px;border:1px solid #c3e6cb;background:#e8f5e9;color:#2e7d32;padding:2px 10px;font-weight:600">✨ 全功能完全免费</span>
+        <a href="assets/downloads/shotframe-blur-guard.zip" download style="font-size:0.8rem;border-radius:999px;border:1px solid #b8d8be;background:#ffffff;color:#2e5a36;padding:2px 11px;font-weight:700;text-decoration:none">🧩 下载 Chrome 网页隐私糊码扩展</a>
       </div>
     </div>
-      <div class="tool-workbench">
+
+    <div class="tool-workbench">
       <div class="tool">
         <!-- ======== controls ======== -->
         <div class="controls">
-          <section class="panel card" aria-labelledby="h-tpl">
-            <h3 id="h-tpl"><span>一键模板</span><span class="tag free">选个风格直接套</span></h3>
-            <div class="tpl-grid" id="tpl-grid"></div>
-          </section>
+          <!-- Callout & Strong Redact Studio -->
+          <section class="panel card studio-focus" aria-labelledby="h-studio">
+            <h3 id="h-studio" style="color:var(--sf-accent);"><span>标注与强打码工坊</span><span class="tag" id="op-count-tag">0</span></h3>
+            <div class="seg wrap tools-grid" id="tool-seg" role="group">
+              <button type="button" data-tool="redact" class="on">🛡️ 强打码</button><button type="button" data-tool="arrow" class="">↗️ 红箭头</button><button type="button" data-tool="step" class="">① 序号</button><button type="button" data-tool="loupe" class="">🔍 放大镜</button><button type="button" data-tool="box" class="">🖍️ 重点框</button>
+            </div>
+            <div id="tool-hint-txt" style="font-size:0.78rem;color:var(--sf-muted);margin-top:6px;"></div>
 
-          <section class="panel card" aria-labelledby="h-bg">
-            <h3 id="h-bg">背景与质感</h3>
-            <div class="seg" id="bg-type-seg" role="group">
-              <button type="button" data-bgt="gradient" class="on">渐变</button>
-              <button type="button" data-bgt="solid">纯色</button>
-              <button type="button" data-bgt="mesh" id="bg-mesh-btn">Mesh 弥散光晕</button>
+            <!-- Redact Mode Options -->
+            <div id="redact-opts-box" style="margin-top:8px;">
+              <div class="seg" id="redact-mode-seg" role="group">
+                <button type="button" data-mode="mosaic" class="on">强马赛克</button><button type="button" data-mode="blur" class="">重度糊化</button><button type="button" data-mode="blackout" class="">纯黑遮盖</button>
+              </div>
             </div>
-            <div class="sw-grid" id="sw-grid"></div>
-            <div class="custom-colors" id="custom-colors">
-              <span class="color-field"><span>起始色</span><input type="color" id="color-a" value="#ff9966" /></span>
-              <span class="color-field"><span>结束色</span><input type="color" id="color-b" value="#ff5e62" /></span>
-              <span class="color-field hidden" id="solid-field"><span>背景色</span><input type="color" id="color-solid" value="#f5f1ea" /></span>
-              <button type="button" class="mini-btn" id="auto-color-btn" style="margin-left:auto;padding:.3rem .65rem"><span>🪄 智能吸色</span></button>
+
+            <!-- Callout Style Options -->
+            <div id="ann-opts-box" class="hidden" style="margin-top:8px;">
+              <div class="color-dots" id="ann-color-row">
+                <span style="font-size:0.78rem;color:var(--sf-muted);">标注配色:</span>
+                <button type="button" class="cdot on" data-col="#ef4444" style="background:#ef4444;" aria-label="Red"></button>
+                <button type="button" class="cdot" data-col="#f59e0b" style="background:#f59e0b;" aria-label="Amber"></button>
+                <button type="button" class="cdot" data-col="#386641" style="background:#386641;" aria-label="Green"></button>
+                <button type="button" class="cdot" data-col="#2563eb" style="background:#2563eb;" aria-label="Blue"></button>
+                <button type="button" class="cdot" data-col="#111827" style="background:#111827;" aria-label="Dark"></button>
+              </div>
+              <div class="slider-row" style="margin-top:6px;">
+                <label for="ann-size">标注尺寸</label>
+                <input type="range" id="ann-size" min="2" max="10" step="1" value="5" />
+                <output id="ann-size-out">5</output>
+              </div>
             </div>
-            <div class="slider-row" id="angle-row">
-              <label for="angle">渐变角度</label>
-              <input type="range" id="angle" min="0" max="360" step="5" value="135" />
-              <output id="angle-out">135°</output>
-            </div>
-            <div class="slider-row" id="grain-row">
-              <label for="grain">磨砂颗粒质感</label>
-              <input type="range" id="grain" min="0" max="50" step="2" value="0" />
-              <output id="grain-out">0%</output>
+
+            <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="mini-btn" id="redact-undo-btn">↩ 撤销 (Ctrl+Z)</button>
+              <button type="button" class="mini-btn hidden" id="step-reset-btn">🔢 序号归 1</button>
+              <button type="button" class="mini-btn" id="redact-clear-btn">🗑️ 清空标注与打码</button>
             </div>
           </section>
 
           <section class="panel card" aria-labelledby="h-layout">
-            <h3 id="h-layout">布局与样机外壳</h3>
-            <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">画幅比例</div>
+            <h3 id="h-layout">社媒尺寸与样机外壳</h3>
+            <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">常用社媒画幅</div>
             <div class="seg wrap" id="aspect-seg" role="group" style="margin-bottom:.7rem">
-              <button type="button" data-aspect="auto" class="on">自适应</button>
-              <button type="button" data-aspect="1:1">1:1</button>
-              <button type="button" data-aspect="4:3">4:3</button>
-              <button type="button" data-aspect="3:2">3:2</button>
-              <button type="button" data-aspect="16:9">16:9</button>
-              <button type="button" data-aspect="3:4">3:4 小红书</button>
-              <button type="button" data-aspect="2.35:1">2.35:1 公众号</button>
-              <button type="button" data-aspect="9:16">9:16 竖屏</button>
+              <button type="button" data-aspect="auto" class="on">自适应</button><button type="button" data-aspect="3:4" class="">📕 小红书 3:4</button><button type="button" data-aspect="2.35:1" class="">💬 公众号 2.35:1</button><button type="button" data-aspect="1:1" class="">🟩 1:1 方形</button><button type="button" data-aspect="16:9" class="">🐦 16:9 横屏</button><button type="button" data-aspect="9:16" class="">📱 9:16 竖屏</button><button type="button" data-aspect="4:3" class="">4:3</button><button type="button" data-aspect="3:2" class="">3:2</button>
             </div>
 
             <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">样机外壳</div>
             <div class="seg wrap" id="frame-style-seg" role="group" style="margin-bottom:.8rem">
-              <button type="button" data-frame="none" class="on">无外壳</button>
-              <button type="button" data-frame="macos">macOS 窗口栏</button>
-              <button type="button" data-frame="browser">浏览器地址栏</button>
-              <button type="button" data-frame="phone">iPhone 灵动岛</button>
+              <button type="button" data-frame="none" class="on">无外壳</button><button type="button" data-frame="macos" class="">macOS 窗口栏</button><button type="button" data-frame="browser" class="">浏览器地址栏</button><button type="button" data-frame="phone" class="">iPhone 灵动岛</button>
             </div>
 
             <div class="slider-row">
@@ -360,18 +319,32 @@
             </div>
           </section>
 
-          <section class="panel card" aria-labelledby="h-redact">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
-              <h3 id="h-redact" style="margin:0">隐私脱敏打码</h3>
-              <span class="hint" style="font-size:0.76rem;color:var(--sf-muted)">直接在右侧截图上拖拽拉框</span>
+          <section class="panel card" aria-labelledby="h-tpl">
+            <h3 id="h-tpl"><span>一键模板</span><span class="tag free">选个风格直接套</span></h3>
+            <div class="tpl-grid" id="tpl-grid"></div>
+          </section>
+
+          <section class="panel card" aria-labelledby="h-bg">
+            <h3 id="h-bg">背景与质感</h3>
+            <div class="seg" id="bg-type-seg" role="group">
+              <button type="button" data-bgt="gradient" class="on" >渐变</button><button type="button" data-bgt="solid" class="" >纯色</button><button type="button" data-bgt="mesh" class="" id="bg-mesh-btn">Mesh 弥散光晕</button>
             </div>
-            <div class="seg" id="redact-mode-seg" role="group" style="margin-bottom:.55rem">
-              <button type="button" data-mode="mosaic" class="on">马赛克 (Mosaic)</button>
-              <button type="button" data-mode="blur">高斯模糊 (Blur)</button>
+            <div class="sw-grid" id="sw-grid"></div>
+            <div class="custom-colors" id="custom-colors">
+              <span class="color-field"><span>起始色</span><input type="color" id="color-a" value="#ff9966" /></span>
+              <span class="color-field"><span>结束色</span><input type="color" id="color-b" value="#ff5e62" /></span>
+              <span class="color-field hidden" id="solid-field"><span>背景色</span><input type="color" id="color-solid" value="#f5f1ea" /></span>
+              <button type="button" class="mini-btn" id="auto-color-btn" style="margin-left:auto;padding:.3rem .65rem"><span>🪄 智能吸色</span></button>
             </div>
-            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-              <button type="button" class="mini-btn" id="redact-undo-btn">↩ 撤销最近打码</button>
-              <button type="button" class="mini-btn" id="redact-clear-btn">🗑️ 清空所有打码</button>
+            <div class="slider-row" id="angle-row">
+              <label for="angle">渐变角度</label>
+              <input type="range" id="angle" min="0" max="360" step="5" value="135" />
+              <output id="angle-out">135°</output>
+            </div>
+            <div class="slider-row" id="grain-row">
+              <label for="grain">磨砂颗粒质感</label>
+              <input type="range" id="grain" min="0" max="50" step="2" value="0" />
+              <output id="grain-out">0%</output>
             </div>
           </section>
 
@@ -383,7 +356,7 @@
             </div>
             <div class="text-field">
               <label for="cap-sub">副标题（可选）</label>
-              <input type="text" id="cap-sub" placeholder="例如：三分钟看懂这次重大更新" maxlength="80" />
+              <input type="text" id="cap-sub" placeholder="例如：三分钟看懂核心升级" maxlength="80" />
             </div>
             <div class="slider-row">
               <label for="cap-size">字号</label>
@@ -402,9 +375,10 @@
           <div class="stage-head">
             <strong id="h-stage">预览</strong>
             <span class="fname" id="file-name"></span>
+            <span class="draft-pill hidden" id="draft-status"></span>
             <span class="spacer"></span>
             <button type="button" class="mini-btn hidden" id="replace-btn">更换图片</button>
-            <button type="button" class="mini-btn hidden" id="remove-btn">移除</button>
+            <button type="button" class="mini-btn hidden" id="remove-btn">清空草稿</button>
           </div>
 
           <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload screenshot">
@@ -412,7 +386,7 @@
               <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M21 15.5l-4.8-4.8L7 20"/></svg>
             </div>
             <h2>把截图拖到这里</h2>
-            <p>也可以点击选择文件，或按 Ctrl / ⌘ + V 直接粘贴截图</p>
+            <p>点击选择文件、按 Ctrl / ⌘ + V 粘贴，或用 Chrome 扩展拍照直传</p>
             <div class="dz-actions">
               <button type="button" class="btn primary" id="pick-btn">选择图片</button>
               <button type="button" class="btn" id="sample-btn">试试示例图</button>
@@ -444,35 +418,40 @@
 
       <div class="guide-collapse-wrapper collapsed" id="guide-wrap">
         <article class="guide-article">
-          <h2 id="h-how">三步做出一张好看的截图配图</h2>
+          <h2 id="h-how">三步搞定「脱敏 + 标注 + 高级感配图」</h2>
           <ol class="steps">
-            <li><span class="n">1</span><div><b>导入截图</b><span>拖拽、点击选择，或直接粘贴剪贴板里的截图，手机截图和电脑截图都支持。</span></div></li>
-            <li><span class="n">2</span><div><b>挑个模板与外壳，局部脱敏</b><span>一键套用配色模板，切换 iPhone 或 macOS 机壳；若含敏感信息直接鼠标拉框打码。</span></div></li>
-            <li><span class="n">3</span><div><b>导出高清 PNG</b><span>最高 3 倍分辨率导出，发小红书、公众号、X 或产品页都清晰锐利。</span></div></li>
+            <li><span class="n">1</span><div><b>导入截图（或用 Chrome 扩展直拍）</b><span>拖入、粘贴（Ctrl/⌘+V），或用配套扩展在网页上先糊掉邮箱/金额后拍照直传。</span></div></li>
+            <li><span class="n">2</span><div><b>打码与 Callout 标注</b><span>左侧切换到「强打码」遮住敏感词，再用「红箭头 / ①序号 / 2×放大镜」圈出重点，支持 Ctrl+Z 撤销。</span></div></li>
+            <li><span class="n">3</span><div><b>选好社媒比例，导出高清 PNG</b><span>一键切换小红书 3:4、公众号首条 2.35:1、iPhone 灵动岛或 macOS 窗口框，最高 3× 超清导出；草稿全程由 IndexedDB 自动保存。</span></div></li>
           </ol>
+
+          <h2 id="h-ext" style="margin-top:1.2rem;">🧩 配套 Chrome 扩展：截图前先糊掉网页邮箱 / 金额</h2>
+          <p style="font-size:0.9rem;color:var(--sf-muted);line-height:1.6;">做后台演示、收入晒图或操作教程时，与其事后涂抹，不如在按下截图前直接把网页里的邮箱、余额、手机号糊掉！</p>
+          <p style="margin:0.6rem 0;"><a href="assets/downloads/shotframe-blur-guard.zip" download style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;background:#386641;color:#fff;text-decoration:none;font-weight:700;font-size:0.86rem;">⬇️ 下载 Chrome 扩展包 (shotframe-blur-guard.zip · 仅 9KB)</a></p>
+          <ol class="steps">
+            <li><span class="n">1</span><div><b>解压扩展包</b><span>下载上方 zip 并解压到本地任意文件夹。</span></div></li>
+            <li><span class="n">2</span><div><b>加载扩展程序</b><span>Chrome/Edge 打开 <code>chrome://extensions/</code>，开启右上角「开发者模式」，点击「加载已解压的扩展程序」选中该文件夹。</span></div></li>
+            <li><span class="n">3</span><div><b>网页糊码 + 拍照直传</b><span>点击插件图标一键模糊网页邮箱/金额，或点选任意区块糊码，再点「截取当前页 ➔ ShotFrame 美化」自动打开本画布。</span></div></li>
+          </ol>
+
           <h2 id="h-faq">常见问题</h2>
           <details class="faq" open>
-            <summary>我的截图会被上传到服务器吗？</summary>
-            <p>不会。所有处理都由浏览器里的 Canvas 在本地完成，图片从不离开你的设备，关掉页面即消失，也可以断网使用。</p>
+            <summary>我的截图与草稿会被上传到服务器吗？</summary>
+            <p>绝对不会。所有 Canvas 渲染、打码、放大镜计算与 IndexedDB 草稿均 100% 保留在你自己浏览器的本地沙盒中，关掉或点击「清空草稿」即彻底删除。</p>
           </details>
           <details class="faq">
-            <summary>所有高级功能（如 3 倍高清导出、Mesh 背景、iPhone 样机）真的完全免费吗？</summary>
-            <p>是的，完全免费！本站恪守“真免费、不套路”承诺，包括 10 套渐变配色模板、Mesh 弥散光晕背景、macOS/iPhone 样机外壳、隐私脱敏打码与 3× 超清导出（3600px 宽）全部功能即开即用，无任何付费门槛或隐藏限制。</p>
+            <summary>所有高级功能（箭头、放大镜、3× 导出、Chrome 扩展）都免费吗？</summary>
+            <p>是的，100% 永久免费，无水印、免登录、无付费墙。</p>
           </details>
           <details class="faq">
-            <summary>导出的图片是什么规格？</summary>
-            <p>PNG 格式，基准宽度 1200px，可选 1× / 2× / 3× 导出。画布比例支持自适应、小红书 3:4、公众号 2.35:1、横屏 16:9 及 1:1 方形等常用社媒规格。</p>
+            <summary>为什么做小红书 3:4 或公众号 2.35:1 时截图不变形？</summary>
+            <p>Shotframe 会严格锁定原图自然宽高比，智能计算最佳留白与外框缩放，横图放进 3:4 竖版或超宽 2.35:1 封面时绝不拉伸压扁。</p>
           </details>
-          <details class="faq">
-            <summary>手机上能用吗？</summary>
-            <p>可以。页面针对手机触屏做了适配，在相册里选好截图即可美化，导出后直接保存到相册或分享。</p>
-          </details>
-          <p>☕ 赞助位：觉得好用？请作者喝杯咖啡（即将上线）</p>
         </article>
         <div class="guide-collapse-overlay"></div>
-        <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">展开技术科普与常见问题</span><span class="toggle-icon">▾</span></button>
+        <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">展开使用教程、Chrome 扩展安装与 FAQ</span><span class="toggle-icon">▾</span></button>
       </div>
-      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -518,58 +497,57 @@
   (function () {
     'use strict';
 
-    /* ================= strings ================= */
     var STR = {
-      "tpl_names": [
-        "日落暖阳",
-        "海洋气泡",
-        "薄荷清晨",
-        "樱花粉雾",
-        "石墨极简",
-        "纸白留白",
-        "极光光晕",
-        "午夜霓虹",
-        "柠檬汽水",
-        "葡萄汽水"
-      ],
-      "toast_loaded": "截图已导入，挑个模板试试吧",
+      "tpl_names": ["日落暖阳","海洋气泡","薄荷清晨","樱花粉雾","石墨极简","纸白留白","极光光晕","午夜霓虹","柠檬汽水","葡萄汽水"],
+      "toast_loaded": "截图已导入，试试左侧标注、红箭头或强打码吧",
+      "toast_ext_loaded": "已从 Chrome 扩展无缝导入网页截图！",
+      "toast_draft_restored": "已从本地 IndexedDB 自动恢复上次编辑草稿",
       "toast_need_img": "先导入一张截图",
       "toast_copied": "图片已复制到剪贴板，去粘贴吧",
       "toast_copy_fail": "复制失败，请改用下载 PNG",
       "toast_sample": "已载入示例截图",
       "toast_bad_file": "这不是图片文件，换一张试试",
-      "toast_removed": "已移除截图",
+      "toast_removed": "已清空当前画布与本地草稿",
       "toast_auto_color_ok": "已根据截图自动提取并应用配色",
-      "toast_redact_added": "已添加打码脱敏选区",
-      "toast_redact_cleared": "已清空所有打码选区",
-      "toast_redact_undone": "已撤销最近一次打码",
+      "toast_op_added": "已添加标注/打码",
+      "toast_op_cleared": "已清空全部标注与打码",
+      "toast_op_undone": "已撤销上一步操作",
+      "toast_step_reset": "序号已重置，下一点击将从 ① 开始",
+      "draft_saved": "💾 草稿已自动存至 IndexedDB",
+      "draft_saving": "💾 正在保存草稿...",
       "meta_size": "导出尺寸 {w} × {h}px · PNG · 所有处理均在本地完成",
-      "export_meta_empty": "导入截图后，这里会显示导出尺寸。所有处理都在你的浏览器本地完成，图片不会上传。",
+      "export_meta_empty": "导入截图后，这里会显示导出尺寸。所有处理与草稿保存均在本地完成。",
       "sample_title": "我的待办清单",
       "sample_sub": "今天也要元气满满",
-      "guide_show": "展开技术科普与常见问题",
-      "guide_hide": "收起技术科普与常见问题"
+      "guide_show": "展开使用教程、Chrome 扩展安装与 FAQ",
+      "guide_hide": "收起教程与 FAQ",
+      "hint_redact": "在右侧截图上拖拽框选要糊掉的敏感区域",
+      "hint_arrow": "在右侧截图上从起点拖向终点画出箭头",
+      "hint_step": "在右侧截图上任意位置点击，印出递增序号 ①②③",
+      "hint_loupe": "在右侧截图上拖拽拉出一个 2× 局部放大镜圈",
+      "hint_box": "在右侧截图上拖拽框选需要突出的重点区域"
     };
     function t(key) { return STR[key] !== undefined ? STR[key] : key; }
 
-    /* ================= state ================= */
     var BASE_W = 1200;
     var S = {
-      img: null, fileName: '',
+      img: null, imgBlob: null, fileName: '',
       bgType: 'gradient', gradA: '#ff9966', gradB: '#ff5e62', solid: '#f5f1ea', angle: 135,
       meshA: '#7b5cff', meshB: '#ff5e9c', meshC: '#2dd4ff',
       grain: 0,
       aspect: 'auto', padding: 72, radius: 20, shadow: 50, widthRatio: 100,
-      frameStyle: 'none', // none, macos, browser, phone
-      redactions: [], // [{x, y, w, h, mode}] normalized 0..1 relative to screenshot
-      redactMode: 'mosaic', // mosaic, blur
+      frameStyle: 'none',
+      activeTool: 'redact', // redact | arrow | step | loupe | box
+      redactMode: 'mosaic', // mosaic | blur | blackout
+      annColor: '#ef4444',
+      annSize: 5,
+      nextStep: 1,
+      ops: [], // unified list: {kind, ...}
       title: '', subtitle: '', capSize: 44,
       watermark: '',
       scale: 2, tplIndex: 0
     };
-    var pro = true;
 
-    /* ================= data ================= */
     var GRADIENTS = [
       { a: '#ff9966', b: '#ff5e62' }, { a: '#36d1dc', b: '#5b86e5' },
       { a: '#a1ffce', b: '#faffd1' }, { a: '#ffdee9', b: '#b5fffc' },
@@ -590,7 +568,6 @@
       { bg: 'gradient', a: '#da22ff', b: '#9733ee', angle: 140, pad: 76, rad: 22, sh: 55, frame: 'browser' }
     ];
 
-    /* ================= helpers ================= */
     function $(id) { return document.getElementById(id); }
     function hexRgb(hex) {
       var h = hex.replace('#', '');
@@ -628,7 +605,117 @@
       ctx.closePath();
     }
 
-    /* ================= Grain & Noise Pattern ================= */
+    /* ================= IndexedDB Draft Auto-Save ================= */
+    var IDB_NAME = 'shotframe_studio_v2';
+    var IDB_STORE = 'drafts';
+    var idbHandle = null;
+    var saveTimer = null;
+
+    function openIDB(cb) {
+      if (!window.indexedDB) { cb(null); return; }
+      if (idbHandle) { cb(idbHandle); return; }
+      try {
+        var req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (e) {
+          var db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = function (e) { idbHandle = e.target.result; cb(idbHandle); };
+        req.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    }
+
+    function saveDraftNow() {
+      if (!S.img || !S.imgBlob) return;
+      var statusEl = $('draft-status');
+      if (statusEl) { statusEl.textContent = t('draft_saving'); statusEl.classList.remove('hidden'); }
+      openIDB(function (db) {
+        if (!db) return;
+        try {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          var store = tx.objectStore(IDB_STORE);
+          var snapshot = {
+            fileName: S.fileName,
+            imgBlob: S.imgBlob,
+            bgType: S.bgType, gradA: S.gradA, gradB: S.gradB, solid: S.solid, angle: S.angle,
+            meshA: S.meshA, meshB: S.meshB, meshC: S.meshC, grain: S.grain,
+            aspect: S.aspect, padding: S.padding, radius: S.radius, shadow: S.shadow, widthRatio: S.widthRatio,
+            frameStyle: S.frameStyle, redactMode: S.redactMode, annColor: S.annColor, annSize: S.annSize,
+            nextStep: S.nextStep, ops: S.ops, title: S.title, subtitle: S.subtitle, capSize: S.capSize,
+            watermark: S.watermark, scale: S.scale, tplIndex: S.tplIndex, savedAt: Date.now()
+          };
+          store.put(snapshot, 'latest');
+          tx.oncomplete = function () {
+            if (statusEl) statusEl.textContent = t('draft_saved');
+          };
+        } catch (e) {}
+      });
+    }
+
+    function scheduleDraftSave() {
+      if (!S.img) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraftNow, 450);
+    }
+
+    function clearDraftIDB() {
+      var statusEl = $('draft-status');
+      if (statusEl) statusEl.classList.add('hidden');
+      openIDB(function (db) {
+        if (!db) return;
+        try {
+          var tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete('latest');
+        } catch (e) {}
+      });
+    }
+
+    function restoreDraftIDB() {
+      // Skip restore if opened straight from Chrome extension capture
+      if (location.search.indexOf('from=ext') !== -1) return;
+      openIDB(function (db) {
+        if (!db) return;
+        try {
+          var tx = db.transaction(IDB_STORE, 'readonly');
+          var req = tx.objectStore(IDB_STORE).get('latest');
+          req.onsuccess = function () {
+            var d = req.result;
+            if (!d || !d.imgBlob) return;
+            var url = URL.createObjectURL(d.imgBlob);
+            var img = new Image();
+            img.onload = function () {
+              if (S.img) { URL.revokeObjectURL(url); return; }
+              S.img = img;
+              S.imgBlob = d.imgBlob;
+              S.fileName = d.fileName || 'draft.png';
+              ['bgType','gradA','gradB','solid','angle','meshA','meshB','meshC','grain',
+               'aspect','padding','radius','shadow','widthRatio','frameStyle','redactMode',
+               'annColor','annSize','nextStep','title','subtitle','capSize','watermark','scale','tplIndex'
+              ].forEach(function (k) {
+                if (d[k] !== undefined) S[k] = d[k];
+              });
+              S.ops = Array.isArray(d.ops) ? d.ops : [];
+              $('file-name').textContent = S.fileName;
+              $('cap-title').value = S.title || '';
+              $('cap-sub').value = S.subtitle || '';
+              $('watermark-input').value = S.watermark || '';
+              $('scale-sel').value = String(S.scale || 2);
+              var statusEl = $('draft-status');
+              if (statusEl) { statusEl.textContent = t('draft_saved'); statusEl.classList.remove('hidden'); }
+              syncControls();
+              showCanvas();
+              scheduleRender();
+              toast(t('toast_draft_restored'));
+            };
+            img.src = url;
+          };
+        } catch (e) {}
+      });
+    }
+
+    /* ================= Grain & Noise ================= */
     var grainTile = null;
     function applyGrain(ctx, W, H, intensity) {
       if (intensity <= 0) return;
@@ -648,13 +735,12 @@
       ctx.save();
       ctx.globalCompositeOperation = 'overlay';
       ctx.globalAlpha = (intensity / 100) * 0.45;
-      var ptrn = ctx.createPattern(grainTile, 'repeat');
-      ctx.fillStyle = ptrn;
+      ctx.fillStyle = ctx.createPattern(grainTile, 'repeat');
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
 
-    /* ================= Auto Palette Extraction ================= */
+    /* ================= Auto Palette ================= */
     function extractPalette(img) {
       var c = document.createElement('canvas');
       var sz = 64;
@@ -687,11 +773,11 @@
       return [rgbToHex(c1), rgbToHex(c2)];
     }
 
-    /* ================= Redact: Mosaic & Blur ================= */
+    /* ================= Strong Redaction Passes ================= */
     function applyMosaic(ctx, rx, ry, rw, rh, blockSize) {
       rw = Math.round(rw); rh = Math.round(rh); rx = Math.round(rx); ry = Math.round(ry);
       if (rw <= 0 || rh <= 0) return;
-      blockSize = Math.max(6, blockSize || 14);
+      blockSize = Math.max(10, blockSize || 16);
       var imgData = ctx.getImageData(rx, ry, rw, rh);
       var d = imgData.data;
       for (var y = 0; y < rh; y += blockSize) {
@@ -711,21 +797,184 @@
       ctx.putImageData(imgData, rx, ry);
     }
 
-    function applyBlur(ctx, rx, ry, rw, rh) {
-      rw = Math.round(rw); rh = Math.round(rh); rx = Math.round(rx); ry = Math.round(ry);
-      if (rw <= 0 || rh <= 0) return;
+    function applyStrongBlur(ctx, px, py, pw, ph) {
+      pw = Math.round(pw); ph = Math.round(ph); px = Math.round(px); py = Math.round(py);
+      if (pw <= 0 || ph <= 0) return;
       var off = document.createElement('canvas');
-      var dw = Math.max(4, Math.round(rw / 14)), dh = Math.max(4, Math.round(rh / 14));
+      var dw = Math.max(3, Math.round(pw / 22)), dh = Math.max(3, Math.round(ph / 22));
       off.width = dw; off.height = dh;
       var oc = off.getContext('2d');
-      oc.drawImage(ctx.canvas, rx, ry, rw, rh, 0, 0, dw, dh);
+      oc.drawImage(ctx.canvas, px, py, pw, ph, 0, 0, dw, dh);
       ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(off, 0, 0, dw, dh, rx, ry, rw, rh);
+      ctx.drawImage(off, 0, 0, dw, dh, px, py, pw, ph);
+      // Second soft frosted pass to guarantee zero readability
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.fillRect(px, py, pw, ph);
       ctx.restore();
     }
 
-    /* ================= rendering ================= */
+    function applyBlackout(ctx, rx, ry, rw, rh) {
+      ctx.save();
+      ctx.fillStyle = '#141518';
+      roundRect(ctx, rx, ry, rw, rh, Math.min(6, rw / 4, rh / 4));
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* ================= Callout Renderers ================= */
+    function drawArrow(ctx, x1, y1, x2, y2, color, sizeScale) {
+      var dx = x2 - x1, dy = y2 - y1;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      if (len < 6) return;
+      var angle = Math.atan2(dy, dx);
+      var strokeW = Math.max(3.5, sizeScale * 1.1);
+      var headLen = Math.max(14, sizeScale * 3.8);
+      var headWid = Math.max(10, sizeScale * 2.5);
+
+      var shaftEndX = x2 - Math.cos(angle) * (headLen * 0.65);
+      var shaftEndY = y2 - Math.sin(angle) * (headLen * 0.65);
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(0,0,0,0.32)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+
+      // White halo for high contrast on dark or busy screenshots
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = strokeW + 4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(shaftEndX, shaftEndY);
+      ctx.stroke();
+
+      // Arrow head halo
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(x2 + Math.cos(angle) * 2.5, y2 + Math.sin(angle) * 2.5);
+      ctx.lineTo(x2 - headLen * Math.cos(angle) + headWid * Math.sin(angle), y2 - headLen * Math.sin(angle) - headWid * Math.cos(angle));
+      ctx.lineTo(x2 - headLen * Math.cos(angle) - headWid * Math.sin(angle), y2 - headLen * Math.sin(angle) + headWid * Math.cos(angle));
+      ctx.closePath();
+      ctx.fill();
+
+      // Colored shaft + head
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = strokeW;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(shaftEndX, shaftEndY);
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - (headLen - 2) * Math.cos(angle) + (headWid - 2.5) * Math.sin(angle), y2 - (headLen - 2) * Math.sin(angle) - (headWid - 2.5) * Math.cos(angle));
+      ctx.lineTo(x2 - (headLen - 2) * Math.cos(angle) - (headWid - 2.5) * Math.sin(angle), y2 - (headLen - 2) * Math.sin(angle) + (headWid - 2.5) * Math.cos(angle));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawBox(ctx, rx, ry, rw, rh, color, sizeScale) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.22)';
+      ctx.shadowBlur = 8;
+      var lineW = Math.max(2.5, sizeScale * 0.75);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = lineW + 3;
+      roundRect(ctx, rx, ry, rw, rh, 8);
+      ctx.stroke();
+
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineW;
+      roundRect(ctx, rx, ry, rw, rh, 8);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawStepBadge(ctx, cx, cy, num, color, sizeScale) {
+      var r = Math.max(13, 10 + sizeScale * 1.6);
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.32)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 ' + Math.round(r * 1.1) + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(num), cx, cy + 1);
+      ctx.restore();
+    }
+
+    function drawLoupe(ctx, imgX, imgY, imgW, imgH, normCx, normCy, normR, color, sizeScale) {
+      if (!S.img) return;
+      var cx = imgX + normCx * imgW;
+      var cy = imgY + normCy * imgH;
+      var r = Math.max(36, normR * imgW);
+      var zoom = 2.0;
+
+      // Source image coordinates around normCx, normCy
+      var srcCenterX = normCx * S.img.naturalWidth;
+      var srcCenterY = normCy * S.img.naturalHeight;
+      var srcHalfW = (r / imgW) * S.img.naturalWidth / zoom;
+      var srcHalfH = (r / imgH) * S.img.naturalHeight / zoom;
+
+      ctx.save();
+      // Drop shadow under magnifier glass
+      ctx.shadowColor = 'rgba(0,0,0,0.38)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      ctx.drawImage(
+        S.img,
+        srcCenterX - srcHalfW, srcCenterY - srcHalfH, srcHalfW * 2, srcHalfH * 2,
+        cx - r, cy - r, r * 2, r * 2
+      );
+      ctx.restore();
+
+      // Double crisp ring border
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(4, sizeScale * 1.1) + 4;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(3, sizeScale * 0.9);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ================= Layout (Distortion-Free) ================= */
     function layout() {
       var W = BASE_W, pad = S.padding;
       var titleH = 0;
@@ -738,8 +987,9 @@
       var topPad = S.frameStyle === 'phone' ? 32 : 0;
       var botPad = S.frameStyle === 'phone' ? 32 : 0;
 
+      var imgAspect = S.img ? (S.img.naturalHeight / S.img.naturalWidth) : 0.62;
       var imgDispW = (availW - sidePad * 2) * (S.widthRatio / 100);
-      var imgDispH = S.img ? imgDispW * (S.img.naturalHeight / S.img.naturalWidth) : imgDispW * 0.62;
+      var imgDispH = imgDispW * imgAspect;
       var frameW = imgDispW + sidePad * 2;
       var frameH = imgDispH + barH + topPad + botPad;
 
@@ -749,13 +999,13 @@
       } else {
         var p = S.aspect.split(':');
         H = W * (parseFloat(p[1]) / parseFloat(p[0]));
-        var availH = H - pad * 2 - titleH;
+        var availH = Math.max(120, H - pad * 2 - titleH);
         if (frameH > availH) {
-          var k = availH / frameH;
-          frameH = availH;
-          imgDispH = (frameH - barH - topPad - botPad);
-          imgDispW = imgDispW * k;
-          frameW = imgDispW + sidePad * 2 * k;
+          var maxImgH = Math.max(40, availH - barH - topPad - botPad);
+          imgDispH = maxImgH;
+          imgDispW = imgDispH / imgAspect;
+          frameW = imgDispW + sidePad * 2;
+          frameH = imgDispH + barH + topPad + botPad;
         }
       }
       return {
@@ -801,12 +1051,9 @@
       ctx.setTransform(scaleFactor, 0, 0, scaleFactor, 0, 0);
 
       paintBackground(ctx, L.W, L.H);
-      if (S.grain > 0) {
-        applyGrain(ctx, L.W, L.H, S.grain);
-      }
+      if (S.grain > 0) applyGrain(ctx, L.W, L.H, S.grain);
 
       var dark = bgLuminance() < 0.55;
-      /* caption */
       if (S.title || S.subtitle) {
         ctx.textAlign = 'center';
         var y = L.pad + (S.title ? S.capSize : 0);
@@ -828,7 +1075,6 @@
       var fy = L.pad + L.titleH + (S.aspect === 'auto' ? 0 : (L.H - L.pad * 2 - L.titleH - L.frameH) / 2);
       var cornerRad = S.frameStyle === 'phone' ? Math.max(S.radius, 40) : S.radius;
 
-      /* shadow pass */
       if (S.shadow > 0) {
         ctx.save();
         ctx.shadowColor = 'rgba(15,15,25,' + (0.14 + S.shadow / 100 * 0.4) + ')';
@@ -840,14 +1086,12 @@
         ctx.restore();
       }
 
-      /* frame base */
       ctx.save();
       roundRect(ctx, fx, fy, L.frameW, L.frameH, cornerRad);
       ctx.clip();
       ctx.fillStyle = S.frameStyle === 'phone' ? '#111215' : '#ffffff';
       ctx.fillRect(fx, fy, L.frameW, L.frameH);
 
-      /* macOS or Browser header bar */
       if (S.frameStyle === 'macos' || S.frameStyle === 'browser') {
         var darkBar = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         ctx.fillStyle = darkBar ? '#2b2b28' : '#ececea';
@@ -864,7 +1108,6 @@
           ctx.fillStyle = darkBar ? '#3a3a36' : '#ffffff';
           roundRect(ctx, pillX, pillY, pillW, pillH, 7);
           ctx.fill();
-          // Lock icon + address
           ctx.fillStyle = darkBar ? '#9e9e98' : '#6b7280';
           ctx.font = '500 12px sans-serif';
           ctx.textAlign = 'center';
@@ -876,39 +1119,60 @@
         }
       }
 
-      /* draw screenshot image */
       var imgX = fx + L.sidePad;
       var imgY = fy + L.barH + L.topPad;
       ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
 
-      /* Redactions (Mosaic / Blur) */
-      if (S.redactions && S.redactions.length > 0) {
-        S.redactions.forEach(function (r) {
-          var rx = imgX + r.x * L.imgW;
-          var ry = imgY + r.y * L.imgH;
-          var rw = r.w * L.imgW;
-          var rh = r.h * L.imgH;
-          if (r.mode === 'blur') {
-            applyBlur(ctx, rx, ry, rw, rh);
-          } else {
-            applyMosaic(ctx, rx, ry, rw, rh, Math.max(8, Math.round(rw / 14)));
-          }
-        });
-      }
+      /* 1. Redactions first (in canvas pixel space, taking care of scaleFactor via transform or direct coords) */
+      S.ops.forEach(function (op) {
+        if (op.kind !== 'redact') return;
+        var rx = imgX + op.x * L.imgW;
+        var ry = imgY + op.y * L.imgH;
+        var rw = op.w * L.imgW;
+        var rh = op.h * L.imgH;
+        if (op.mode === 'blackout') {
+          applyBlackout(ctx, rx, ry, rw, rh);
+        } else if (op.mode === 'blur') {
+          applyStrongBlur(ctx, rx * scaleFactor, ry * scaleFactor, rw * scaleFactor, rh * scaleFactor);
+        } else {
+          applyMosaic(ctx, rx * scaleFactor, ry * scaleFactor, rw * scaleFactor, rh * scaleFactor, Math.max(10, Math.round((rw * scaleFactor) / 10)));
+        }
+      });
 
-      /* Phone Dynamic Island & Home Indicator */
+      /* 2. Loupe magnifiers */
+      S.ops.forEach(function (op) {
+        if (op.kind !== 'loupe') return;
+        drawLoupe(ctx, imgX, imgY, L.imgW, L.imgH, op.cx, op.cy, op.r, op.color || '#ef4444', op.size || 5);
+      });
+
+      /* 3. Highlight Boxes */
+      S.ops.forEach(function (op) {
+        if (op.kind !== 'box') return;
+        drawBox(ctx, imgX + op.x * L.imgW, imgY + op.y * L.imgH, op.w * L.imgW, op.h * L.imgH, op.color || '#ef4444', op.size || 5);
+      });
+
+      /* 4. Arrows */
+      S.ops.forEach(function (op) {
+        if (op.kind !== 'arrow') return;
+        drawArrow(ctx, imgX + op.x1 * L.imgW, imgY + op.y1 * L.imgH, imgX + op.x2 * L.imgW, imgY + op.y2 * L.imgH, op.color || '#ef4444', op.size || 5);
+      });
+
+      /* 5. Step Badges */
+      S.ops.forEach(function (op) {
+        if (op.kind !== 'step') return;
+        drawStepBadge(ctx, imgX + op.x * L.imgW, imgY + op.y * L.imgH, op.num, op.color || '#ef4444', op.size || 5);
+      });
+
       if (S.frameStyle === 'phone') {
         var islandW = 114, islandH = 26, islandR = 13;
         var islandX = fx + (L.frameW - islandW) / 2, islandY = fy + 9;
         ctx.fillStyle = '#000000';
         roundRect(ctx, islandX, islandY, islandW, islandH, islandR);
         ctx.fill();
-        // Camera lens glow
         ctx.beginPath();
         ctx.arc(islandX + islandW - 18, islandY + islandH / 2, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#1c1c24';
         ctx.fill();
-        // Bottom Home Indicator
         var homeW = 120, homeH = 4, homeR = 2;
         var homeX = fx + (L.frameW - homeW) / 2, homeY = fy + L.frameH - 14;
         ctx.fillStyle = dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.55)';
@@ -953,9 +1217,9 @@
       el.textContent = t('meta_size')
         .replace('{w}', Math.round(L.W * S.scale))
         .replace('{h}', Math.round(L.H * S.scale));
+      $('op-count-tag').textContent = String(S.ops.length);
     }
 
-    /* ================= templates & swatches ================= */
     function tplSwatch(tp) {
       if (tp.bg === 'solid') return 'background:' + tp.solid;
       if (tp.bg === 'mesh') return 'background:radial-gradient(circle at 85% 15%,' + tp.b + ',transparent 60%),radial-gradient(circle at 10% 90%,' + tp.c + ',transparent 60%),' + tp.a;
@@ -968,25 +1232,20 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'tpl' + (S.tplIndex === i ? ' on' : '');
-        b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span>' +
-          '<span class="nm"></span>';
+        b.innerHTML = '<span class="sw" style="' + tplSwatch(tp) + ';display:block"></span><span class="nm"></span>';
         b.querySelector('.nm').textContent = t('tpl_names')[i];
-        b.addEventListener('click', function () {
-          applyTemplate(i);
-        });
+        b.addEventListener('click', function () { applyTemplate(i); scheduleDraftSave(); });
         grid.appendChild(b);
       });
     }
     function applyTemplate(i) {
       var tp = TEMPLATES[i];
-      S.tplIndex = i;
-      S.bgType = tp.bg;
+      S.tplIndex = i; S.bgType = tp.bg;
       if (tp.bg === 'gradient') { S.gradA = tp.a; S.gradB = tp.b; S.angle = tp.angle || 135; }
       if (tp.bg === 'solid') { S.solid = tp.solid; }
       if (tp.bg === 'mesh') { S.meshA = tp.a; S.meshB = tp.b; S.meshC = tp.c; }
       S.padding = tp.pad; S.radius = tp.rad; S.shadow = tp.sh; S.frameStyle = tp.frame || 'none';
-      syncControls();
-      scheduleRender();
+      syncControls(); scheduleRender();
     }
     function buildSwatches() {
       var grid = $('sw-grid');
@@ -999,13 +1258,23 @@
         b.setAttribute('aria-label', 'gradient ' + (i + 1));
         b.addEventListener('click', function () {
           S.bgType = 'gradient'; S.gradA = g.a; S.gradB = g.b; S.tplIndex = -1;
-          syncControls(); scheduleRender();
+          syncControls(); scheduleRender(); scheduleDraftSave();
         });
         grid.appendChild(b);
       });
     }
 
-    /* ================= controls sync ================= */
+    function syncToolUI() {
+      document.querySelectorAll('#tool-seg button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-tool') === S.activeTool);
+      });
+      $('redact-opts-box').classList.toggle('hidden', S.activeTool !== 'redact');
+      $('ann-opts-box').classList.toggle('hidden', S.activeTool === 'redact');
+      $('step-reset-btn').classList.toggle('hidden', S.activeTool !== 'step');
+      $('tool-hint-txt').textContent = t('hint_' + S.activeTool);
+      $('cv').style.cursor = S.activeTool === 'step' ? 'cell' : 'crosshair';
+    }
+
     function syncControls() {
       $('color-a').value = S.gradA;
       $('color-b').value = S.gradB;
@@ -1016,6 +1285,7 @@
       $('radius').value = S.radius; $('radius-out').textContent = S.radius;
       $('shadow').value = S.shadow; $('shadow-out').textContent = S.shadow;
       $('width-ratio').value = S.widthRatio; $('width-ratio-out').textContent = S.widthRatio + '%';
+      $('ann-size').value = S.annSize; $('ann-size-out').textContent = S.annSize;
 
       document.querySelectorAll('#aspect-seg button').forEach(function (b) {
         b.classList.toggle('on', b.getAttribute('data-aspect') === S.aspect);
@@ -1026,28 +1296,46 @@
       document.querySelectorAll('#redact-mode-seg button').forEach(function (b) {
         b.classList.toggle('on', b.getAttribute('data-mode') === S.redactMode);
       });
+      document.querySelectorAll('#ann-color-row .cdot').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-col') === S.annColor);
+      });
+      document.querySelectorAll('#tpl-grid .tpl').forEach(function (b, idx) {
+        b.classList.toggle('on', idx === S.tplIndex);
+      });
+      syncToolUI();
       syncSegOnly();
     }
 
-    /* ================= file handling ================= */
+    /* ================= Image Loading ================= */
+    function loadImageFromBlobOrUrl(blob, fileName, toastMsg) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        S.img = img;
+        S.imgBlob = blob;
+        S.fileName = fileName || 'screenshot.png';
+        S.ops = [];
+        S.nextStep = 1;
+        $('file-name').textContent = S.fileName;
+        showCanvas();
+        scheduleRender();
+        saveDraftNow();
+        toast(toastMsg || t('toast_loaded'));
+      };
+      img.src = url;
+    }
+
     function loadFile(file) {
       if (!/^image\//.test(file.type)) { toast(t('toast_bad_file')); return; }
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          S.img = img;
-          S.fileName = file.name;
-          S.redactions = [];
-          $('file-name').textContent = file.name;
-          showCanvas();
-          scheduleRender();
-          toast(t('toast_loaded'));
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+      loadImageFromBlobOrUrl(file, file.name, t('toast_loaded'));
     }
+
+    function loadDataUrl(dataUrl, fileName, toastMsg) {
+      fetch(dataUrl).then(function (r) { return r.blob(); }).then(function (blob) {
+        loadImageFromBlobOrUrl(blob, fileName || 'capture.png', toastMsg);
+      }).catch(function () {});
+    }
+
     function showCanvas() {
       $('dropzone').classList.add('hidden');
       $('canvas-box').classList.remove('hidden');
@@ -1056,8 +1344,9 @@
       $('download-btn').disabled = false;
       $('copy-btn').disabled = false;
     }
+
     function clearImage() {
-      S.img = null; S.fileName = ''; S.redactions = [];
+      S.img = null; S.imgBlob = null; S.fileName = ''; S.ops = []; S.nextStep = 1;
       $('file-name').textContent = '';
       $('dropzone').classList.remove('hidden');
       $('canvas-box').classList.add('hidden');
@@ -1065,27 +1354,20 @@
       $('remove-btn').classList.add('hidden');
       $('download-btn').disabled = true;
       $('copy-btn').disabled = true;
+      clearDraftIDB();
       updateMeta();
     }
+
     function makeSample() {
       var c = document.createElement('canvas');
       c.width = 1170; c.height = 760;
-      var x = c.getContext('2d');
-      drawSample(x);
-      var img = new Image();
-      img.onload = function () {
-        S.img = img;
-        S.fileName = 'sample-todo-app.png';
-        S.redactions = [];
-        $('file-name').textContent = S.fileName;
-        showCanvas();
-        scheduleRender();
-        toast(t('toast_sample'));
-      };
-      img.src = c.toDataURL('image/png');
+      drawSample(c.getContext('2d'));
+      c.toBlob(function (blob) {
+        loadImageFromBlobOrUrl(blob, 'sample-todo-app.png', t('toast_sample'));
+      }, 'image/png');
     }
 
-    /* ================= export ================= */
+    /* ================= Export ================= */
     function exportCanvas() {
       var oc = document.createElement('canvas');
       render(oc, S.scale);
@@ -1116,7 +1398,18 @@
       } catch (e) { toast(t('toast_copy_fail')); }
     }
 
-    /* ================= events ================= */
+    function undoLastOp() {
+      if (S.ops.length === 0) return;
+      var popped = S.ops.pop();
+      if (popped && popped.kind === 'step') {
+        S.nextStep = Math.max(1, popped.num);
+      }
+      scheduleRender();
+      scheduleDraftSave();
+      toast(t('toast_op_undone'));
+    }
+
+    /* ================= Events ================= */
     function bind() {
       var fi = $('file-input');
       $('pick-btn').addEventListener('click', function (e) { e.stopPropagation(); fi.click(); });
@@ -1142,28 +1435,90 @@
         }
       });
 
-      document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+      window.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          var tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+          if (tag !== 'input' && tag !== 'textarea') {
+            e.preventDefault();
+            undoLastOp();
+          }
+        }
+      });
+
+      // Chrome Extension PostMessage Handoff
+      window.addEventListener('message', function (ev) {
+        if (ev.source === window && ev.data && ev.data.type === 'SHOTFRAME_IMPORT_IMAGE') {
+          if (typeof ev.data.dataUrl === 'string' && ev.data.dataUrl.indexOf('data:image/') === 0) {
+            loadDataUrl(ev.data.dataUrl, ev.data.fileName || 'webpage-capture.png', t('toast_ext_loaded'));
+          }
+        }
+      });
+
+      document.querySelectorAll('#tool-seg button').forEach(function (b) {
         b.addEventListener('click', function () {
-          var v = b.getAttribute('data-bgt');
-          S.bgType = v; S.tplIndex = -1; syncControls(); scheduleRender();
+          S.activeTool = b.getAttribute('data-tool');
+          syncToolUI();
         });
       });
-      $('color-a').addEventListener('input', function () { S.gradA = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
-      $('color-b').addEventListener('input', function () { S.gradB = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
-      $('color-solid').addEventListener('input', function () { S.solid = this.value; S.bgType = 'solid'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); });
+
+      document.querySelectorAll('#redact-mode-seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.redactMode = b.getAttribute('data-mode');
+          document.querySelectorAll('#redact-mode-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          scheduleDraftSave();
+        });
+      });
+
+      document.querySelectorAll('#ann-color-row .cdot').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.annColor = b.getAttribute('data-col');
+          document.querySelectorAll('#ann-color-row .cdot').forEach(function (x) { x.classList.toggle('on', x === b); });
+          scheduleDraftSave();
+        });
+      });
+
+      $('ann-size').addEventListener('input', function () {
+        S.annSize = parseInt(this.value, 10);
+        $('ann-size-out').textContent = S.annSize;
+        scheduleDraftSave();
+      });
+
+      $('redact-undo-btn').addEventListener('click', undoLastOp);
+      $('step-reset-btn').addEventListener('click', function () {
+        S.nextStep = 1;
+        scheduleDraftSave();
+        toast(t('toast_step_reset'));
+      });
+      $('redact-clear-btn').addEventListener('click', function () {
+        if (S.ops.length > 0) {
+          S.ops = []; S.nextStep = 1;
+          scheduleRender(); scheduleDraftSave();
+          toast(t('toast_op_cleared'));
+        }
+      });
+
+      document.querySelectorAll('#bg-type-seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          S.bgType = b.getAttribute('data-bgt'); S.tplIndex = -1;
+          syncControls(); scheduleRender(); scheduleDraftSave();
+        });
+      });
+      $('color-a').addEventListener('input', function () { S.gradA = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); scheduleDraftSave(); });
+      $('color-b').addEventListener('input', function () { S.gradB = this.value; S.bgType = 'gradient'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); scheduleDraftSave(); });
+      $('color-solid').addEventListener('input', function () { S.solid = this.value; S.bgType = 'solid'; S.tplIndex = -1; syncSegOnly(); scheduleRender(); scheduleDraftSave(); });
 
       $('auto-color-btn').addEventListener('click', function () {
         if (!S.img) { toast(t('toast_need_img')); return; }
         var p = extractPalette(S.img);
         S.gradA = p[0]; S.gradB = p[1]; S.bgType = 'gradient'; S.tplIndex = -1;
-        syncControls(); scheduleRender(); toast(t('toast_auto_color_ok'));
+        syncControls(); scheduleRender(); scheduleDraftSave(); toast(t('toast_auto_color_ok'));
       });
 
       function slider(id, out, fn, fmt) {
         $(id).addEventListener('input', function () {
           fn(parseFloat(this.value));
           $(out).textContent = fmt ? fmt(this.value) : this.value;
-          scheduleRender();
+          scheduleRender(); scheduleDraftSave();
         });
       }
       slider('angle', 'angle-out', function (v) { S.angle = v; }, function (v) { return v + '°'; });
@@ -1178,52 +1533,27 @@
         b.addEventListener('click', function () {
           S.aspect = b.getAttribute('data-aspect');
           document.querySelectorAll('#aspect-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
-          scheduleRender();
+          scheduleRender(); scheduleDraftSave();
         });
       });
-
       document.querySelectorAll('#frame-style-seg button').forEach(function (b) {
         b.addEventListener('click', function () {
           S.frameStyle = b.getAttribute('data-frame');
           document.querySelectorAll('#frame-style-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
-          scheduleRender();
+          scheduleRender(); scheduleDraftSave();
         });
       });
 
-      document.querySelectorAll('#redact-mode-seg button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          S.redactMode = b.getAttribute('data-mode');
-          document.querySelectorAll('#redact-mode-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
-        });
-      });
-
-      $('redact-undo-btn').addEventListener('click', function () {
-        if (S.redactions.length > 0) {
-          S.redactions.pop();
-          scheduleRender();
-          toast(t('toast_redact_undone'));
-        }
-      });
-      $('redact-clear-btn').addEventListener('click', function () {
-        if (S.redactions.length > 0) {
-          S.redactions = [];
-          scheduleRender();
-          toast(t('toast_redact_cleared'));
-        }
-      });
-
-      $('cap-title').addEventListener('input', function () { S.title = this.value; scheduleRender(); });
-      $('cap-sub').addEventListener('input', function () { S.subtitle = this.value; scheduleRender(); });
-      $('watermark-input').addEventListener('input', function () { S.watermark = this.value; scheduleRender(); });
-
+      $('cap-title').addEventListener('input', function () { S.title = this.value; scheduleRender(); scheduleDraftSave(); });
+      $('cap-sub').addEventListener('input', function () { S.subtitle = this.value; scheduleRender(); scheduleDraftSave(); });
+      $('watermark-input').addEventListener('input', function () { S.watermark = this.value; scheduleRender(); scheduleDraftSave(); });
       $('scale-sel').addEventListener('change', function () {
-        var v = parseInt(this.value, 10);
-        S.scale = v; updateMeta();
+        S.scale = parseInt(this.value, 10); updateMeta(); scheduleDraftSave();
       });
       $('download-btn').addEventListener('click', doDownload);
       $('copy-btn').addEventListener('click', doCopy);
 
-      /* Interactive Redact Drag on Canvas */
+      /* Unified Mouse + Touch Canvas Interaction */
       var isDragging = false;
       var dragStart = null;
       var cv = $('cv');
@@ -1232,74 +1562,144 @@
         var rect = cv.getBoundingClientRect();
         var scaleX = cv.width / rect.width;
         var scaleY = cv.height / rect.height;
-        var cx = (e.clientX !== undefined) ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
-        var cy = (e.clientY !== undefined) ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+        var src = (e.touches && e.touches[0]) ? e.touches[0] : ((e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e);
         return {
-          x: (cx - rect.left) * scaleX,
-          y: (cy - rect.top) * scaleY
+          x: (src.clientX - rect.left) * scaleX,
+          y: (src.clientY - rect.top) * scaleY
         };
       }
 
-      cv.addEventListener('mousedown', function (e) {
-        if (!S.img) return;
-        var p = getPos(e);
+      function getImgBounds() {
         var L = layout();
         var fx = (L.W - L.frameW) / 2;
         var fy = L.pad + L.titleH + (S.aspect === 'auto' ? 0 : (L.H - L.pad * 2 - L.titleH - L.frameH) / 2);
-        var imgX = fx + L.sidePad, imgY = fy + L.barH + L.topPad;
-        if (p.x >= imgX && p.x <= imgX + L.imgW && p.y >= imgY && p.y <= imgY + L.imgH) {
+        return { imgX: fx + L.sidePad, imgY: fy + L.barH + L.topPad, imgW: L.imgW, imgH: L.imgH };
+      }
+
+      function onStart(e) {
+        if (!S.img) return;
+        var p = getPos(e);
+        var B = getImgBounds();
+        if (p.x >= B.imgX && p.x <= B.imgX + B.imgW && p.y >= B.imgY && p.y <= B.imgY + B.imgH) {
+          if (e.cancelable) e.preventDefault();
+          if (S.activeTool === 'step') {
+            S.ops.push({
+              kind: 'step',
+              x: (p.x - B.imgX) / B.imgW,
+              y: (p.y - B.imgY) / B.imgH,
+              num: S.nextStep++,
+              color: S.annColor,
+              size: S.annSize
+            });
+            scheduleRender();
+            scheduleDraftSave();
+            toast(t('toast_op_added'));
+            return;
+          }
           isDragging = true;
           dragStart = p;
         }
-      });
+      }
 
-      window.addEventListener('mousemove', function (e) {
+      function onMove(e) {
         if (!isDragging || !dragStart || !S.img) return;
+        if (e.cancelable) e.preventDefault();
         var cur = getPos(e);
-        render(); // redraw base
+        render();
         var ctx = cv.getContext('2d');
         ctx.save();
-        ctx.strokeStyle = '#ff3366';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([6, 6]);
-        ctx.fillStyle = 'rgba(255, 51, 102, 0.22)';
-        var bx = Math.min(dragStart.x, cur.x);
-        var by = Math.min(dragStart.y, cur.y);
-        var bw = Math.abs(cur.x - dragStart.x);
-        var bh = Math.abs(cur.y - dragStart.y);
-        ctx.fillRect(bx, by, bw, bh);
-        ctx.strokeRect(bx, by, bw, bh);
+        if (S.activeTool === 'arrow') {
+          drawArrow(ctx, dragStart.x, dragStart.y, cur.x, cur.y, S.annColor, S.annSize);
+        } else if (S.activeTool === 'loupe') {
+          var rad = Math.max(36, Math.hypot(cur.x - dragStart.x, cur.y - dragStart.y));
+          ctx.strokeStyle = S.annColor;
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.arc(dragStart.x, dragStart.y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          var bx = Math.min(dragStart.x, cur.x), by = Math.min(dragStart.y, cur.y);
+          var bw = Math.abs(cur.x - dragStart.x), bh = Math.abs(cur.y - dragStart.y);
+          ctx.strokeStyle = S.activeTool === 'box' ? S.annColor : '#ff3366';
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([6, 5]);
+          ctx.fillStyle = S.activeTool === 'box' ? 'rgba(239,68,68,0.08)' : 'rgba(255,51,102,0.18)';
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeRect(bx, by, bw, bh);
+        }
         ctx.restore();
-      });
+      }
 
-      window.addEventListener('mouseup', function (e) {
+      function onEnd(e) {
         if (!isDragging || !dragStart || !S.img) return;
         isDragging = false;
         var cur = getPos(e);
-        var L = layout();
-        var fx = (L.W - L.frameW) / 2;
-        var fy = L.pad + L.titleH + (S.aspect === 'auto' ? 0 : (L.H - L.pad * 2 - L.titleH - L.frameH) / 2);
-        var imgX = fx + L.sidePad, imgY = fy + L.barH + L.topPad;
+        var B = getImgBounds();
 
-        var minX = Math.max(imgX, Math.min(dragStart.x, cur.x));
-        var minY = Math.max(imgY, Math.min(dragStart.y, cur.y));
-        var maxX = Math.min(imgX + L.imgW, Math.max(dragStart.x, cur.x));
-        var maxY = Math.min(imgY + L.imgH, Math.max(dragStart.y, cur.y));
-        var rw = maxX - minX;
-        var rh = maxY - minY;
-
-        if (rw > 12 && rh > 12) {
-          S.redactions.push({
-            x: (minX - imgX) / L.imgW,
-            y: (minY - imgY) / L.imgH,
-            w: rw / L.imgW,
-            h: rh / L.imgH,
-            mode: S.redactMode
+        if (S.activeTool === 'arrow') {
+          var dx = cur.x - dragStart.x, dy = cur.y - dragStart.y;
+          if (Math.hypot(dx, dy) > 14) {
+            S.ops.push({
+              kind: 'arrow',
+              x1: (dragStart.x - B.imgX) / B.imgW,
+              y1: (dragStart.y - B.imgY) / B.imgH,
+              x2: (Math.max(B.imgX, Math.min(B.imgX + B.imgW, cur.x)) - B.imgX) / B.imgW,
+              y2: (Math.max(B.imgY, Math.min(B.imgY + B.imgH, cur.y)) - B.imgY) / B.imgH,
+              color: S.annColor,
+              size: S.annSize
+            });
+            scheduleDraftSave();
+            toast(t('toast_op_added'));
+          }
+        } else if (S.activeTool === 'loupe') {
+          var rPx = Math.max(44, Math.hypot(cur.x - dragStart.x, cur.y - dragStart.y));
+          S.ops.push({
+            kind: 'loupe',
+            cx: (dragStart.x - B.imgX) / B.imgW,
+            cy: (dragStart.y - B.imgY) / B.imgH,
+            r: Math.min(0.28, rPx / B.imgW),
+            color: S.annColor,
+            size: S.annSize
           });
-          toast(t('toast_redact_added'));
+          scheduleDraftSave();
+          toast(t('toast_op_added'));
+        } else {
+          var minX = Math.max(B.imgX, Math.min(dragStart.x, cur.x));
+          var minY = Math.max(B.imgY, Math.min(dragStart.y, cur.y));
+          var maxX = Math.min(B.imgX + B.imgW, Math.max(dragStart.x, cur.x));
+          var maxY = Math.min(B.imgY + B.imgH, Math.max(dragStart.y, cur.y));
+          var rw = maxX - minX, rh = maxY - minY;
+          if (rw > 12 && rh > 12) {
+            if (S.activeTool === 'box') {
+              S.ops.push({
+                kind: 'box',
+                x: (minX - B.imgX) / B.imgW, y: (minY - B.imgY) / B.imgH,
+                w: rw / B.imgW, h: rh / B.imgH,
+                color: S.annColor, size: S.annSize
+              });
+            } else {
+              S.ops.push({
+                kind: 'redact',
+                x: (minX - B.imgX) / B.imgW, y: (minY - B.imgY) / B.imgH,
+                w: rw / B.imgW, h: rh / B.imgH,
+                mode: S.redactMode
+              });
+            }
+            scheduleDraftSave();
+            toast(t('toast_op_added'));
+          }
         }
+        dragStart = null;
         scheduleRender();
-      });
+      }
+
+      cv.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      cv.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
 
       var gw = $('guide-wrap');
       var gt = $('guide-toggle');
@@ -1335,8 +1735,8 @@
       x.fillStyle = '#8a8a83'; x.font = '400 25px sans-serif';
       x.fillText(t('sample_sub'), 380, 122);
       var rows = [
-        ["回复客户邮件确认排期", true],
-        ["整理本周会议纪要", true],
+        ["回复客户邮件确认排期 (alice@example.com)", true],
+        ["核对本月项目预算 ¥18,500.00", true],
         ["健身房 · 背部训练 40 分钟", false],
         ["给新页面写第一版文案", false],
         ["预订周五去杭州的高铁票", false],
@@ -1352,7 +1752,7 @@
           x.strokeStyle = '#2f9e6e'; x.lineWidth = 4; x.lineCap = 'round';
           x.beginPath(); x.moveTo(392, y + 23); x.lineTo(399, y + 31); x.lineTo(411, y + 14); x.stroke();
         }
-        x.fillStyle = r[1] ? '#a5a59c' : '#2b2b28'; x.font = '500 28px sans-serif';
+        x.fillStyle = r[1] ? '#a5a59c' : '#2b2b28'; x.font = '500 26px sans-serif';
         x.fillText(r[0], 442, y + 33);
         if (r[1]) { x.fillRect(442, y + 24, x.measureText(r[0]).width, 2); }
       });
@@ -1364,6 +1764,8 @@
     buildSwatches();
     syncControls();
     render();
+    restoreDraftIDB();
+    window.postMessage({ type: 'SHOTFRAME_READY' }, '*');
   })();
   </script>
 </body>
