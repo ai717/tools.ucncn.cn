@@ -236,8 +236,11 @@
             <div style="font-size:0.9rem; font-weight:700; color:var(--text-main);" id="pp-file-label">Click or drop a front-facing portrait</div>
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Shot against a plain wall works best · Processed 100% locally</div>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
-            <button type="button" class="pp-btn" style="padding:5px 10px; font-size:0.76rem;" onclick="loadDemoPortrait()">Sample Portrait</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="pp-btn" style="padding:5px 10px; font-size:0.76rem;" onclick="loadDemoPortrait()">Sample Portrait</button>
+              <a href="bg-remover" style="font-size:0.75rem; font-weight:700; color:var(--primary); text-decoration:none;">🪄 Busy backdrop? AI Cutout &rarr;</a>
+            </div>
             <label style="font-size:0.78rem; color:var(--text-regular); display:flex; align-items:center; gap:5px; cursor:pointer;">
               <input type="checkbox" id="pp-guide-toggle" checked> <span>Biometric Guides</span>
             </label>
@@ -430,6 +433,7 @@
 
       var sourceImg = null;
       var processedPortrait = null;
+      var sourceIsTransparentCutout = false;
       var bgMode = 'orig';
       var offsetX = 0, offsetY = 0;
       var specW = 600, specH = 600;
@@ -479,7 +483,7 @@
         var octx = off.getContext('2d');
         octx.drawImage(sourceImg, 0, 0, w, h);
 
-        if (bgMode !== 'orig') {
+        if (bgMode !== 'orig' && !sourceIsTransparentCutout) {
           var imgData = octx.getImageData(0, 0, w, h);
           var d = imgData.data;
           var tol = parseInt(tolSlider.value, 10) || 36;
@@ -650,12 +654,13 @@
       window.setBgMode = function (mode, btn) {
         bgMode = mode;
         document.querySelectorAll('.pp-bg-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-        document.getElementById('pp-chroma-controls').style.display = mode === 'orig' ? 'none' : 'block';
+        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout) ? 'none' : 'block';
         rebuildProcessedPortrait();
         render();
       };
 
       window.loadDemoPortrait = function () {
+        sourceIsTransparentCutout = false;
         sourceImg = createDemoPortrait();
         offsetX = 0; offsetY = 0;
         document.getElementById('pp-file-label').textContent = 'Sample Portrait (drop your photo to replace)';
@@ -665,6 +670,7 @@
 
       function handlePhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) { CleanTools.showToast('Please select an image file'); return; }
+        sourceIsTransparentCutout = false;
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
@@ -761,7 +767,39 @@
         CleanTools.showToast('Downloaded 4×6 print sheet (1800×1200 px)');
       };
 
-      loadDemoPortrait();
+      if (window.location.search.indexOf('from=bg-remover') !== -1 && window.indexedDB) {
+        try {
+          var req = indexedDB.open('cleantools_handoff_db', 1);
+          req.onupgradeneeded = function () { req.result.createObjectStore('files'); };
+          req.onsuccess = function () {
+            var tx = req.result.transaction('files', 'readonly');
+            var getReq = tx.objectStore('files').get('bg_cutout');
+            getReq.onsuccess = function () {
+              var blob = getReq.result;
+              if (!blob) { loadDemoPortrait(); return; }
+              var url = URL.createObjectURL(blob);
+              var img = new Image();
+              img.onload = function () {
+                sourceImg = img;
+                sourceIsTransparentCutout = true;
+                offsetX = 0; offsetY = 0;
+                document.getElementById('pp-file-label').textContent = 'Loaded AI cutout portrait (pick White/Blue/Red backdrop)';
+                URL.revokeObjectURL(url);
+                var whiteBtn = document.querySelector('.pp-bg-btn[data-bg="#ffffff"]');
+                setBgMode('#ffffff', whiteBtn);
+                CleanTools.showToast('AI cutout imported! Adjust crop and print sheet.');
+              };
+              img.src = url;
+            };
+            getReq.onerror = function () { loadDemoPortrait(); };
+          };
+          req.onerror = function () { loadDemoPortrait(); };
+        } catch (e) {
+          loadDemoPortrait();
+        }
+      } else {
+        loadDemoPortrait();
+      }
     })();
   </script>
 </body>

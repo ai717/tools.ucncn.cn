@@ -237,8 +237,11 @@
             <div style="font-size:0.9rem; font-weight:700; color:var(--text-main);" id="pp-file-label">点击上传或拖入正面人像照片</div>
             <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">建议站在纯白或纯色墙前拍摄 · 也可用上方按钮加载示例</div>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:14px;">
-            <button type="button" class="pp-btn" style="padding:5px 10px; font-size:0.76rem;" onclick="loadDemoPortrait()">载入人像示例</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="pp-btn" style="padding:5px 10px; font-size:0.76rem;" onclick="loadDemoPortrait()">载入人像示例</button>
+              <a href="bg-remover" style="font-size:0.75rem; font-weight:700; color:var(--primary); text-decoration:none;">🪄 复杂背景先 AI 抠图 &rarr;</a>
+            </div>
             <label style="font-size:0.78rem; color:var(--text-regular); display:flex; align-items:center; gap:5px; cursor:pointer;">
               <input type="checkbox" id="pp-guide-toggle" checked> <span>显示头肩对齐辅助线</span>
             </label>
@@ -432,6 +435,7 @@
 
       var sourceImg = null;
       var processedPortrait = null; // Canvas with optional background replaced
+      var sourceIsTransparentCutout = false;
       var bgMode = 'orig';
       var offsetX = 0, offsetY = 0;
       var specW = 295, specH = 413;
@@ -485,7 +489,7 @@
         var octx = off.getContext('2d');
         octx.drawImage(sourceImg, 0, 0, w, h);
 
-        if (bgMode !== 'orig') {
+        if (bgMode !== 'orig' && !sourceIsTransparentCutout) {
           var imgData = octx.getImageData(0, 0, w, h);
           var d = imgData.data;
           var tol = parseInt(tolSlider.value, 10) || 36;
@@ -662,12 +666,13 @@
       window.setBgMode = function (mode, btn) {
         bgMode = mode;
         document.querySelectorAll('.pp-bg-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-        document.getElementById('pp-chroma-controls').style.display = mode === 'orig' ? 'none' : 'block';
+        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout) ? 'none' : 'block';
         rebuildProcessedPortrait();
         render();
       };
 
       window.loadDemoPortrait = function () {
+        sourceIsTransparentCutout = false;
         sourceImg = createDemoPortrait();
         offsetX = 0; offsetY = 0;
         document.getElementById('pp-file-label').textContent = '示例人像（可拖入自拍照替换）';
@@ -677,6 +682,7 @@
 
       function handlePhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) { CleanTools.showToast('请选择图片文件'); return; }
+        sourceIsTransparentCutout = false;
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
@@ -773,7 +779,39 @@
         CleanTools.showToast('已导出 6 寸冲印排版大图 (1800×1200 px)');
       };
 
-      loadDemoPortrait();
+      if (window.location.search.indexOf('from=bg-remover') !== -1 && window.indexedDB) {
+        try {
+          var req = indexedDB.open('cleantools_handoff_db', 1);
+          req.onupgradeneeded = function () { req.result.createObjectStore('files'); };
+          req.onsuccess = function () {
+            var tx = req.result.transaction('files', 'readonly');
+            var getReq = tx.objectStore('files').get('bg_cutout');
+            getReq.onsuccess = function () {
+              var blob = getReq.result;
+              if (!blob) { loadDemoPortrait(); return; }
+              var url = URL.createObjectURL(blob);
+              var img = new Image();
+              img.onload = function () {
+                sourceImg = img;
+                sourceIsTransparentCutout = true;
+                offsetX = 0; offsetY = 0;
+                document.getElementById('pp-file-label').textContent = '已导入 AI 抠图人像（可直接切换白/蓝/红底）';
+                URL.revokeObjectURL(url);
+                var blueBtn = document.querySelector('.pp-bg-btn[data-bg="#438edb"]');
+                setBgMode('#438edb', blueBtn);
+                CleanTools.showToast('已接收 AI 抠图结果，请调整尺寸与底色！');
+              };
+              img.src = url;
+            };
+            getReq.onerror = function () { loadDemoPortrait(); };
+          };
+          req.onerror = function () { loadDemoPortrait(); };
+        } catch (e) {
+          loadDemoPortrait();
+        }
+      } else {
+        loadDemoPortrait();
+      }
     })();
   </script>
 </body>

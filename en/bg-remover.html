@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Local AI Background Remover — Unlimited Full-Res PNG, Zero Uploads | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side AI background remover running quantized IS-Net in WebGPU/Wasm right inside your browser. Unlimited full-resolution transparent PNG exports, manual Erase & Restore touch-up brushes, solid backdrop swap, and 1-click Passport Photo handoff.">
+  <meta name="keywords" content="ai background remover,free remove.bg alternative,unlimited full resolution cutout,local background removal,erase restore brush cutout,client side ai cutout">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/bg-remover">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/bg-remover">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/bg-remover">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/bg-remover">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Local AI Background Remover — Unlimited Full-Res PNG, Zero Uploads | NoHeartburn Tools">
+  <meta property="og:description" content="No sign-up, no daily credit caps, zero uploads. Run quantized AI segmentation locally with manual touch-up brushes and unlimited full-resolution export.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/bg-remover">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Local AI Background Remover",
+        "url": "https://tools.ucncn.cn/en/bg-remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Free browser-native AI background removal using quantized IS-Net segmentation via WebGPU/Wasm with unlimited full-resolution downloads and manual touch-up brushes.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the first run download a ~44 MB model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of uploading your private photos to a paid cloud GPU server, your browser downloads and caches the quantized IS-Net segmentation model once locally. After caching, every cutout runs 100% offline inside browser RAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there daily limits or watermarks on full-resolution exports?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No limits and no watermarks. Because inference runs entirely on your own device, you can export unlimited full-resolution PNG and JPG files without accounts or credits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 940px; margin: 0; }
+
+    .bgr-workbench {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 960px) { .bgr-workbench { grid-template-columns: 1fr; } }
+
+    .bgr-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    .bgr-drop {
+      border: 2px dashed var(--border-regular);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+      margin-bottom: 14px;
+    }
+    .bgr-drop:hover, .bgr-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .bgr-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .bgr-sec { margin-bottom: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); }
+    .bgr-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .bgr-label { font-size: 0.83rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .bgr-select {
+      width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.85rem;
+    }
+
+    .bgr-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bgr-chip {
+      padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); color: var(--text-regular); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .bgr-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .bgr-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .bgr-colors { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bgr-swatch {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-regular);
+    }
+    .bgr-swatch.checker { background: repeating-conic-gradient(#cbd5e1 0% 25%, #fff 0% 50%) 50% / 10px 10px; }
+    .bgr-swatch.active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
+
+    .bgr-range-row {
+      display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 8px;
+      margin-top: 8px; font-size: 0.78rem; color: var(--text-regular);
+    }
+    .bgr-range-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .bgr-range-val { text-align: right; font-weight: 700; color: var(--text-main); }
+
+    .bgr-btn {
+      padding: 10px 15px; border-radius: var(--radius-sm); font-size: 0.86rem; font-weight: 700;
+      border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all var(--transition-fast);
+    }
+    .bgr-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .bgr-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .bgr-btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .bgr-btn.accent { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .bgr-btn.accent:hover:not(:disabled) { background: #1e40af; }
+    .bgr-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .bgr-progress-box {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+    }
+    .bgr-progress-track { height: 7px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bgr-progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+
+    .bgr-stage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+    }
+    .bgr-canvas-wrap {
+      position: relative;
+      background: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 50% / 18px 18px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+    #bgr-display-canvas {
+      max-width: 100%;
+      max-height: 68vh;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      touch-action: none;
+    }
+
+    .bgr-export-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px;
+    }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="Back to NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../bg-remover" class="lang-switch-btn" title="Switch to Chinese version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="100% Client-Side AI Sandbox: Images stay in your browser">
+          <span class="pulse-dot"></span>
+          <span>Local AI Sandbox</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 Tools Hub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>🪄 Local AI Background Remover</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            Unlimited Full-Res · Erase/Restore Brush · Zero Uploads
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Run open-source quantized IS-Net segmentation right inside your browser (WebGPU / Wasm)—zero server uploads, no daily limits, and no watermarks. Fine-tune cutouts with Erase &amp; Restore brushes, swap colors, or send straight to the Passport Photo tool.
+        </p>
+      </div>
+
+      <section class="bgr-workbench">
+        <div class="bgr-panel">
+          <div class="bgr-drop" id="bgr-drop">
+            <input type="file" id="bgr-file" accept="image/*">
+            <div style="font-size:1.7rem; margin-bottom:4px;">🖼️</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--text-main);" id="bgr-file-name">Drop or click to upload image (or Ctrl+V paste)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Portraits, pets, products · Local in-browser AI</div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="bgr-chip" onclick="loadSampleImage()">Try Sample Portrait</button>
+            <button type="button" class="bgr-btn primary" id="bgr-run-btn" style="margin-left:auto; padding:6px 14px;" onclick="runAiCutout()">✨ Run AI Cutout</button>
+          </div>
+
+          <div class="bgr-progress-box" id="bgr-progress-box">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary);" id="bgr-progress-text">Initializing local AI engine...</div>
+            <div class="bgr-progress-track"><div class="bgr-progress-fill" id="bgr-progress-fill"></div></div>
+          </div>
+
+          <div class="bgr-sec" style="margin-top:14px;">
+            <label class="bgr-label" for="bgr-model">
+              <span>1. Segmentation Model (Cached Once)</span>
+            </label>
+            <select id="bgr-model" class="bgr-select">
+              <option value="isnet_quint8" selected>Fast Quantized (isnet_quint8 · ~44 MB)</option>
+              <option value="isnet_fp16">High-Precision Hair (isnet_fp16 · ~88 MB)</option>
+            </select>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:5px;" id="bgr-hw-info">Checking hardware acceleration...</div>
+          </div>
+
+          <div class="bgr-sec">
+            <div class="bgr-label">
+              <span>2. View &amp; Touch-Up Brushes</span>
+              <button type="button" class="bgr-chip" id="bgr-undo-btn" disabled onclick="undoStroke()">↩ Undo Stroke</button>
+            </div>
+            <div class="bgr-seg">
+              <button type="button" class="bgr-chip active" data-mode="compare" onclick="setInteractMode('compare', this)">↔ Compare</button>
+              <button type="button" class="bgr-chip" data-mode="erase" onclick="setInteractMode('erase', this)">🧹 Erase</button>
+              <button type="button" class="bgr-chip" data-mode="restore" onclick="setInteractMode('restore', this)">🖌️ Restore</button>
+            </div>
+            <div id="bgr-brush-opts" style="display:none;">
+              <div class="bgr-range-row">
+                <span>Brush Size</span>
+                <input type="range" id="bgr-brush-size" min="6" max="90" value="28">
+                <span class="bgr-range-val" id="bgr-brush-size-val">28px</span>
+              </div>
+              <div class="bgr-range-row">
+                <span>Feather</span>
+                <input type="range" id="bgr-brush-soft" min="0" max="100" value="45">
+                <span class="bgr-range-val" id="bgr-brush-soft-val">45%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bgr-sec">
+            <div class="bgr-label"><span>3. Backdrop Color</span></div>
+            <div class="bgr-colors">
+              <span class="bgr-swatch checker active" data-bg="transparent" title="Transparent (PNG)"></span>
+              <span class="bgr-swatch" style="background:#ffffff;" data-bg="#ffffff" title="White"></span>
+              <span class="bgr-swatch" style="background:#438edb;" data-bg="#438edb" title="Passport Blue"></span>
+              <span class="bgr-swatch" style="background:#d90429;" data-bg="#d90429" title="Registry Red"></span>
+              <span class="bgr-swatch" style="background:#111827;" data-bg="#111827" title="Matte Black"></span>
+              <input type="color" id="bgr-custom-color" value="#386641" title="Custom Color" style="width:28px; height:28px; border:1px solid var(--border-regular); border-radius:6px; padding:0; cursor:pointer;">
+            </div>
+          </div>
+        </div>
+
+        <div class="bgr-panel">
+          <div class="bgr-stage-head">
+            <div>
+              <strong style="font-size:0.96rem;">Live Cutout Studio</strong>
+              <span id="bgr-dim-info" style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;"></span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" id="bgr-hint">Drag slider to compare original vs cutout, or switch to Erase/Restore brush</div>
+          </div>
+
+          <div class="bgr-canvas-wrap">
+            <canvas id="bgr-display-canvas" width="720" height="480"></canvas>
+          </div>
+
+          <div class="bgr-export-bar">
+            <button type="button" class="bgr-btn primary" id="btn-dl-png" disabled onclick="exportResult('image/png')">⬇ Download Full-Res PNG</button>
+            <button type="button" class="bgr-btn" id="btn-dl-jpg" disabled onclick="exportResult('image/jpeg')">⬇ Download JPG</button>
+            <button type="button" class="bgr-btn" id="btn-copy-img" disabled onclick="copyCutout()">📋 Copy Cutout</button>
+            <button type="button" class="bgr-btn accent" id="btn-to-passport" disabled onclick="sendToPassportPhoto()" style="margin-left:auto;">🪪 Send to Passport Photo &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 Why Local Browser AI Background Removal Beats Paywalled Cloud Tools</h2>
+          <p>
+            Most web background removers run on paid cloud GPUs, which is why they restrict free visitors to low-resolution previews or one full-res image per day—and require uploading personal portraits or unreleased product photos to remote servers.
+          </p>
+          <p>
+            By running the open-source quantized <strong>IS-Net</strong> neural segmentation model directly on your device via WebGPU and WebAssembly, this tool caches the weights once in your browser and unlocks unlimited full-resolution cutouts, manual touch-up brushes, and instant handoff to our Passport &amp; 4×6 Print Sheet maker.
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How does manual Erase &amp; Restore touch-up work?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Choose Erase or Restore, adjust brush diameter and feather softness, and paint directly on the canvas to refine stray hairs or foreground details. Every stroke supports undo.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How do I make a passport photo from a casual selfie?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Run AI Cutout on any portrait here, then click <strong>Send to Passport Photo</strong> to transfer the transparent cutout directly into standard 2×2" / 35×45mm sizing and 4×6 print sheets.</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Expand Local AI Guide &amp; FAQ</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script type="module">
+    import { removeBackground } from '../assets/js/imgly-bg.mjs';
+
+    const wrap = document.getElementById('guideCollapseWrapper');
+    const btnToggle = document.getElementById('btnToggleGuide');
+    const txtToggle = document.getElementById('guideToggleText');
+    if (btnToggle && wrap) {
+      btnToggle.addEventListener('click', () => {
+        const collapsed = wrap.classList.contains('collapsed');
+        wrap.classList.toggle('collapsed', !collapsed);
+        txtToggle.textContent = collapsed ? '🔼 Collapse Guide & FAQ' : '📖 Expand Local AI Guide & FAQ';
+      });
+    }
+
+    const displayCanvas = document.getElementById('bgr-display-canvas');
+    const dCtx = displayCanvas.getContext('2d');
+    const origCanvas = document.createElement('canvas');
+    const alphaCanvas = document.createElement('canvas');
+    const workCanvas = document.createElement('canvas');
+
+    const hwInfo = document.getElementById('bgr-hw-info');
+    let hasWebGpu = false;
+    (async () => {
+      try {
+        if (navigator.gpu) {
+          const adapter = await navigator.gpu.requestAdapter();
+          hasWebGpu = !!adapter;
+        }
+      } catch (_) {}
+      hwInfo.textContent = hasWebGpu
+        ? '⚡ WebGPU hardware acceleration detected'
+        : '💻 Running safely in local WebAssembly CPU mode';
+    })();
+
+    let currentSourceBlob = null;
+    let hasCutout = false;
+    let interactMode = 'compare';
+    let bgFill = 'transparent';
+    let compareRatio = 0.5;
+    let undoStack = [];
+    let isPointerDown = false;
+    let lastPos = null;
+
+    const progressBox = document.getElementById('bgr-progress-box');
+    const progressText = document.getElementById('bgr-progress-text');
+    const progressFill = document.getElementById('bgr-progress-fill');
+
+    function setExportsEnabled(enabled) {
+      ['btn-dl-png', 'btn-dl-jpg', 'btn-copy-img', 'btn-to-passport'].forEach(id => {
+        document.getElementById(id).disabled = !enabled;
+      });
+    }
+
+    function composeWorkCanvas() {
+      const w = origCanvas.width, h = origCanvas.height;
+      workCanvas.width = w; workCanvas.height = h;
+      const wCtx = workCanvas.getContext('2d');
+      wCtx.clearRect(0, 0, w, h);
+      wCtx.drawImage(origCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'destination-in';
+      wCtx.drawImage(alphaCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'source-over';
+    }
+
+    function renderDisplay() {
+      const w = origCanvas.width, h = origCanvas.height;
+      if (!w || !h) return;
+      displayCanvas.width = w;
+      displayCanvas.height = h;
+      dCtx.clearRect(0, 0, w, h);
+
+      if (!hasCutout) {
+        dCtx.drawImage(origCanvas, 0, 0);
+        return;
+      }
+
+      if (interactMode === 'compare') {
+        const splitX = Math.round(w * compareRatio);
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.rect(0, 0, splitX, h);
+        dCtx.clip();
+        dCtx.drawImage(origCanvas, 0, 0);
+        dCtx.restore();
+
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.rect(splitX, 0, w - splitX, h);
+        dCtx.clip();
+        if (bgFill !== 'transparent') {
+          dCtx.fillStyle = bgFill;
+          dCtx.fillRect(splitX, 0, w - splitX, h);
+        }
+        dCtx.drawImage(workCanvas, 0, 0);
+        dCtx.restore();
+
+        dCtx.save();
+        dCtx.strokeStyle = '#ffffff';
+        dCtx.lineWidth = Math.max(2, Math.round(w / 320));
+        dCtx.shadowColor = 'rgba(0,0,0,0.45)';
+        dCtx.shadowBlur = 6;
+        dCtx.beginPath();
+        dCtx.moveTo(splitX, 0);
+        dCtx.lineTo(splitX, h);
+        dCtx.stroke();
+        const r = Math.max(14, Math.round(w / 45));
+        dCtx.fillStyle = '#386641';
+        dCtx.beginPath();
+        dCtx.arc(splitX, h / 2, r, 0, Math.PI * 2);
+        dCtx.fill();
+        dCtx.stroke();
+        dCtx.fillStyle = '#ffffff';
+        dCtx.font = `bold ${Math.round(r * 0.9)}px sans-serif`;
+        dCtx.textAlign = 'center';
+        dCtx.textBaseline = 'middle';
+        dCtx.fillText('↔', splitX, h / 2 + 1);
+        dCtx.restore();
+      } else {
+        if (bgFill !== 'transparent') {
+          dCtx.fillStyle = bgFill;
+          dCtx.fillRect(0, 0, w, h);
+        }
+        dCtx.drawImage(workCanvas, 0, 0);
+      }
+    }
+
+    function loadImageElement(img, blobForAi) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      origCanvas.width = w; origCanvas.height = h;
+      origCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      alphaCanvas.width = w; alphaCanvas.height = h;
+      const aCtx = alphaCanvas.getContext('2d');
+      aCtx.fillStyle = '#ffffff';
+      aCtx.fillRect(0, 0, w, h);
+
+      currentSourceBlob = blobForAi;
+      hasCutout = false;
+      undoStack = [];
+      document.getElementById('bgr-undo-btn').disabled = true;
+      document.getElementById('bgr-dim-info').textContent = `${w} × ${h} px`;
+      setExportsEnabled(false);
+      renderDisplay();
+    }
+
+    async function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        CleanTools.showToast('Please choose a valid image file');
+        return;
+      }
+      document.getElementById('bgr-file-name').textContent = file.name;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        loadImageElement(img, file);
+        runAiCutout();
+      };
+      img.src = url;
+    }
+
+    window.loadSampleImage = async () => {
+      const c = document.createElement('canvas');
+      c.width = 760; c.height = 560;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 760, 560);
+      bg.addColorStop(0, '#93c5fd'); bg.addColorStop(0.5, '#fde68a'); bg.addColorStop(1, '#86efac');
+      g.fillStyle = bg; g.fillRect(0, 0, 760, 560);
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.beginPath(); g.arc(140, 130, 80, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(620, 420, 110, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#1e293b';
+      g.beginPath(); g.ellipse(380, 580, 195, 195, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.moveTo(335, 395); g.lineTo(380, 475); g.lineTo(425, 395); g.closePath(); g.fill();
+      g.fillStyle = '#f3cbb3';
+      g.fillRect(352, 320, 56, 85);
+      g.beginPath(); g.ellipse(380, 225, 86, 108, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111827';
+      g.beginPath(); g.ellipse(380, 165, 92, 76, 0, Math.PI, 0); g.fill();
+      g.beginPath(); g.arc(346, 220, 6, 0, Math.PI * 2); g.arc(414, 220, 6, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#9a3412'; g.lineWidth = 3.5;
+      g.beginPath(); g.arc(380, 265, 22, 0.2, Math.PI - 0.2); g.stroke();
+
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      document.getElementById('bgr-file-name').textContent = 'Sample Portrait (Gradient Backdrop)';
+      loadImageElement(c, blob);
+      runAiCutout();
+    };
+
+    window.runAiCutout = async () => {
+      if (!currentSourceBlob) {
+        CleanTools.showToast('Please upload an image or try the sample first');
+        return;
+      }
+      const runBtn = document.getElementById('bgr-run-btn');
+      const model = document.getElementById('bgr-model').value || 'isnet_quint8';
+      runBtn.disabled = true;
+      progressBox.style.display = 'block';
+      progressFill.style.width = '5%';
+      progressText.textContent = 'Preparing local AI model & runtime...';
+
+      const publicPath = 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/';
+      const makeConfig = (dev) => ({
+        publicPath,
+        model,
+        device: dev,
+        proxyToWorker: dev === 'gpu',
+        output: { format: 'image/png', quality: 1 },
+        progress: (key, current, total) => {
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((current / total) * 100));
+            progressFill.style.width = pct + '%';
+            if (key.startsWith('fetch:')) {
+              const mbCur = (current / 1048576).toFixed(1);
+              const mbTot = (total / 1048576).toFixed(1);
+              progressText.textContent = `Caching local AI weights: ${mbCur} MB / ${mbTot} MB (${pct}%)`;
+            } else {
+              progressText.textContent = `Running local segmentation (${pct}%)...`;
+            }
+          }
+        }
+      });
+
+      try {
+        let outBlob;
+        try {
+          outBlob = await removeBackground(currentSourceBlob, makeConfig(hasWebGpu ? 'gpu' : 'cpu'));
+        } catch (gpuErr) {
+          if (hasWebGpu) {
+            progressText.textContent = 'Falling back to local WebAssembly CPU execution...';
+            outBlob = await removeBackground(currentSourceBlob, makeConfig('cpu'));
+          } else {
+            throw gpuErr;
+          }
+        }
+
+        const outUrl = URL.createObjectURL(outBlob);
+        const cutoutImg = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = outUrl;
+        });
+        URL.revokeObjectURL(outUrl);
+
+        const w = origCanvas.width, h = origCanvas.height;
+        const tmp = document.createElement('canvas');
+        tmp.width = w; tmp.height = h;
+        const tCtx = tmp.getContext('2d');
+        tCtx.drawImage(cutoutImg, 0, 0, w, h);
+        const cData = tCtx.getImageData(0, 0, w, h);
+        const aCtx = alphaCanvas.getContext('2d');
+        const aData = aCtx.createImageData(w, h);
+        for (let i = 0; i < cData.data.length; i += 4) {
+          const a = cData.data[i + 3];
+          aData.data[i] = 255;
+          aData.data[i + 1] = 255;
+          aData.data[i + 2] = 255;
+          aData.data[i + 3] = a;
+        }
+        aCtx.putImageData(aData, 0, 0);
+
+        hasCutout = true;
+        undoStack = [];
+        document.getElementById('bgr-undo-btn').disabled = true;
+        composeWorkCanvas();
+        renderDisplay();
+        setExportsEnabled(true);
+        progressFill.style.width = '100%';
+        progressText.textContent = '✅ Local cutout complete! Drag slider or refine with brushes.';
+        CleanTools.showToast('Cutout ready at full resolution!');
+      } catch (err) {
+        console.error(err);
+        progressText.textContent = '❌ Model fetch or inference failed. Check connection or retry.';
+        CleanTools.showToast('Cutout failed, please retry');
+      } finally {
+        runBtn.disabled = false;
+      }
+    };
+
+    window.setInteractMode = (mode, btn) => {
+      interactMode = mode;
+      document.querySelectorAll('.bgr-seg .bgr-chip').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('bgr-brush-opts').style.display = mode === 'compare' ? 'none' : 'block';
+      displayCanvas.style.cursor = mode === 'compare' ? 'ew-resize' : 'crosshair';
+      renderDisplay();
+    };
+
+    document.getElementById('bgr-brush-size').addEventListener('input', e => {
+      document.getElementById('bgr-brush-size-val').textContent = e.target.value + 'px';
+    });
+    document.getElementById('bgr-brush-soft').addEventListener('input', e => {
+      document.getElementById('bgr-brush-soft-val').textContent = e.target.value + '%';
+    });
+
+    document.querySelectorAll('.bgr-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.bgr-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        bgFill = sw.dataset.bg;
+        renderDisplay();
+      });
+    });
+    document.getElementById('bgr-custom-color').addEventListener('input', e => {
+      document.querySelectorAll('.bgr-swatch').forEach(s => s.classList.remove('active'));
+      bgFill = e.target.value;
+      renderDisplay();
+    });
+
+    function canvasPt(e) {
+      const r = displayCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / r.width) * displayCanvas.width,
+        y: ((e.clientY - r.top) / r.height) * displayCanvas.height
+      };
+    }
+
+    function paintDab(x, y) {
+      const aCtx = alphaCanvas.getContext('2d');
+      const size = (parseInt(document.getElementById('bgr-brush-size').value, 10) || 28) * (origCanvas.width / Math.max(480, displayCanvas.clientWidth));
+      const soft = (parseInt(document.getElementById('bgr-brush-soft').value, 10) || 45) / 100;
+      const r = Math.max(3, size / 2);
+      const innerR = r * (1 - soft * 0.85);
+      const grad = aCtx.createRadialGradient(x, y, innerR, x, y, r);
+
+      aCtx.save();
+      if (interactMode === 'erase') {
+        aCtx.globalCompositeOperation = 'destination-out';
+        grad.addColorStop(0, 'rgba(0,0,0,1)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+      } else {
+        aCtx.globalCompositeOperation = 'source-over';
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+      }
+      aCtx.fillStyle = grad;
+      aCtx.beginPath();
+      aCtx.arc(x, y, r, 0, Math.PI * 2);
+      aCtx.fill();
+      aCtx.restore();
+    }
+
+    displayCanvas.addEventListener('pointerdown', e => {
+      if (!hasCutout) return;
+      isPointerDown = true;
+      displayCanvas.setPointerCapture(e.pointerId);
+      const p = canvasPt(e);
+      if (interactMode === 'compare') {
+        compareRatio = Math.max(0.02, Math.min(0.98, p.x / displayCanvas.width));
+        renderDisplay();
+      } else {
+        const aCtx = alphaCanvas.getContext('2d');
+        undoStack.push(aCtx.getImageData(0, 0, alphaCanvas.width, alphaCanvas.height));
+        if (undoStack.length > 15) undoStack.shift();
+        document.getElementById('bgr-undo-btn').disabled = false;
+        paintDab(p.x, p.y);
+        lastPos = p;
+        composeWorkCanvas();
+        renderDisplay();
+      }
+    });
+
+    displayCanvas.addEventListener('pointermove', e => {
+      if (!isPointerDown || !hasCutout) return;
+      const p = canvasPt(e);
+      if (interactMode === 'compare') {
+        compareRatio = Math.max(0.02, Math.min(0.98, p.x / displayCanvas.width));
+        renderDisplay();
+      } else if (lastPos) {
+        const dx = p.x - lastPos.x, dy = p.y - lastPos.y;
+        const dist = Math.hypot(dx, dy);
+        const step = Math.max(3, (parseInt(document.getElementById('bgr-brush-size').value, 10) || 28) * 0.25);
+        const steps = Math.max(1, Math.ceil(dist / step));
+        for (let i = 1; i <= steps; i++) {
+          paintDab(lastPos.x + (dx * i) / steps, lastPos.y + (dy * i) / steps);
+        }
+        lastPos = p;
+        composeWorkCanvas();
+        renderDisplay();
+      }
+    });
+
+    displayCanvas.addEventListener('pointerup', () => { isPointerDown = false; lastPos = null; });
+
+    window.undoStroke = () => {
+      if (!undoStack.length) return;
+      const prev = undoStack.pop();
+      alphaCanvas.getContext('2d').putImageData(prev, 0, 0);
+      document.getElementById('bgr-undo-btn').disabled = undoStack.length === 0;
+      composeWorkCanvas();
+      renderDisplay();
+    };
+
+    function renderExportBlob(mime) {
+      const out = document.createElement('canvas');
+      out.width = workCanvas.width;
+      out.height = workCanvas.height;
+      const oCtx = out.getContext('2d');
+      if (mime === 'image/jpeg' || bgFill !== 'transparent') {
+        oCtx.fillStyle = bgFill === 'transparent' ? '#ffffff' : bgFill;
+        oCtx.fillRect(0, 0, out.width, out.height);
+      }
+      oCtx.drawImage(workCanvas, 0, 0);
+      return new Promise(res => out.toBlob(res, mime, 0.94));
+    }
+
+    window.exportResult = async (mime) => {
+      if (!hasCutout) return;
+      const blob = await renderExportBlob(mime);
+      const ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cutout_${Date.now()}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      CleanTools.showToast(`Downloaded full-res ${ext.toUpperCase()} (${workCanvas.width}×${workCanvas.height})`);
+    };
+
+    window.copyCutout = async () => {
+      if (!hasCutout) return;
+      try {
+        const blob = await renderExportBlob('image/png');
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          CleanTools.showToast('Cutout copied to clipboard!');
+        } else {
+          exportResult('image/png');
+        }
+      } catch (_) {
+        exportResult('image/png');
+      }
+    };
+
+    window.sendToPassportPhoto = async () => {
+      if (!hasCutout) return;
+      try {
+        const out = document.createElement('canvas');
+        out.width = workCanvas.width; out.height = workCanvas.height;
+        out.getContext('2d').drawImage(workCanvas, 0, 0);
+        const pngBlob = await new Promise(r => out.toBlob(r, 'image/png'));
+        await new Promise((resolve, reject) => {
+          const req = indexedDB.open('cleantools_handoff_db', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('files');
+          req.onsuccess = () => {
+            const tx = req.result.transaction('files', 'readwrite');
+            tx.objectStore('files').put(pngBlob, 'bg_cutout');
+            tx.oncomplete = resolve;
+            tx.onerror = reject;
+          };
+          req.onerror = reject;
+        });
+        window.location.href = 'passport-photo?from=bg-remover';
+      } catch (err) {
+        console.error(err);
+        CleanTools.showToast('Transfer failed. Download PNG and drop it into Passport Photo.');
+      }
+    };
+
+    const dropEl = document.getElementById('bgr-drop');
+    const fileEl = document.getElementById('bgr-file');
+    dropEl.addEventListener('dragover', e => { e.preventDefault(); dropEl.classList.add('dragover'); });
+    dropEl.addEventListener('dragleave', () => dropEl.classList.remove('dragover'));
+    dropEl.addEventListener('drop', e => {
+      e.preventDefault(); dropEl.classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    fileEl.addEventListener('change', e => {
+      if (e.target.files?.[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    window.addEventListener('paste', e => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const it of items) {
+        if (it.type.includes('image')) {
+          const f = it.getAsFile();
+          if (f) { handleFile(f); break; }
+        }
+      }
+    });
+
+    (async () => {
+      const c = document.createElement('canvas');
+      c.width = 760; c.height = 560;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 760, 560);
+      bg.addColorStop(0, '#93c5fd'); bg.addColorStop(0.5, '#fde68a'); bg.addColorStop(1, '#86efac');
+      g.fillStyle = bg; g.fillRect(0, 0, 760, 560);
+      g.fillStyle = '#1e293b'; g.beginPath(); g.ellipse(380, 580, 195, 195, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(335, 395); g.lineTo(380, 475); g.lineTo(425, 395); g.closePath(); g.fill();
+      g.fillStyle = '#f3cbb3'; g.fillRect(352, 320, 56, 85);
+      g.beginPath(); g.ellipse(380, 225, 86, 108, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111827'; g.beginPath(); g.ellipse(380, 165, 92, 76, 0, Math.PI, 0); g.fill();
+      g.beginPath(); g.arc(346, 220, 6, 0, Math.PI * 2); g.arc(414, 220, 6, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#9a3412'; g.lineWidth = 3.5; g.beginPath(); g.arc(380, 265, 22, 0.2, Math.PI - 0.2); g.stroke();
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      loadImageElement(c, blob);
+    })();
+  </script>
+</body>
+</html>

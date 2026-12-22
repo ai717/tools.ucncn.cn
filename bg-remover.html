@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>纯本地 AI 一键抠图 — 发丝级全尺寸免费导出·免上传不限次 | 不烧心免费工具</title>
+  <meta name="description" content="免费纯浏览器本地运行的 AI 智能抠图工具：直接在你的设备内存运行开源量化 IS-Net 模型，无限次全分辨率透明 PNG 导出，带擦除/还原修补画笔、对比滑块、纯色换底并可一键送入证件照排版。">
+  <meta name="keywords" content="AI一键抠图,免费抠图,本地AI抠图,remove.bg免费替代,人像发丝抠图,透明背景PNG,证件照抠图,纯前端抠图">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/bg-remover">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/bg-remover">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/bg-remover">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/bg-remover">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="纯本地 AI 一键抠图 — 发丝级全尺寸免费导出·免上传不限次 | 不烧心免费工具">
+  <meta property="og:description" content="不注册、不限每日1张、绝不上传隐私图片！浏览器本地运行开源 AI 分割模型，无限次原图级导出并支持手工画笔精修。">
+  <meta property="og:url" content="https://tools.ucncn.cn/bg-remover">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "纯本地 AI 一键抠图工具",
+        "alternateName": "Local AI Background Remover",
+        "url": "https://tools.ucncn.cn/bg-remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "在浏览器本地运行开源量化 AI 图像分割模型（WebGPU / Wasm），无限次导出全分辨率透明背景 PNG，配备擦除/还原画笔与纯色换底。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么首次点击抠图需要几秒加载进度条？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "为了做到真正的 0 上传、不限制每天下载张数，本工具将开源量化 AI 分割模型（轻量版约 44MB）直接下载并缓存在您自己的浏览器本地。加载一次后同一会话及本地缓存内即可秒级连续抠图，无需再上传原图到服务器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持无限次导出高清原图吗？会不会像同类站那样每天限 1 张或加水印？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全不限次数、无任何点卡、无水印，且保留原图全分辨率尺寸。因为所有推理算力都来自您自己的电脑/手机，我们没有任何云端 GPU 费用需要转嫁。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 940px; margin: 0; }
+
+    .bgr-workbench {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 960px) { .bgr-workbench { grid-template-columns: 1fr; } }
+
+    .bgr-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+
+    .bgr-drop {
+      border: 2px dashed var(--border-regular);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+      margin-bottom: 14px;
+    }
+    .bgr-drop:hover, .bgr-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .bgr-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .bgr-sec { margin-bottom: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--border-light); }
+    .bgr-sec:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .bgr-label { font-size: 0.83rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .bgr-select {
+      width: 100%; padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.85rem;
+    }
+
+    .bgr-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bgr-chip {
+      padding: 6px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); color: var(--text-regular); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .bgr-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .bgr-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .bgr-colors { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bgr-swatch {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-regular);
+    }
+    .bgr-swatch.checker { background: repeating-conic-gradient(#cbd5e1 0% 25%, #fff 0% 50%) 50% / 10px 10px; }
+    .bgr-swatch.active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
+
+    .bgr-range-row {
+      display: grid; grid-template-columns: 76px 1fr 44px; align-items: center; gap: 8px;
+      margin-top: 8px; font-size: 0.78rem; color: var(--text-regular);
+    }
+    .bgr-range-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .bgr-range-val { text-align: right; font-weight: 700; color: var(--text-main); }
+
+    .bgr-btn {
+      padding: 10px 15px; border-radius: var(--radius-sm); font-size: 0.86rem; font-weight: 700;
+      border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all var(--transition-fast);
+    }
+    .bgr-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .bgr-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .bgr-btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .bgr-btn.accent { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .bgr-btn.accent:hover:not(:disabled) { background: #1e40af; }
+    .bgr-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .bgr-progress-box {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+      background: #f0fdf4; border: 1px solid #bbf7d0;
+    }
+    .bgr-progress-track { height: 7px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bgr-progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+
+    .bgr-stage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+    }
+    .bgr-canvas-wrap {
+      position: relative;
+      background: repeating-conic-gradient(#e5e7eb 0% 25%, #ffffff 0% 50%) 50% / 18px 18px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+    #bgr-display-canvas {
+      max-width: 100%;
+      max-height: 68vh;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      touch-action: none;
+    }
+
+    .bgr-export-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px;
+    }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/bg-remover" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：AI 模型在本地浏览器运行">
+          <span class="pulse-dot"></span>
+          <span>纯本地 AI 沙盒</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 工具大厅</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🪄 纯本地 AI 一键抠图 (无限次原图导出)</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            不限张数 · 擦除/还原画笔 · 联动证件照排版
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          在您自己的浏览器内直接运行开源量化 IS-Net AI 模型，图片绝不上传服务器！免注册、无“每天限 1 张”套路，无限次全分辨率透明导出，配备手工擦除/还原画笔、纯色换底与对比滑块，人像抠完可一键送入证件照排版。
+        </p>
+      </div>
+
+      <section class="bgr-workbench">
+        <div class="bgr-panel">
+          <div class="bgr-drop" id="bgr-drop">
+            <input type="file" id="bgr-file" accept="image/*">
+            <div style="font-size:1.7rem; margin-bottom:4px;">🖼️</div>
+            <div style="font-size:0.92rem; font-weight:700; color:var(--text-main);" id="bgr-file-name">拖入或点击上传图片 (支持 Ctrl+V 粘贴)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">支持人像、宠物、电商商品 · 浏览器本地 AI 推理</div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="bgr-chip" onclick="loadSampleImage()">载入人像示例试玩</button>
+            <button type="button" class="bgr-btn primary" id="bgr-run-btn" style="margin-left:auto; padding:6px 14px;" onclick="runAiCutout()">✨ 重新 AI 抠图</button>
+          </div>
+
+          <div class="bgr-progress-box" id="bgr-progress-box">
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary);" id="bgr-progress-text">正在初始化本地 AI 模型...</div>
+            <div class="bgr-progress-track"><div class="bgr-progress-fill" id="bgr-progress-fill"></div></div>
+          </div>
+
+          <div class="bgr-sec" style="margin-top:14px;">
+            <label class="bgr-label" for="bgr-model">
+              <span>1. 模型精度（首次需本地缓存一次）</span>
+            </label>
+            <select id="bgr-model" class="bgr-select">
+              <option value="isnet_quint8" selected>快速量化版 (isnet_quint8 · 约 44MB，推荐)</option>
+              <option value="isnet_fp16">高清发丝版 (isnet_fp16 · 约 88MB，细节更佳)</option>
+            </select>
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:5px;" id="bgr-hw-info">硬件加速检测中...</div>
+          </div>
+
+          <div class="bgr-sec">
+            <div class="bgr-label">
+              <span>2. 视图与手工精修画笔</span>
+              <button type="button" class="bgr-chip" id="bgr-undo-btn" disabled onclick="undoStroke()">↩ 撤销笔画</button>
+            </div>
+            <div class="bgr-seg">
+              <button type="button" class="bgr-chip active" data-mode="compare" onclick="setInteractMode('compare', this)">↔ 对比滑块</button>
+              <button type="button" class="bgr-chip" data-mode="erase" onclick="setInteractMode('erase', this)">🧹 擦除多余</button>
+              <button type="button" class="bgr-chip" data-mode="restore" onclick="setInteractMode('restore', this)">🖌️ 还原原图</button>
+            </div>
+            <div id="bgr-brush-opts" style="display:none;">
+              <div class="bgr-range-row">
+                <span>画笔大小</span>
+                <input type="range" id="bgr-brush-size" min="6" max="90" value="28">
+                <span class="bgr-range-val" id="bgr-brush-size-val">28px</span>
+              </div>
+              <div class="bgr-range-row">
+                <span>边缘羽化</span>
+                <input type="range" id="bgr-brush-soft" min="0" max="100" value="45">
+                <span class="bgr-range-val" id="bgr-brush-soft-val">45%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bgr-sec">
+            <div class="bgr-label"><span>3. 替换底色 / 透明输出</span></div>
+            <div class="bgr-colors">
+              <span class="bgr-swatch checker active" data-bg="transparent" title="透明背景 (导出PNG)"></span>
+              <span class="bgr-swatch" style="background:#ffffff;" data-bg="#ffffff" title="纯白底"></span>
+              <span class="bgr-swatch" style="background:#438edb;" data-bg="#438edb" title="证件蓝"></span>
+              <span class="bgr-swatch" style="background:#d90429;" data-bg="#d90429" title="证件红"></span>
+              <span class="bgr-swatch" style="background:#111827;" data-bg="#111827" title="质感黑"></span>
+              <input type="color" id="bgr-custom-color" value="#386641" title="自定义底色" style="width:28px; height:28px; border:1px solid var(--border-regular); border-radius:6px; padding:0; cursor:pointer;">
+            </div>
+          </div>
+        </div>
+
+        <div class="bgr-panel">
+          <div class="bgr-stage-head">
+            <div>
+              <strong style="font-size:0.96rem;">实时抠图画布</strong>
+              <span id="bgr-dim-info" style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;"></span>
+            </div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" id="bgr-hint">左右拖动白线对比原图，或切换「擦除/还原」画笔精修边缘</div>
+          </div>
+
+          <div class="bgr-canvas-wrap">
+            <canvas id="bgr-display-canvas" width="720" height="480"></canvas>
+          </div>
+
+          <div class="bgr-export-bar">
+            <button type="button" class="bgr-btn primary" id="btn-dl-png" disabled onclick="exportResult('image/png')">⬇ 下载全分辨率 PNG</button>
+            <button type="button" class="bgr-btn" id="btn-dl-jpg" disabled onclick="exportResult('image/jpeg')">⬇ 下载纯色 JPG</button>
+            <button type="button" class="bgr-btn" id="btn-copy-img" disabled onclick="copyCutout()">📋 复制透明图</button>
+            <button type="button" class="bgr-btn accent" id="btn-to-passport" disabled onclick="sendToPassportPhoto()" style="margin-left:auto;">🪪 一键送入证件照排版 &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 为什么浏览器纯本地 AI 抠图比云端收费网站更安全省心？</h2>
+          <p>
+            市面上的在线抠图站点多数采用云端 GPU 计费模式，因此普遍限制免费用户每天只能下载 1 张高清图，或者在导出时强制压缩为低分辨率缩略图。更重要的是，你的自拍照、生活照、身份证人像或未发布的新品电商白底图都需要上传到陌生服务器。
+          </p>
+          <p>
+            本站采用 <strong>@imgly/background-removal 开源量化 IS-Net 模型 + WebGPU / WebAssembly</strong> 引擎：仅在首次使用时将约 44MB 的模型切片缓存在本地浏览器中，之后推理运算 100% 跑在你的设备本地内存里——既能彻底守住照片隐私，又能享受<strong>全分辨率、零水印、不限张数</strong>的无限导出，配合自带的「一键送入证件照排版」，连杂乱街拍都能一秒抠图换成标准一寸/二寸红蓝白底！
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 模型加载失败或网络较慢怎么办？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">首次使用会从全球 CDN 拉取约 44MB 模型参数文件（下载完成会被浏览器缓存）。若网络波动中断，刷新后重新点击“重新 AI 抠图”即可继续。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 抠完边缘有一点瑕疵怎么修？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">点击左侧「🧹 擦除多余」或「🖌️ 还原原图」切换到画笔模式，调好画笔大小与羽化，直接在画布上涂抹就能手工精细修补发丝或前景，随时支持撤销。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开本地 AI 抠图原理与常见问题</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script type="module">
+    import { removeBackground } from './assets/js/imgly-bg.mjs';
+
+    const wrap = document.getElementById('guideCollapseWrapper');
+    const btnToggle = document.getElementById('btnToggleGuide');
+    const txtToggle = document.getElementById('guideToggleText');
+    if (btnToggle && wrap) {
+      btnToggle.addEventListener('click', () => {
+        const collapsed = wrap.classList.contains('collapsed');
+        wrap.classList.toggle('collapsed', !collapsed);
+        txtToggle.textContent = collapsed ? '🔼 收起本地 AI 抠图原理与常见问题' : '📖 展开本地 AI 抠图原理与常见问题';
+      });
+    }
+
+    const displayCanvas = document.getElementById('bgr-display-canvas');
+    const dCtx = displayCanvas.getContext('2d');
+    const origCanvas = document.createElement('canvas');
+    const alphaCanvas = document.createElement('canvas');
+    const workCanvas = document.createElement('canvas');
+
+    const hwInfo = document.getElementById('bgr-hw-info');
+    let hasWebGpu = false;
+    (async () => {
+      try {
+        if (navigator.gpu) {
+          const adapter = await navigator.gpu.requestAdapter();
+          hasWebGpu = !!adapter;
+        }
+      } catch (_) {}
+      hwInfo.textContent = hasWebGpu
+        ? '⚡ 已检测到 WebGPU 硬件加速，推理速度极快'
+        : '💻 将使用单线程 WebAssembly CPU 模式在本地安全运行';
+    })();
+
+    let currentSourceBlob = null;
+    let hasCutout = false;
+    let interactMode = 'compare'; // compare | erase | restore
+    let bgFill = 'transparent';
+    let compareRatio = 0.5;
+    let undoStack = [];
+    let isPointerDown = false;
+    let lastPos = null;
+
+    const progressBox = document.getElementById('bgr-progress-box');
+    const progressText = document.getElementById('bgr-progress-text');
+    const progressFill = document.getElementById('bgr-progress-fill');
+
+    function setExportsEnabled(enabled) {
+      ['btn-dl-png', 'btn-dl-jpg', 'btn-copy-img', 'btn-to-passport'].forEach(id => {
+        document.getElementById(id).disabled = !enabled;
+      });
+    }
+
+    function composeWorkCanvas() {
+      const w = origCanvas.width, h = origCanvas.height;
+      workCanvas.width = w; workCanvas.height = h;
+      const wCtx = workCanvas.getContext('2d');
+      wCtx.clearRect(0, 0, w, h);
+      wCtx.drawImage(origCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'destination-in';
+      wCtx.drawImage(alphaCanvas, 0, 0);
+      wCtx.globalCompositeOperation = 'source-over';
+    }
+
+    function renderDisplay() {
+      const w = origCanvas.width, h = origCanvas.height;
+      if (!w || !h) return;
+      displayCanvas.width = w;
+      displayCanvas.height = h;
+      dCtx.clearRect(0, 0, w, h);
+
+      if (!hasCutout) {
+        dCtx.drawImage(origCanvas, 0, 0);
+        return;
+      }
+
+      if (interactMode === 'compare') {
+        const splitX = Math.round(w * compareRatio);
+        // Left: Original
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.rect(0, 0, splitX, h);
+        dCtx.clip();
+        dCtx.drawImage(origCanvas, 0, 0);
+        dCtx.restore();
+
+        // Right: Cutout on bgFill (or checkerboard shown by wrapper)
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.rect(splitX, 0, w - splitX, h);
+        dCtx.clip();
+        if (bgFill !== 'transparent') {
+          dCtx.fillStyle = bgFill;
+          dCtx.fillRect(splitX, 0, w - splitX, h);
+        }
+        dCtx.drawImage(workCanvas, 0, 0);
+        dCtx.restore();
+
+        // Split handle
+        dCtx.save();
+        dCtx.strokeStyle = '#ffffff';
+        dCtx.lineWidth = Math.max(2, Math.round(w / 320));
+        dCtx.shadowColor = 'rgba(0,0,0,0.45)';
+        dCtx.shadowBlur = 6;
+        dCtx.beginPath();
+        dCtx.moveTo(splitX, 0);
+        dCtx.lineTo(splitX, h);
+        dCtx.stroke();
+        const r = Math.max(14, Math.round(w / 45));
+        dCtx.fillStyle = '#386641';
+        dCtx.beginPath();
+        dCtx.arc(splitX, h / 2, r, 0, Math.PI * 2);
+        dCtx.fill();
+        dCtx.stroke();
+        dCtx.fillStyle = '#ffffff';
+        dCtx.font = `bold ${Math.round(r * 0.9)}px sans-serif`;
+        dCtx.textAlign = 'center';
+        dCtx.textBaseline = 'middle';
+        dCtx.fillText('↔', splitX, h / 2 + 1);
+        dCtx.restore();
+      } else {
+        if (bgFill !== 'transparent') {
+          dCtx.fillStyle = bgFill;
+          dCtx.fillRect(0, 0, w, h);
+        }
+        dCtx.drawImage(workCanvas, 0, 0);
+      }
+    }
+
+    function loadImageElement(img, blobForAi) {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      origCanvas.width = w; origCanvas.height = h;
+      origCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      alphaCanvas.width = w; alphaCanvas.height = h;
+      const aCtx = alphaCanvas.getContext('2d');
+      aCtx.fillStyle = '#ffffff';
+      aCtx.fillRect(0, 0, w, h);
+
+      currentSourceBlob = blobForAi;
+      hasCutout = false;
+      undoStack = [];
+      document.getElementById('bgr-undo-btn').disabled = true;
+      document.getElementById('bgr-dim-info').textContent = `${w} × ${h} px`;
+      setExportsEnabled(false);
+      renderDisplay();
+    }
+
+    async function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        CleanTools.showToast('请选择有效图片文件');
+        return;
+      }
+      document.getElementById('bgr-file-name').textContent = file.name;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        loadImageElement(img, file);
+        runAiCutout();
+      };
+      img.src = url;
+    }
+
+    window.loadSampleImage = async () => {
+      const c = document.createElement('canvas');
+      c.width = 760; c.height = 560;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 760, 560);
+      bg.addColorStop(0, '#93c5fd'); bg.addColorStop(0.5, '#fde68a'); bg.addColorStop(1, '#86efac');
+      g.fillStyle = bg; g.fillRect(0, 0, 760, 560);
+      g.fillStyle = 'rgba(255,255,255,0.45)';
+      g.beginPath(); g.arc(140, 130, 80, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(620, 420, 110, 0, Math.PI * 2); g.fill();
+      // Portrait silhouette
+      g.fillStyle = '#1e293b';
+      g.beginPath(); g.ellipse(380, 580, 195, 195, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.moveTo(335, 395); g.lineTo(380, 475); g.lineTo(425, 395); g.closePath(); g.fill();
+      g.fillStyle = '#f3cbb3';
+      g.fillRect(352, 320, 56, 85);
+      g.beginPath(); g.ellipse(380, 225, 86, 108, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111827';
+      g.beginPath(); g.ellipse(380, 165, 92, 76, 0, Math.PI, 0); g.fill();
+      g.beginPath(); g.arc(346, 220, 6, 0, Math.PI * 2); g.arc(414, 220, 6, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#9a3412'; g.lineWidth = 3.5;
+      g.beginPath(); g.arc(380, 265, 22, 0.2, Math.PI - 0.2); g.stroke();
+
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      document.getElementById('bgr-file-name').textContent = '示例人像图 (复杂渐变背景)';
+      loadImageElement(c, blob);
+      runAiCutout();
+    };
+
+    window.runAiCutout = async () => {
+      if (!currentSourceBlob) {
+        CleanTools.showToast('请先上传图片或载入示例图');
+        return;
+      }
+      const runBtn = document.getElementById('bgr-run-btn');
+      const model = document.getElementById('bgr-model').value || 'isnet_quint8';
+      runBtn.disabled = true;
+      progressBox.style.display = 'block';
+      progressFill.style.width = '5%';
+      progressText.textContent = '正在准备本地模型与算力环境...';
+
+      const publicPath = 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/';
+      const makeConfig = (dev) => ({
+        publicPath,
+        model,
+        device: dev,
+        proxyToWorker: dev === 'gpu',
+        output: { format: 'image/png', quality: 1 },
+        progress: (key, current, total) => {
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((current / total) * 100));
+            progressFill.style.width = pct + '%';
+            if (key.startsWith('fetch:')) {
+              const mbCur = (current / 1048576).toFixed(1);
+              const mbTot = (total / 1048576).toFixed(1);
+              progressText.textContent = `首次缓存本地 AI 模型：${mbCur} MB / ${mbTot} MB (${pct}%)`;
+            } else {
+              progressText.textContent = `本地 AI 分割推理中 (${pct}%)...`;
+            }
+          }
+        }
+      });
+
+      try {
+        let outBlob;
+        try {
+          outBlob = await removeBackground(currentSourceBlob, makeConfig(hasWebGpu ? 'gpu' : 'cpu'));
+        } catch (gpuErr) {
+          if (hasWebGpu) {
+            progressText.textContent = 'WebGPU 回退至 CPU 本地 WASM 模式继续抠图...';
+            outBlob = await removeBackground(currentSourceBlob, makeConfig('cpu'));
+          } else {
+            throw gpuErr;
+          }
+        }
+
+        const outUrl = URL.createObjectURL(outBlob);
+        const cutoutImg = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = outUrl;
+        });
+        URL.revokeObjectURL(outUrl);
+
+        // Extract alpha mask from cutoutImg into alphaCanvas
+        const w = origCanvas.width, h = origCanvas.height;
+        const tmp = document.createElement('canvas');
+        tmp.width = w; tmp.height = h;
+        const tCtx = tmp.getContext('2d');
+        tCtx.drawImage(cutoutImg, 0, 0, w, h);
+        const cData = tCtx.getImageData(0, 0, w, h);
+        const aCtx = alphaCanvas.getContext('2d');
+        const aData = aCtx.createImageData(w, h);
+        for (let i = 0; i < cData.data.length; i += 4) {
+          const a = cData.data[i + 3];
+          aData.data[i] = 255;
+          aData.data[i + 1] = 255;
+          aData.data[i + 2] = 255;
+          aData.data[i + 3] = a;
+        }
+        aCtx.putImageData(aData, 0, 0);
+
+        hasCutout = true;
+        undoStack = [];
+        document.getElementById('bgr-undo-btn').disabled = true;
+        composeWorkCanvas();
+        renderDisplay();
+        setExportsEnabled(true);
+        progressFill.style.width = '100%';
+        progressText.textContent = '✅ 本地 AI 抠图完成！可拖动对比或用画笔精修';
+        CleanTools.showToast('AI 抠图完成！全分辨率可用');
+      } catch (err) {
+        console.error(err);
+        progressText.textContent = '❌ 模型加载或推理失败：请检查网络或尝试轻量模型重试';
+        CleanTools.showToast('本地 AI 抠图失败，请重试');
+      } finally {
+        runBtn.disabled = false;
+      }
+    };
+
+    window.setInteractMode = (mode, btn) => {
+      interactMode = mode;
+      document.querySelectorAll('.bgr-seg .bgr-chip').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('bgr-brush-opts').style.display = mode === 'compare' ? 'none' : 'block';
+      displayCanvas.style.cursor = mode === 'compare' ? 'ew-resize' : 'crosshair';
+      renderDisplay();
+    };
+
+    document.getElementById('bgr-brush-size').addEventListener('input', e => {
+      document.getElementById('bgr-brush-size-val').textContent = e.target.value + 'px';
+    });
+    document.getElementById('bgr-brush-soft').addEventListener('input', e => {
+      document.getElementById('bgr-brush-soft-val').textContent = e.target.value + '%';
+    });
+
+    document.querySelectorAll('.bgr-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.bgr-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        bgFill = sw.dataset.bg;
+        renderDisplay();
+      });
+    });
+    document.getElementById('bgr-custom-color').addEventListener('input', e => {
+      document.querySelectorAll('.bgr-swatch').forEach(s => s.classList.remove('active'));
+      bgFill = e.target.value;
+      renderDisplay();
+    });
+
+    function canvasPt(e) {
+      const r = displayCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - r.left) / r.width) * displayCanvas.width,
+        y: ((e.clientY - r.top) / r.height) * displayCanvas.height
+      };
+    }
+
+    function paintDab(x, y) {
+      const aCtx = alphaCanvas.getContext('2d');
+      const size = (parseInt(document.getElementById('bgr-brush-size').value, 10) || 28) * (origCanvas.width / Math.max(480, displayCanvas.clientWidth));
+      const soft = (parseInt(document.getElementById('bgr-brush-soft').value, 10) || 45) / 100;
+      const r = Math.max(3, size / 2);
+      const innerR = r * (1 - soft * 0.85);
+      const grad = aCtx.createRadialGradient(x, y, innerR, x, y, r);
+
+      aCtx.save();
+      if (interactMode === 'erase') {
+        aCtx.globalCompositeOperation = 'destination-out';
+        grad.addColorStop(0, 'rgba(0,0,0,1)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+      } else {
+        aCtx.globalCompositeOperation = 'source-over';
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+      }
+      aCtx.fillStyle = grad;
+      aCtx.beginPath();
+      aCtx.arc(x, y, r, 0, Math.PI * 2);
+      aCtx.fill();
+      aCtx.restore();
+    }
+
+    displayCanvas.addEventListener('pointerdown', e => {
+      if (!hasCutout) return;
+      isPointerDown = true;
+      displayCanvas.setPointerCapture(e.pointerId);
+      const p = canvasPt(e);
+      if (interactMode === 'compare') {
+        compareRatio = Math.max(0.02, Math.min(0.98, p.x / displayCanvas.width));
+        renderDisplay();
+      } else {
+        const aCtx = alphaCanvas.getContext('2d');
+        undoStack.push(aCtx.getImageData(0, 0, alphaCanvas.width, alphaCanvas.height));
+        if (undoStack.length > 15) undoStack.shift();
+        document.getElementById('bgr-undo-btn').disabled = false;
+        paintDab(p.x, p.y);
+        lastPos = p;
+        composeWorkCanvas();
+        renderDisplay();
+      }
+    });
+
+    displayCanvas.addEventListener('pointermove', e => {
+      if (!isPointerDown || !hasCutout) return;
+      const p = canvasPt(e);
+      if (interactMode === 'compare') {
+        compareRatio = Math.max(0.02, Math.min(0.98, p.x / displayCanvas.width));
+        renderDisplay();
+      } else if (lastPos) {
+        const dx = p.x - lastPos.x, dy = p.y - lastPos.y;
+        const dist = Math.hypot(dx, dy);
+        const step = Math.max(3, (parseInt(document.getElementById('bgr-brush-size').value, 10) || 28) * 0.25);
+        const steps = Math.max(1, Math.ceil(dist / step));
+        for (let i = 1; i <= steps; i++) {
+          paintDab(lastPos.x + (dx * i) / steps, lastPos.y + (dy * i) / steps);
+        }
+        lastPos = p;
+        composeWorkCanvas();
+        renderDisplay();
+      }
+    });
+
+    displayCanvas.addEventListener('pointerup', () => { isPointerDown = false; lastPos = null; });
+
+    window.undoStroke = () => {
+      if (!undoStack.length) return;
+      const prev = undoStack.pop();
+      alphaCanvas.getContext('2d').putImageData(prev, 0, 0);
+      document.getElementById('bgr-undo-btn').disabled = undoStack.length === 0;
+      composeWorkCanvas();
+      renderDisplay();
+    };
+
+    function renderExportBlob(mime) {
+      const out = document.createElement('canvas');
+      out.width = workCanvas.width;
+      out.height = workCanvas.height;
+      const oCtx = out.getContext('2d');
+      if (mime === 'image/jpeg' || bgFill !== 'transparent') {
+        oCtx.fillStyle = bgFill === 'transparent' ? '#ffffff' : bgFill;
+        oCtx.fillRect(0, 0, out.width, out.height);
+      }
+      oCtx.drawImage(workCanvas, 0, 0);
+      return new Promise(res => out.toBlob(res, mime, 0.94));
+    }
+
+    window.exportResult = async (mime) => {
+      if (!hasCutout) return;
+      const blob = await renderExportBlob(mime);
+      const ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `cutout_${Date.now()}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      CleanTools.showToast(`已导出全尺寸 ${ext.toUpperCase()} (${workCanvas.width}×${workCanvas.height})`);
+    };
+
+    window.copyCutout = async () => {
+      if (!hasCutout) return;
+      try {
+        const blob = await renderExportBlob('image/png');
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          CleanTools.showToast('已复制抠图成品到剪贴板！');
+        } else {
+          exportResult('image/png');
+        }
+      } catch (_) {
+        exportResult('image/png');
+      }
+    };
+
+    window.sendToPassportPhoto = async () => {
+      if (!hasCutout) return;
+      try {
+        const out = document.createElement('canvas');
+        out.width = workCanvas.width; out.height = workCanvas.height;
+        out.getContext('2d').drawImage(workCanvas, 0, 0);
+        const pngBlob = await new Promise(r => out.toBlob(r, 'image/png'));
+        await new Promise((resolve, reject) => {
+          const req = indexedDB.open('cleantools_handoff_db', 1);
+          req.onupgradeneeded = () => req.result.createObjectStore('files');
+          req.onsuccess = () => {
+            const tx = req.result.transaction('files', 'readwrite');
+            tx.objectStore('files').put(pngBlob, 'bg_cutout');
+            tx.oncomplete = resolve;
+            tx.onerror = reject;
+          };
+          req.onerror = reject;
+        });
+        window.location.href = 'passport-photo?from=bg-remover';
+      } catch (err) {
+        console.error(err);
+        CleanTools.showToast('跳转传递失败，请先下载 PNG 后手动拖入证件照工具');
+      }
+    };
+
+    // File drop + Paste
+    const dropEl = document.getElementById('bgr-drop');
+    const fileEl = document.getElementById('bgr-file');
+    dropEl.addEventListener('dragover', e => { e.preventDefault(); dropEl.classList.add('dragover'); });
+    dropEl.addEventListener('dragleave', () => dropEl.classList.remove('dragover'));
+    dropEl.addEventListener('drop', e => {
+      e.preventDefault(); dropEl.classList.remove('dragover');
+      if (e.dataTransfer.files?.[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    fileEl.addEventListener('change', e => {
+      if (e.target.files?.[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+    window.addEventListener('paste', e => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const it of items) {
+        if (it.type.includes('image')) {
+          const f = it.getAsFile();
+          if (f) { handleFile(f); break; }
+        }
+      }
+    });
+
+    // Show clean demo image on initial load without triggering model fetch until user clicks or uploads
+    (async () => {
+      const c = document.createElement('canvas');
+      c.width = 760; c.height = 560;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 760, 560);
+      bg.addColorStop(0, '#93c5fd'); bg.addColorStop(0.5, '#fde68a'); bg.addColorStop(1, '#86efac');
+      g.fillStyle = bg; g.fillRect(0, 0, 760, 560);
+      g.fillStyle = '#1e293b'; g.beginPath(); g.ellipse(380, 580, 195, 195, 0, Math.PI, 0); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(335, 395); g.lineTo(380, 475); g.lineTo(425, 395); g.closePath(); g.fill();
+      g.fillStyle = '#f3cbb3'; g.fillRect(352, 320, 56, 85);
+      g.beginPath(); g.ellipse(380, 225, 86, 108, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111827'; g.beginPath(); g.ellipse(380, 165, 92, 76, 0, Math.PI, 0); g.fill();
+      g.beginPath(); g.arc(346, 220, 6, 0, Math.PI * 2); g.arc(414, 220, 6, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#9a3412'; g.lineWidth = 3.5; g.beginPath(); g.arc(380, 265, 22, 0.2, Math.PI - 0.2); g.stroke();
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      loadImageElement(c, blob);
+    })();
+  </script>
+</body>
+</html>
