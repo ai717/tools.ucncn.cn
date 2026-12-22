@@ -549,6 +549,9 @@
       <button type="button" class="mode-tab" id="tab-sign" onclick="switchPdfMode('sign')">
         <span>✍️ PDF 签字盖章</span>
       </button>
+      <button type="button" class="mode-tab" id="tab-polish" onclick="switchPdfMode('polish')">
+        <span>🔖 水印·页码·去元数据</span>
+      </button>
     </div>
 
     <!-- 工作台卡片 -->
@@ -766,6 +769,73 @@
         </div>
       </div>
 
+      <!-- ================= 模式 6：PDF 水印、加页码与去元数据 ================= -->
+      <div id="view-polish" style="display: none;">
+        <div class="drop-zone" id="polish-drop-zone">
+          <input type="file" id="polish-file-input" class="file-input" accept="application/pdf">
+          <div class="drop-zone-icon">🔖</div>
+          <div class="drop-zone-title">选择需要加水印、加页码或清除隐藏元数据的 PDF</div>
+          <div class="drop-zone-subtitle">支持中文防盗斜向水印、自动页码 (1/N) 与彻底抹除作者/软件痕迹，零上传</div>
+        </div>
+
+        <div id="polish-workspace" style="display: none;">
+          <div class="split-config-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <strong id="polish-file-name" style="font-size:0.98rem;"></strong>
+              <span id="polish-meta-badge" class="header-badge" style="font-size:0.78rem;"></span>
+            </div>
+            <div id="polish-meta-info" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;"></div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px;">
+              <div style="background:#fff; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-light);">
+                <label style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:0.88rem; margin-bottom:8px; cursor:pointer;">
+                  <input type="checkbox" id="pol-enable-wm" checked> <span>1. 添加全页斜向文字水印（支持中文）</span>
+                </label>
+                <input type="text" id="pol-wm-text" class="pdf-select" style="width:100%; margin-bottom:8px;" value="内部资料 · 请勿外传" maxlength="50">
+                <div style="display:flex; gap:8px; align-items:center; font-size:0.78rem;">
+                  <span>透明度</span>
+                  <input type="range" id="pol-wm-opacity" min="8" max="60" value="22" style="flex:1;">
+                  <select id="pol-wm-layout" class="pdf-select">
+                    <option value="tiled" selected>全页平铺斜向</option>
+                    <option value="center">单行居中斜向</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="background:#fff; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-light);">
+                <label style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:0.88rem; margin-bottom:8px; cursor:pointer;">
+                  <input type="checkbox" id="pol-enable-num" checked> <span>2. 底部自动添加页码</span>
+                </label>
+                <select id="pol-num-fmt" class="pdf-select" style="width:100%; margin-bottom:8px;">
+                  <option value="slash" selected>1 / N（第1页 / 总页数）</option>
+                  <option value="page">Page 1 of N</option>
+                  <option value="dash">- 1 -</option>
+                </select>
+                <select id="pol-num-pos" class="pdf-select" style="width:100%;">
+                  <option value="center" selected>底部居中</option>
+                  <option value="right">底部右下角</option>
+                </select>
+              </div>
+
+              <div style="background:#fff; padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-light);">
+                <label style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:0.88rem; margin-bottom:8px; cursor:pointer;">
+                  <input type="checkbox" id="pol-strip-meta" checked> <span>3. 彻底清除 PDF 隐藏元数据</span>
+                </label>
+                <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.5;">
+                  抹除作者姓名 (Author)、标题、创建软件 (WPS/Word/Acrobat 版本) 与关键词，防止投标或外发文档泄露电脑/人员信息。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 20px;">
+            <button type="button" class="action-btn primary" style="max-width: 340px; margin: 0 auto;" onclick="executePolishPdf()">
+              <span>✨ 立即应用处理并导出 PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- 深度实战指南 (SEO 内容) -->
@@ -847,7 +917,7 @@
 
       // 模式切换
       window.switchPdfMode = function (mode) {
-        ['merge', 'split', 'img2pdf', 'pdf2img', 'sign'].forEach(m => {
+        ['merge', 'split', 'img2pdf', 'pdf2img', 'sign', 'polish'].forEach(m => {
           const tab = document.getElementById('tab-' + m);
           const view = document.getElementById('view-' + m);
           if (tab) tab.classList.toggle('active', m === mode);
@@ -1646,6 +1716,142 @@
         } catch (err) {
           console.error(err);
           CleanTools.showToast('签名写入失败，请检查文档是否加密');
+        }
+      };
+
+      // ========================================================
+      // 模块 6：PDF 文字水印、自动页码与元数据擦除
+      // ========================================================
+      let polishPdfBytes = null;
+      let polishPdfName = '';
+      const polishDrop = document.getElementById('polish-drop-zone');
+      const polishInput = document.getElementById('polish-file-input');
+      setupDrop(polishDrop, files => { const f = Array.from(files).find(x => x.type === 'application/pdf'); if (f) loadPolishPdf(f); });
+      if (polishInput) polishInput.addEventListener('change', e => { if (e.target.files[0]) loadPolishPdf(e.target.files[0]); e.target.value = ''; });
+
+      async function loadPolishPdf(file) {
+        try {
+          polishPdfName = file.name;
+          polishPdfBytes = new Uint8Array(await file.arrayBuffer());
+          const doc = await PDFDocument.load(polishPdfBytes, { ignoreEncryption: true });
+          const author = doc.getAuthor() || '无';
+          const creator = doc.getCreator() || '无';
+          const producer = doc.getProducer() || '无';
+          const title = doc.getTitle() || '无';
+          document.getElementById('polish-file-name').textContent = file.name;
+          document.getElementById('polish-meta-badge').textContent = '共 ' + doc.getPageCount() + ' 页';
+          document.getElementById('polish-meta-info').innerHTML =
+            `当前文档隐藏元数据：<b>标题:</b> ${CleanTools.escapeHTML(title)} · <b>作者:</b> ${CleanTools.escapeHTML(author)} · <b>创建工具:</b> ${CleanTools.escapeHTML(creator)} · <b>生成引擎:</b> ${CleanTools.escapeHTML(producer)}`;
+          document.getElementById('polish-workspace').style.display = 'block';
+        } catch (err) {
+          console.error(err);
+          CleanTools.showToast('无法读取该 PDF 文档');
+        }
+      }
+
+      async function renderWatermarkPngBytes(text, opacity) {
+        const c = document.createElement('canvas');
+        const g = c.getContext('2d');
+        g.font = 'bold 40px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+        const tw = Math.ceil(g.measureText(text).width) + 32;
+        c.width = Math.max(120, tw);
+        c.height = 68;
+        const g2 = c.getContext('2d');
+        g2.font = 'bold 40px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+        g2.fillStyle = `rgba(71, 85, 105, ${opacity})`;
+        g2.textAlign = 'center';
+        g2.textBaseline = 'middle';
+        g2.fillText(text, c.width / 2, c.height / 2);
+        const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+        return new Uint8Array(await blob.arrayBuffer());
+      }
+
+      window.executePolishPdf = async function () {
+        if (!polishPdfBytes) { CleanTools.showToast('请先选择 PDF 文件'); return; }
+        const doWm = document.getElementById('pol-enable-wm').checked;
+        const wmText = (document.getElementById('pol-wm-text').value || '').trim();
+        const wmOpacity = (parseInt(document.getElementById('pol-wm-opacity').value, 10) || 22) / 100;
+        const wmLayout = document.getElementById('pol-wm-layout').value;
+        const doNum = document.getElementById('pol-enable-num').checked;
+        const numFmt = document.getElementById('pol-num-fmt').value;
+        const numPos = document.getElementById('pol-num-pos').value;
+        const doStrip = document.getElementById('pol-strip-meta').checked;
+
+        try {
+          const pdfDoc = await PDFDocument.load(polishPdfBytes);
+          const pages = pdfDoc.getPages();
+          const total = pages.length;
+
+          let wmEmbedded = null;
+          if (doWm && wmText) {
+            const wmPng = await renderWatermarkPngBytes(wmText, wmOpacity);
+            wmEmbedded = await pdfDoc.embedPng(wmPng);
+          }
+
+          let font = null;
+          if (doNum) {
+            font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+          }
+
+          for (let i = 0; i < total; i++) {
+            const page = pages[i];
+            const { width: pw, height: ph } = page.getSize();
+
+            if (wmEmbedded) {
+              const targetW = Math.min(pw * 0.45, wmEmbedded.width * 0.65);
+              const targetH = targetW * (wmEmbedded.height / wmEmbedded.width);
+              if (wmLayout === 'center') {
+                page.drawImage(wmEmbedded, {
+                  x: pw / 2 - targetW * 0.35,
+                  y: ph / 2 - targetH * 0.35,
+                  width: targetW * 1.15,
+                  height: targetH * 1.15,
+                  rotate: PDFLib.degrees(30)
+                });
+              } else {
+                const stepX = Math.max(180, targetW * 1.35);
+                const stepY = Math.max(130, targetH * 3.2);
+                for (let y = 40; y < ph; y += stepY) {
+                  for (let x = 20; x < pw; x += stepX) {
+                    page.drawImage(wmEmbedded, {
+                      x, y, width: targetW, height: targetH,
+                      rotate: PDFLib.degrees(28)
+                    });
+                  }
+                }
+              }
+            }
+
+            if (doNum && font) {
+              const pNum = i + 1;
+              const label = numFmt === 'page' ? `Page ${pNum} of ${total}` : (numFmt === 'dash' ? `- ${pNum} -` : `${pNum} / ${total}`);
+              const fontSize = 10;
+              const textW = font.widthOfTextAtSize(label, fontSize);
+              const x = numPos === 'right' ? Math.max(20, pw - textW - 28) : (pw - textW) / 2;
+              page.drawText(label, { x, y: 18, size: fontSize, font, color: PDFLib.rgb(0.35, 0.38, 0.44) });
+            }
+          }
+
+          if (doStrip) {
+            pdfDoc.setTitle('');
+            pdfDoc.setAuthor('');
+            pdfDoc.setSubject('');
+            pdfDoc.setKeywords([]);
+            pdfDoc.setProducer('');
+            pdfDoc.setCreator('');
+          }
+
+          const outBytes = await pdfDoc.save();
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([outBytes], { type: 'application/pdf' }));
+          a.download = `${polishPdfName.replace(/\.pdf$/i, '')}_processed.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          CleanTools.showToast('已完成 PDF 水印/页码/隐私清理并开始下载！');
+        } catch (err) {
+          console.error(err);
+          CleanTools.showToast('处理失败：请确认该 PDF 未加密');
         }
       };
     })();

@@ -554,6 +554,7 @@
             <button type="button" class="qr-mode-tab" data-qr-mode="wifi" onclick="switchQrMode('wifi')">📶 Wi-Fi Card</button>
             <button type="button" class="qr-mode-tab" data-qr-mode="vcard" onclick="switchQrMode('vcard')">👤 vCard Contact</button>
             <button type="button" class="qr-mode-tab" data-qr-mode="scan" onclick="switchQrMode('scan')">📷 Scan QR Image</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="print" onclick="switchQrMode('print')">🖨️ Store Sign / A4 Stickers</button>
           </div>
 
           <div id="builder-wifi" class="qr-builder-box">
@@ -599,6 +600,50 @@
                 <button type="button" class="preset-chip" onclick="copyScannedText()">📋 Copy Result</button>
                 <button type="button" class="preset-chip" onclick="applyScannedToGen()">➡️ Load into Generator</button>
                 <a id="qr-scan-open" class="preset-chip" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">🔗 Open Link</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="builder-print" class="qr-builder-box">
+            <div class="qr-builder-grid">
+              <div>
+                <label class="form-label" for="print-layout" style="font-size:0.8rem;">Sheet Layout</label>
+                <select id="print-layout" class="select-input">
+                  <option value="sign">🪧 Counter Sign / Guest Wi-Fi Card (800x1120 PNG)</option>
+                  <option value="a4_12">🏷️ A4 Sticker Sheet · 12 Labels (3x4 + Cut Lines)</option>
+                  <option value="a4_24">🏷️ A4 Mini Sticker Sheet · 24 Labels (4x6 + Cut Lines)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="print-theme" style="font-size:0.8rem;">Color Theme</label>
+                <select id="print-theme" class="select-input">
+                  <option value="morandi">🌿 Morandi Sage (Studio / Shop)</option>
+                  <option value="warm">☕ Warm Cream (Cafe / Bakery)</option>
+                  <option value="dark">🖤 Slate Gold (Reception / Tech)</option>
+                  <option value="minimal">⬜ Clean White (Ink Saver)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="print-title" style="font-size:0.8rem;">Headline</label>
+                <input id="print-title" type="text" class="select-input" value="Scan to Open" placeholder="e.g. Free Guest Wi-Fi">
+              </div>
+              <div>
+                <label class="form-label" for="print-subtitle" style="font-size:0.8rem;">Subtitle / Note</label>
+                <input id="print-subtitle" type="text" class="select-input" value="Point your phone camera at the QR code" placeholder="e.g. Network credentials or menu">
+              </div>
+              <div class="full">
+                <label class="form-label" for="print-footer" style="font-size:0.8rem;">Footer Caption</label>
+                <input id="print-footer" type="text" class="select-input" value="Direct link · Zero tracking redirects" placeholder="Store name or short instructions">
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:12px; padding:12px; background:#fff; border:1px dashed var(--border-regular); border-radius:var(--radius-sm);">
+              <canvas id="qr-print-preview" width="160" height="224" style="width:120px; height:auto; border:1px solid var(--border-light); border-radius:6px; background:#fff; flex-shrink:0;"></canvas>
+              <div style="flex:1; min-width:190px; display:flex; flex-direction:column; gap:8px;">
+                <div style="font-size:0.82rem; color:var(--text-regular); line-height:1.5;">Syncs live with your styled QR code &amp; logo. Export a crisp print-ready sign or A4 sticker grid with cut guides.</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="action-btn primary" style="padding:8px 14px; font-size:0.82rem;" onclick="downloadPrintPng()">📥 Download Print PNG</button>
+                  <button type="button" class="action-btn secondary" style="padding:8px 14px; font-size:0.82rem;" onclick="printSheetNow()">🖨️ Print Now</button>
+                </div>
               </div>
             </div>
           </div>
@@ -802,6 +847,15 @@
 
 
   
+  <style id="qr-print-sheet-style">
+    @media screen { #qr-print-sheet-only { display: none; } }
+    @media print {
+      body > *:not(#qr-print-sheet-only) { display: none !important; }
+      #qr-print-sheet-only { display: block !important; margin: 0; padding: 0; text-align: center; }
+      #qr-print-sheet-only img { max-width: 100%; height: auto; page-break-inside: avoid; }
+    }
+  </style>
+  <div id="qr-print-sheet-only" aria-hidden="true"></div>
   <script src="../assets/js/common.js"></script>
   
   <script src="../assets/js/qrcode.min.js"></script>
@@ -858,6 +912,7 @@
             logoImage: currentLogoImage,
             logoSize: 0.22
           });
+          if (typeof window.renderPrintSheet === 'function') window.renderPrintSheet();
         } catch (err) {
           console.error('QR code generation error:', err);
         }
@@ -1008,8 +1063,10 @@
         document.getElementById('builder-wifi').classList.toggle('active', mode === 'wifi');
         document.getElementById('builder-vcard').classList.toggle('active', mode === 'vcard');
         document.getElementById('builder-scan').classList.toggle('active', mode === 'scan');
+        document.getElementById('builder-print').classList.toggle('active', mode === 'print');
         if (mode === 'wifi') updateWifiPayload();
         else if (mode === 'vcard') updateVcardPayload();
+        else if (mode === 'print' && typeof window.renderPrintSheet === 'function') window.renderPrintSheet();
       };
 
       ['wifi-ssid', 'wifi-pass', 'wifi-enc', 'wifi-hidden'].forEach(id => {
@@ -1101,6 +1158,157 @@
         switchQrMode('text');
         setText(lastScanned);
       };
+
+      const PRINT_THEMES = {
+        morandi: { bg: '#f4f8f4', card: '#ffffff', accent: '#386641', text: '#1f2937', muted: '#4b5563', border: '#c8decb' },
+        warm: { bg: '#faf6ef', card: '#fffdf9', accent: '#8b5e34', text: '#2f2419', muted: '#6b5744', border: '#e6d8c3' },
+        dark: { bg: '#111827', card: '#1f2937', accent: '#d4af37', text: '#f9fafb', muted: '#cbd5e1', border: '#374151' },
+        minimal: { bg: '#ffffff', card: '#ffffff', accent: '#111827', text: '#111827', muted: '#6b7280', border: '#d1d5db' }
+      };
+
+      function buildPrintCanvas() {
+        const layout = (document.getElementById('print-layout') || {}).value || 'sign';
+        const themeKey = (document.getElementById('print-theme') || {}).value || 'morandi';
+        const theme = PRINT_THEMES[themeKey] || PRINT_THEMES.morandi;
+        const title = ((document.getElementById('print-title') || {}).value || '').trim() || 'Scan to Open';
+        const subtitle = ((document.getElementById('print-subtitle') || {}).value || '').trim();
+        const footer = ((document.getElementById('print-footer') || {}).value || '').trim();
+
+        const out = document.createElement('canvas');
+        const ctx = out.getContext('2d');
+
+        if (layout === 'sign') {
+          const W = 800, H = 1120;
+          out.width = W; out.height = H;
+          ctx.fillStyle = theme.bg;
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = theme.accent;
+          ctx.fillRect(0, 0, W, 22);
+
+          const cx = 64, cy = 84, cw = W - 128, ch = H - 180;
+          ctx.fillStyle = theme.card;
+          ctx.strokeStyle = theme.border;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(cx, cy, cw, ch, 32);
+          else ctx.rect(cx, cy, cw, ch);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = theme.accent;
+          ctx.font = '800 48px system-ui, -apple-system, sans-serif';
+          ctx.fillText(title.slice(0, 28), W / 2, 190, cw - 60);
+
+          if (subtitle) {
+            ctx.fillStyle = theme.muted;
+            ctx.font = '500 26px system-ui, -apple-system, sans-serif';
+            ctx.fillText(subtitle.slice(0, 44), W / 2, 246, cw - 60);
+          }
+
+          const qrSize = 460;
+          const qx = (W - qrSize) / 2, qy = 300;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = theme.border;
+          ctx.lineWidth = 2;
+          ctx.fillRect(qx - 20, qy - 20, qrSize + 40, qrSize + 40);
+          ctx.strokeRect(qx - 20, qy - 20, qrSize + 40, qrSize + 40);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(qrCanvas, qx, qy, qrSize, qrSize);
+          ctx.imageSmoothingEnabled = true;
+
+          if (footer) {
+            ctx.fillStyle = theme.muted;
+            ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+            ctx.fillText(footer.slice(0, 42), W / 2, H - 132, cw - 60);
+          }
+          ctx.fillStyle = theme.muted;
+          ctx.font = '500 18px system-ui, -apple-system, sans-serif';
+          ctx.fillText('Generated locally via tools.ucncn.cn/en/qrcode', W / 2, H - 40);
+        } else {
+          const W = 1240, H = 1754;
+          out.width = W; out.height = H;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const cols = layout === 'a4_12' ? 3 : 4;
+          const rows = layout === 'a4_12' ? 4 : 6;
+          const padX = 56, padY = 64;
+          const cellW = (W - padX * 2) / cols;
+          const cellH = (H - padY * 2) / rows;
+          const qrSize = Math.min(cellW, cellH) * 0.66;
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
+          for (let r = 0; r <= rows; r++) {
+            const y = padY + r * cellH;
+            ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
+          }
+          for (let c = 0; c <= cols; c++) {
+            const x = padX + c * cellW;
+            ctx.beginPath(); ctx.moveTo(x, padY); ctx.lineTo(x, H - padY); ctx.stroke();
+          }
+          ctx.setLineDash([]);
+
+          ctx.textAlign = 'center';
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const cx = padX + c * cellW + cellW / 2;
+              const cy = padY + r * cellH;
+              const qx = cx - qrSize / 2;
+              const qy = cy + (cellH - qrSize - 42) / 2;
+              ctx.imageSmoothingEnabled = false;
+              ctx.drawImage(qrCanvas, qx, qy, qrSize, qrSize);
+              ctx.imageSmoothingEnabled = true;
+              ctx.fillStyle = '#1f2937';
+              ctx.font = (layout === 'a4_12' ? '700 22px' : '700 17px') + ' system-ui, -apple-system, sans-serif';
+              ctx.fillText(title.slice(0, 22), cx, qy + qrSize + (layout === 'a4_12' ? 28 : 22), cellW - 20);
+            }
+          }
+        }
+        return out;
+      }
+
+      window.renderPrintSheet = function () {
+        const prev = document.getElementById('qr-print-preview');
+        if (!prev || !qrCanvas.width) return;
+        const full = buildPrintCanvas();
+        const ratio = full.height / full.width;
+        prev.width = 240;
+        prev.height = Math.round(240 * ratio);
+        const pctx = prev.getContext('2d');
+        pctx.clearRect(0, 0, prev.width, prev.height);
+        pctx.drawImage(full, 0, 0, prev.width, prev.height);
+      };
+
+      window.downloadPrintPng = function () {
+        const full = buildPrintCanvas();
+        const layout = (document.getElementById('print-layout') || {}).value || 'sign';
+        const link = document.createElement('a');
+        link.download = `qr_${layout}_${Date.now()}.png`;
+        link.href = full.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        CleanTools.showToast('Downloaded print-ready PNG!');
+      };
+
+      window.printSheetNow = function () {
+        const full = buildPrintCanvas();
+        const box = document.getElementById('qr-print-sheet-only');
+        if (!box) return;
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = full.toDataURL('image/png');
+        img.onload = function () { window.print(); };
+        box.appendChild(img);
+      };
+
+      ['print-layout', 'print-theme', 'print-title', 'print-subtitle', 'print-footer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', window.renderPrintSheet);
+      });
 
       renderQRCode();
     })();

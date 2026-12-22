@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SEO &amp; AI GEO Kit - llms.txt, JSON-LD Schema, Google SERP &amp; robots.txt | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side SEO and AI GEO toolkit: generate standard llms.txt files for AI assistants, build valid FAQ/Article/Software/Product/LocalBusiness JSON-LD schemas, preview Google SERP pixel truncation, and craft AI-aware robots.txt files.">
+  <meta name="keywords" content="llms.txt generator, json-ld schema generator, google serp preview, title pixel width checker, robots.txt ai crawlers, geo optimization tool">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/seo-kit">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/seo-kit">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/seo-kit">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/seo-kit">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SEO &amp; AI GEO Kit - llms.txt, JSON-LD Schema, SERP Preview &amp; robots.txt | NoHeartburn Tools">
+  <meta property="og:description" content="100% browser-based SEO &amp; AI visibility toolkit: llms.txt generator, JSON-LD schema builder, Google SERP pixel preview, and AI bot robots.txt generator.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/seo-kit">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SEO & AI GEO Kit",
+        "url": "https://tools.ucncn.cn/en/seo-kit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Free client-side SEO and AI search visibility workbench featuring an llms.txt builder, JSON-LD schema generator, Google SERP pixel preview, and AI-bot robots.txt creator.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is llms.txt and why does my website need it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "llms.txt is a structured Markdown index placed at /llms.txt that gives AI assistants and answer engines a concise summary of your site and curated links to key pages without HTML boilerplate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why measure Google SERP titles in pixels rather than characters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google truncates desktop titles around 580-600px. Narrow letters like 'i' take far less width than 'W' or CJK characters, so HTML5 canvas pixel measurement gives accurate truncation previews."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; color: var(--text-muted); margin-bottom: 16px; transition: color var(--transition-fast); }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 0.95rem; color: var(--text-regular); max-width: 860px; line-height: 1.6; }
+
+    .seo-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .seo-tab {
+      padding: 10px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-regular);
+      background: var(--bg-surface); color: var(--text-regular); font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: all var(--transition-fast);
+    }
+    .seo-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .seo-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: var(--shadow-sm); }
+
+    .seo-panel { display: none; }
+    .seo-panel.active { display: block; }
+
+    .seo-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 26px; margin-bottom: 32px;
+    }
+    @media (max-width: 900px) { .seo-grid { grid-template-columns: 1fr; padding: 18px; } }
+
+    .seo-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .seo-field { display: flex; flex-direction: column; gap: 5px; }
+    .seo-field label { font-size: 0.82rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; }
+    .seo-hint { font-size: 0.74rem; font-weight: 500; color: var(--text-muted); }
+    .seo-input, .seo-select, .seo-textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border-regular); border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.88rem; font-family: inherit;
+    }
+    .seo-input:focus, .seo-select:focus, .seo-textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .seo-textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    .seo-code {
+      width: 100%; min-height: 360px; padding: 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-regular); background: #0f172a; color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; line-height: 1.55;
+      resize: vertical;
+    }
+
+    .seo-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .seo-row-2 { grid-template-columns: 1fr; } }
+
+    .seo-item-card {
+      padding: 12px; border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt); display: flex; flex-direction: column; gap: 8px;
+    }
+    .seo-item-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .seo-mini-btn {
+      padding: 4px 10px; border-radius: var(--radius-xs); border: 1px solid var(--border-regular);
+      background: #fff; color: var(--text-regular); font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .seo-mini-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .seo-mini-btn.danger:hover { border-color: #dc2626; color: #dc2626; }
+
+    .seo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .seo-btn {
+      padding: 10px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular);
+      background: #fff; color: var(--text-main); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all var(--transition-fast);
+    }
+    .seo-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .seo-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .seo-btn.primary:hover { background: var(--primary-hover); }
+
+    .serp-card {
+      background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      padding: 18px 20px; font-family: Arial, sans-serif;
+    }
+    .serp-site { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; color: #202124; }
+    .serp-favicon { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
+    .serp-url { font-size: 12px; color: #4d5156; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .serp-title { font-size: 20px; line-height: 1.3; color: #1a0dab; font-weight: 400; margin-bottom: 4px; word-break: break-word; }
+    .serp-desc { font-size: 14px; line-height: 1.55; color: #4d5156; word-break: break-word; }
+    .serp-card.mobile { max-width: 375px; box-shadow: var(--shadow-sm); }
+    .serp-card.mobile .serp-title { font-size: 18px; }
+
+    .gauge-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .gauge-bar { height: 7px; border-radius: 99px; background: var(--border-light); overflow: hidden; }
+    .gauge-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s ease, background 0.2s ease; }
+
+    .bot-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 560px) { .bot-list { grid-template-columns: 1fr; } }
+    .bot-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: var(--bg-surface-alt);
+      font-size: 0.8rem;
+    }
+    .bot-row strong { display: block; color: var(--text-main); }
+    .bot-row span { font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../seo-kit" class="lang-switch-btn" title="Switch to Chinese">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="Local sandbox active: Files never leave your device">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 Tools Hub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-header">
+      <a href="./" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> Back to Tools Hub</a>
+      <h1 class="tool-page-title">
+        <span>🧭</span>
+        <span>SEO &amp; AI GEO Kit</span>
+      </h1>
+      <p class="tool-page-desc">
+        All-in-one browser-only visibility toolkit for webmasters and indie makers: craft <code>llms.txt</code> summaries, generate clean <code>JSON-LD</code> structured data, preview Google SERP pixel cutoffs, and configure AI crawler rules in <code>robots.txt</code>.
+      </p>
+    </div>
+
+    <div class="seo-tabs" role="tablist">
+      <button type="button" class="seo-tab active" data-tab="llms" onclick="switchSeoTab('llms')">🤖 llms.txt Generator (AI GEO)</button>
+      <button type="button" class="seo-tab" data-tab="schema" onclick="switchSeoTab('schema')">🧩 JSON-LD Schema Builder</button>
+      <button type="button" class="seo-tab" data-tab="serp" onclick="switchSeoTab('serp')">🔍 Google SERP &amp; Meta Preview</button>
+      <button type="button" class="seo-tab" data-tab="robots" onclick="switchSeoTab('robots')">🕷️ robots.txt &amp; AI Bot Control</button>
+    </div>
+
+    <!-- Panel 1: llms.txt -->
+    <section id="panel-llms" class="seo-panel active">
+      <div class="seo-grid">
+        <div class="seo-col">
+          <div class="seo-row-2">
+            <div class="seo-field">
+              <label for="llms-name">Site / Product Name</label>
+              <input id="llms-name" class="seo-input" type="text" value="NoHeartburn Tools (tools.ucncn.cn)">
+            </div>
+            <div class="seo-field">
+              <label for="llms-url">Homepage URL</label>
+              <input id="llms-url" class="seo-input" type="url" value="https://tools.ucncn.cn/en/">
+            </div>
+          </div>
+          <div class="seo-field">
+            <label for="llms-summary">One-line Summary <span class="seo-hint">Rendered as Markdown blockquote &gt;</span></label>
+            <input id="llms-summary" class="seo-input" type="text" value="100% client-side free online utility suite: zero uploads, no login, zero ads.">
+          </div>
+          <div class="seo-field">
+            <label for="llms-notes">Context Notes (Optional)</label>
+            <textarea id="llms-notes" class="seo-textarea" placeholder="Key facts for AI crawlers and assistants...">- All file processing happens locally inside the user's browser via WebAssembly, Canvas, and WebCodecs.
+- Bilingual site available in English (/en/) and Simplified Chinese (root).</textarea>
+          </div>
+
+          <div class="seo-field">
+            <label>
+              <span>Curated Pages / Documentation Links</span>
+              <button type="button" class="seo-mini-btn" onclick="addLlmsLink()">+ Add Link</button>
+            </label>
+            <div id="llms-links-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="llms-output">Generated /llms.txt Output <span class="seo-hint">Upload to your root directory</span></label>
+            <textarea id="llms-output" class="seo-code" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="seo-actions">
+            <button type="button" class="seo-btn primary" onclick="copyText('llms-output', 'Copied llms.txt content!')">📋 Copy Text</button>
+            <button type="button" class="seo-btn" onclick="downloadFile('llms-output', 'llms.txt', 'text/plain')">📥 Download llms.txt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: JSON-LD -->
+    <section id="panel-schema" class="seo-panel">
+      <div class="seo-grid">
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="schema-type">Select Schema Type</label>
+            <select id="schema-type" class="seo-select" onchange="renderSchemaFields()">
+              <option value="FAQPage">❓ FAQPage (Expandable Search Snippets)</option>
+              <option value="WebApplication">🛠️ WebApplication (Web Tools / SaaS Apps)</option>
+              <option value="Article">📰 Article (Blog Posts / Guides)</option>
+              <option value="Product">🏷️ Product (Pricing / Reviews)</option>
+              <option value="LocalBusiness">🏪 LocalBusiness (Storefront / Office)</option>
+            </select>
+          </div>
+          <div id="schema-dynamic-fields" class="seo-col"></div>
+        </div>
+
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="schema-output">Ready-to-Embed JSON-LD Tag <span id="schema-valid-badge" class="seo-hint" style="color:var(--primary); font-weight:700;">✅ Valid JSON</span></label>
+            <textarea id="schema-output" class="seo-code" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="seo-actions">
+            <button type="button" class="seo-btn primary" onclick="copyText('schema-output', 'Copied JSON-LD script tag!')">📋 Copy &lt;script&gt; Tag</button>
+            <button type="button" class="seo-btn" onclick="copySchemaRaw()">📄 Copy Raw JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: SERP Preview -->
+    <section id="panel-serp" class="seo-panel">
+      <div class="seo-grid">
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="serp-title-input">Page Title</label>
+            <input id="serp-title-input" class="seo-input" type="text" value="NoHeartburn Tools - Free Private Online PDF, Image &amp; Dev Utilities">
+            <div class="gauge-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                <span id="serp-title-stat">0 chars · 0 px</span>
+                <span>Google limit ~580 px</span>
+              </div>
+              <div class="gauge-bar"><div id="serp-title-bar" class="gauge-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="seo-field">
+            <label for="serp-url-input">Target URL</label>
+            <input id="serp-url-input" class="seo-input" type="text" value="https://tools.ucncn.cn/en/seo-kit">
+          </div>
+
+          <div class="seo-field">
+            <label for="serp-desc-input">Meta Description</label>
+            <textarea id="serp-desc-input" class="seo-textarea">31 free client-side browser utilities: PDF merger &amp; watermark, AI background remover, QR print signs, and SEO/GEO kit. Zero uploads, zero login, no ads.</textarea>
+            <div class="gauge-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+                <span id="serp-desc-stat">0 chars · 0 px</span>
+                <span>Google limit ~920 px</span>
+              </div>
+              <div class="gauge-bar"><div id="serp-desc-bar" class="gauge-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="seo-field">
+            <label for="serp-meta-tags">Generated HTML &lt;meta&gt; &amp; OpenGraph Tags</label>
+            <textarea id="serp-meta-tags" class="seo-code" style="min-height:175px;" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="seo-actions">
+            <button type="button" class="seo-btn primary" onclick="copyText('serp-meta-tags', 'Copied Meta &amp; OG tags!')">📋 Copy Meta Tags</button>
+          </div>
+        </div>
+
+        <div class="seo-col">
+          <div style="font-size:0.84rem; font-weight:700; color:var(--text-main);">🖥️ Desktop Google SERP Simulation</div>
+          <div class="serp-card">
+            <div class="serp-site">
+              <span class="serp-favicon">G</span>
+              <div style="min-width:0;">
+                <div style="font-weight:600; font-size:13px;" id="serp-host-d">tools.ucncn.cn</div>
+                <div class="serp-url" id="serp-url-d">https://tools.ucncn.cn › en › seo-kit</div>
+              </div>
+            </div>
+            <div class="serp-title" id="serp-title-d"></div>
+            <div class="serp-desc" id="serp-desc-d"></div>
+          </div>
+
+          <div style="font-size:0.84rem; font-weight:700; color:var(--text-main); margin-top:6px;">📱 Mobile Google SERP Simulation (375px)</div>
+          <div class="serp-card mobile">
+            <div class="serp-site">
+              <span class="serp-favicon">G</span>
+              <div style="min-width:0;">
+                <div style="font-weight:600; font-size:13px;" id="serp-host-m">tools.ucncn.cn</div>
+                <div class="serp-url" id="serp-url-m">https://tools.ucncn.cn › en › seo-kit</div>
+              </div>
+            </div>
+            <div class="serp-title" id="serp-title-m"></div>
+            <div class="serp-desc" id="serp-desc-m"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4: robots.txt -->
+    <section id="panel-robots" class="seo-panel">
+      <div class="seo-grid">
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="robots-default">Default Policy (User-agent: *)</label>
+            <select id="robots-default" class="seo-select" onchange="renderRobots()">
+              <option value="allow">Allow: / (Index whole site — recommended for public sites)</option>
+              <option value="disallow">Disallow: / (Block all indexing — staging/private sites)</option>
+            </select>
+          </div>
+
+          <div class="seo-field">
+            <label for="robots-sitemap">Sitemap URL</label>
+            <input id="robots-sitemap" class="seo-input" type="url" value="https://tools.ucncn.cn/sitemap.xml" oninput="renderRobots()">
+          </div>
+
+          <div class="seo-field">
+            <label for="robots-disallow">Disallowed Paths (one per line, e.g. /admin/)</label>
+            <textarea id="robots-disallow" class="seo-textarea" style="min-height:68px;" placeholder="/admin/&#10;/private/" oninput="renderRobots()"></textarea>
+          </div>
+
+          <div class="seo-field">
+            <label>AI Bot Controls <span class="seo-hint">Separate AI Search citations from bulk model training</span></label>
+            <div id="robots-bots-list" class="bot-list"></div>
+          </div>
+        </div>
+
+        <div class="seo-col">
+          <div class="seo-field">
+            <label for="robots-output">Generated /robots.txt <span class="seo-hint">Place at site root</span></label>
+            <textarea id="robots-output" class="seo-code" readonly spellcheck="false"></textarea>
+          </div>
+          <div class="seo-actions">
+            <button type="button" class="seo-btn primary" onclick="copyText('robots-output', 'Copied robots.txt!')">📋 Copy File</button>
+            <button type="button" class="seo-btn" onclick="downloadFile('robots-output', 'robots.txt', 'text/plain')">📥 Download robots.txt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="guide-section">
+      <div class="guide-collapse-wrapper collapsed" id="seo-guide-wrapper">
+        <div class="guide-collapse-header" onclick="document.getElementById('seo-guide-wrapper').classList.toggle('collapsed')">
+          <h3>📘 SEO &amp; AI GEO Best Practices Guide</h3>
+          <span class="guide-toggle-icon">Expand</span>
+        </div>
+        <div class="guide-collapse-body">
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h4>1. Why llms.txt Matters</h4>
+              <p>AI answer engines retrieve curated pages faster when your root domain hosts <code>/llms.txt</code> containing a crisp summary and clean Markdown links.</p>
+            </div>
+            <div class="guide-card">
+              <h4>2. Search Bots vs. Training Bots</h4>
+              <p><code>OAI-SearchBot</code> and <code>PerplexityBot</code> drive direct citation traffic to your site, while <code>GPTBot</code> and <code>CCBot</code> scrape training corpora. Configure them separately here.</p>
+            </div>
+            <div class="guide-card">
+              <h4>3. Accurate SERP Pixel Width</h4>
+              <p>Avoid clipped headlines in search results by targeting ~580 px for titles and ~920 px for meta descriptions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">
+          &copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script>
+    (function () {
+      function toast(msg) {
+        if (window.CleanTools && CleanTools.showToast) CleanTools.showToast(msg);
+      }
+
+      window.switchSeoTab = function (tab) {
+        document.querySelectorAll('.seo-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.seo-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+      };
+
+      window.copyText = function (id, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        navigator.clipboard.writeText(el.value).then(() => toast(msg || 'Copied')).catch(() => {
+          el.select(); document.execCommand('copy'); toast(msg || 'Copied');
+        });
+      };
+
+      window.downloadFile = function (id, filename, mime) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const blob = new Blob([el.value], { type: (mime || 'text/plain') + ';charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('Exported ' + filename);
+      };
+
+      function escapeAttr(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+
+      let llmsLinks = [
+        { title: 'Tools Hub', url: 'https://tools.ucncn.cn/en/', desc: 'Browse all 31 free private browser tools' },
+        { title: 'PDF Workbench', url: 'https://tools.ucncn.cn/en/pdf-tool', desc: 'Merge, split, render images, watermark & strip metadata locally' },
+        { title: 'Image Compressor', url: 'https://tools.ucncn.cn/en/image-compress', desc: 'Offline WebP, JPEG, and PNG quality compression' }
+      ];
+
+      function renderLlmsList() {
+        const box = document.getElementById('llms-links-list');
+        box.innerHTML = '';
+        llmsLinks.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'seo-item-card';
+          card.innerHTML = `
+            <div class="seo-item-head">
+              <span># Link ${idx + 1}</span>
+              <button type="button" class="seo-mini-btn danger">Remove</button>
+            </div>
+            <div class="seo-row-2">
+              <input type="text" class="seo-input" data-k="title" placeholder="Page Title" value="${escapeAttr(item.title)}">
+              <input type="url" class="seo-input" data-k="url" placeholder="https://..." value="${escapeAttr(item.url)}">
+            </div>
+            <input type="text" class="seo-input" data-k="desc" placeholder="Short description" value="${escapeAttr(item.desc)}">
+          `;
+          card.querySelector('.danger').onclick = () => { llmsLinks.splice(idx, 1); renderLlmsList(); renderLlmsOutput(); };
+          card.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('input', () => { llmsLinks[idx][inp.dataset.k] = inp.value; renderLlmsOutput(); });
+          });
+          box.appendChild(card);
+        });
+      }
+
+      window.addLlmsLink = function () {
+        llmsLinks.push({ title: 'Documentation Page', url: 'https://example.com/docs', desc: 'Brief summary of page purpose' });
+        renderLlmsList();
+        renderLlmsOutput();
+      };
+
+      function renderLlmsOutput() {
+        const name = (document.getElementById('llms-name').value || '').trim() || 'My Site';
+        const url = (document.getElementById('llms-url').value || '').trim();
+        const summary = (document.getElementById('llms-summary').value || '').trim();
+        const notes = (document.getElementById('llms-notes').value || '').trim();
+
+        const lines = [`# ${name}`, ''];
+        if (summary) lines.push(`> ${summary}`, '');
+        if (url) lines.push(`Homepage: ${url}`, '');
+        if (notes) lines.push(notes, '');
+        lines.push('## Core Pages');
+        llmsLinks.forEach(item => {
+          const t = (item.title || '').trim();
+          const u = (item.url || '').trim();
+          const d = (item.desc || '').trim();
+          if (t && u) lines.push(`- [${t}](${u})${d ? ': ' + d : ''}`);
+        });
+        document.getElementById('llms-output').value = lines.join('\n');
+      }
+
+      ['llms-name', 'llms-url', 'llms-summary', 'llms-notes'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderLlmsOutput);
+      });
+
+      let faqPairs = [
+        { q: 'Are files uploaded to any external server?', a: 'No. Every tool runs completely inside your own browser memory so your documents and images remain strictly private.' },
+        { q: 'Do I need an account or paid subscription?', a: 'No. All utilities are 100% free with zero login walls, zero watermarks, and zero ads.' }
+      ];
+
+      const SCHEMA_TEMPLATES = {
+        WebApplication: [
+          { key: 'name', label: 'App Name', def: 'NoHeartburn Tools' },
+          { key: 'url', label: 'App URL', def: 'https://tools.ucncn.cn/en/' },
+          { key: 'category', label: 'Category', def: 'UtilitiesApplication' },
+          { key: 'price', label: 'Price (0 = Free)', def: '0' },
+          { key: 'currency', label: 'Currency', def: 'USD' },
+          { key: 'desc', label: 'Description', def: 'Private browser-based utilities for PDF, media, and daily productivity.' }
+        ],
+        Article: [
+          { key: 'headline', label: 'Headline', def: 'Building Client-Side WebAssembly Tools in 2026' },
+          { key: 'url', label: 'Article URL', def: 'https://example.com/blog/guide' },
+          { key: 'author', label: 'Author Name', def: 'Alex Morgan' },
+          { key: 'datePublished', label: 'Published Date (YYYY-MM-DD)', def: '2026-12-22' },
+          { key: 'image', label: 'Cover Image URL', def: 'https://example.com/cover.jpg' },
+          { key: 'desc', label: 'Summary', def: 'A practical engineering walkthrough of zero-backend browser utilities.' }
+        ],
+        Product: [
+          { key: 'name', label: 'Product Name', def: 'Indie Maker Toolkit Pro' },
+          { key: 'brand', label: 'Brand', def: 'UCNCN Studio' },
+          { key: 'price', label: 'Price', def: '29' },
+          { key: 'currency', label: 'Currency', def: 'USD' },
+          { key: 'rating', label: 'Rating (1-5)', def: '4.9' },
+          { key: 'reviewCount', label: 'Review Count', def: '128' },
+          { key: 'desc', label: 'Product Description', def: 'Lifetime license desktop productivity suite.' }
+        ],
+        LocalBusiness: [
+          { key: 'name', label: 'Business Name', def: 'Greenhouse Coffee Roasters' },
+          { key: 'telephone', label: 'Phone Number', def: '+1-415-555-0199' },
+          { key: 'street', label: 'Street Address', def: '742 Evergreen Terrace' },
+          { key: 'city', label: 'City', def: 'San Francisco' },
+          { key: 'country', label: 'Country Code', def: 'US' },
+          { key: 'hours', label: 'Opening Hours (e.g. Mo-Su 08:00-20:00)', def: 'Mo-Su 08:00-20:00' }
+        ]
+      };
+
+      const schemaState = {};
+
+      window.renderSchemaFields = function () {
+        const type = document.getElementById('schema-type').value;
+        const container = document.getElementById('schema-dynamic-fields');
+        container.innerHTML = '';
+
+        if (type === 'FAQPage') {
+          const head = document.createElement('div');
+          head.style.cssText = 'display:flex; justify-content:space-between; align-items:center;';
+          head.innerHTML = '<span style="font-size:0.82rem; font-weight:700;">Questions &amp; Answers</span><button type="button" class="seo-mini-btn">+ Add Q&amp;A</button>';
+          head.querySelector('button').onclick = () => {
+            faqPairs.push({ q: 'New question?', a: 'Concise, helpful answer.' });
+            renderSchemaFields();
+            buildSchemaOutput();
+          };
+          container.appendChild(head);
+
+          faqPairs.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'seo-item-card';
+            card.innerHTML = `
+              <div class="seo-item-head"><span>Question ${idx + 1}</span><button type="button" class="seo-mini-btn danger">Remove</button></div>
+              <input type="text" class="seo-input" data-f="q" placeholder="Question" value="${escapeAttr(p.q)}">
+              <textarea class="seo-textarea" data-f="a" style="min-height:66px;" placeholder="Answer">${escapeAttr(p.a)}</textarea>
+            `;
+            card.querySelector('.danger').onclick = () => { faqPairs.splice(idx, 1); renderSchemaFields(); buildSchemaOutput(); };
+            card.querySelectorAll('input, textarea').forEach(el => {
+              el.addEventListener('input', () => { faqPairs[idx][el.dataset.f] = el.value; buildSchemaOutput(); });
+            });
+            container.appendChild(card);
+          });
+        } else {
+          if (!schemaState[type]) {
+            schemaState[type] = {};
+            SCHEMA_TEMPLATES[type].forEach(f => { schemaState[type][f.key] = f.def; });
+          }
+          SCHEMA_TEMPLATES[type].forEach(f => {
+            const div = document.createElement('div');
+            div.className = 'seo-field';
+            div.innerHTML = `<label>${f.label}</label><input type="text" class="seo-input" value="${escapeAttr(schemaState[type][f.key])}">`;
+            div.querySelector('input').addEventListener('input', (e) => {
+              schemaState[type][f.key] = e.target.value;
+              buildSchemaOutput();
+            });
+            container.appendChild(div);
+          });
+        }
+        buildSchemaOutput();
+      };
+
+      function buildSchemaObject() {
+        const type = document.getElementById('schema-type').value;
+        const v = schemaState[type] || {};
+        if (type === 'FAQPage') {
+          return {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqPairs.filter(p => p.q.trim() && p.a.trim()).map(p => ({
+              '@type': 'Question',
+              name: p.q.trim(),
+              acceptedAnswer: { '@type': 'Answer', text: p.a.trim() }
+            }))
+          };
+        }
+        if (type === 'WebApplication') {
+          return {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: v.name || '',
+            url: v.url || '',
+            applicationCategory: v.category || 'UtilitiesApplication',
+            operatingSystem: 'All',
+            description: v.desc || '',
+            offers: { '@type': 'Offer', price: v.price || '0', priceCurrency: v.currency || 'USD' }
+          };
+        }
+        if (type === 'Article') {
+          return {
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: v.headline || '',
+            url: v.url || '',
+            image: v.image || '',
+            datePublished: v.datePublished || '',
+            author: { '@type': 'Person', name: v.author || '' },
+            description: v.desc || ''
+          };
+        }
+        if (type === 'Product') {
+          return {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: v.name || '',
+            brand: { '@type': 'Brand', name: v.brand || '' },
+            description: v.desc || '',
+            offers: { '@type': 'Offer', price: v.price || '0', priceCurrency: v.currency || 'USD', availability: 'https://schema.org/InStock' },
+            aggregateRating: { '@type': 'AggregateRating', ratingValue: v.rating || '5', reviewCount: v.reviewCount || '1' }
+          };
+        }
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'LocalBusiness',
+          name: v.name || '',
+          telephone: v.telephone || '',
+          address: { '@type': 'PostalAddress', streetAddress: v.street || '', addressLocality: v.city || '', addressCountry: v.country || 'US' },
+          openingHours: v.hours || ''
+        };
+      }
+
+      function buildSchemaOutput() {
+        const obj = buildSchemaObject();
+        const json = JSON.stringify(obj, null, 2);
+        document.getElementById('schema-output').value = `<script type="application/ld+json">\n${json}\n</` + `script>`;
+      }
+
+      window.copySchemaRaw = function () {
+        const json = JSON.stringify(buildSchemaObject(), null, 2);
+        navigator.clipboard.writeText(json).then(() => toast('Copied raw JSON-LD'));
+      };
+
+      const measureCanvas = document.createElement('canvas');
+      const measureCtx = measureCanvas.getContext('2d');
+      function textPixelWidth(str, font) {
+        measureCtx.font = font;
+        return Math.round(measureCtx.measureText(str || '').width);
+      }
+      function truncateByPx(str, maxPx, font) {
+        if (textPixelWidth(str, font) <= maxPx) return str;
+        let out = str;
+        while (out.length > 0 && textPixelWidth(out + '...', font) > maxPx) {
+          out = out.slice(0, -1);
+        }
+        return out + '...';
+      }
+
+      function renderSerp() {
+        const title = document.getElementById('serp-title-input').value || '';
+        const url = document.getElementById('serp-url-input').value || '';
+        const desc = document.getElementById('serp-desc-input').value || '';
+
+        const titlePx = textPixelWidth(title, '400 20px Arial, sans-serif');
+        const descPx = textPixelWidth(desc, '400 14px Arial, sans-serif');
+
+        document.getElementById('serp-title-stat').textContent = `${title.length} chars · ${titlePx} px`;
+        const tBar = document.getElementById('serp-title-bar');
+        tBar.style.width = Math.min(100, (titlePx / 600) * 100) + '%';
+        tBar.style.background = titlePx > 600 ? '#dc2626' : (titlePx > 520 ? '#d97706' : '#386641');
+
+        document.getElementById('serp-desc-stat').textContent = `${desc.length} chars · ${descPx} px`;
+        const dBar = document.getElementById('serp-desc-bar');
+        dBar.style.width = Math.min(100, (descPx / 960) * 100) + '%';
+        dBar.style.background = descPx > 960 ? '#dc2626' : (descPx > 860 ? '#d97706' : '#386641');
+
+        let host = 'example.com', bread = url;
+        try {
+          const u = new URL(url.startsWith('http') ? url : 'https://' + url);
+          host = u.hostname;
+          const segs = u.pathname.split('/').filter(Boolean);
+          bread = u.origin + (segs.length ? ' › ' + segs.join(' › ') : '');
+        } catch (_) {}
+
+        ['d', 'm'].forEach(k => {
+          document.getElementById('serp-host-' + k).textContent = host;
+          document.getElementById('serp-url-' + k).textContent = bread;
+        });
+
+        document.getElementById('serp-title-d').textContent = truncateByPx(title, 580, '400 20px Arial, sans-serif');
+        document.getElementById('serp-desc-d').textContent = truncateByPx(desc, 920, '400 14px Arial, sans-serif');
+        document.getElementById('serp-title-m').textContent = truncateByPx(title, 620, '400 18px Arial, sans-serif');
+        document.getElementById('serp-desc-m').textContent = truncateByPx(desc, 840, '400 14px Arial, sans-serif');
+
+        const safeT = escapeAttr(title);
+        const safeD = escapeAttr(desc);
+        const safeU = escapeAttr(url);
+        document.getElementById('serp-meta-tags').value = [
+          `<title>${safeT}</title>`,
+          `<meta name="description" content="${safeD}">`,
+          `<link rel="canonical" href="${safeU}">`,
+          `<meta property="og:type" content="website">`,
+          `<meta property="og:title" content="${safeT}">`,
+          `<meta property="og:description" content="${safeD}">`,
+          `<meta property="og:url" content="${safeU}">`,
+          `<meta name="twitter:card" content="summary_large_image">`
+        ].join('\n');
+      }
+
+      ['serp-title-input', 'serp-url-input', 'serp-desc-input'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderSerp);
+      });
+
+      const AI_BOTS = [
+        { agent: 'OAI-SearchBot', role: 'ChatGPT Search', def: 'allow' },
+        { agent: 'ChatGPT-User', role: 'ChatGPT Browsing', def: 'allow' },
+        { agent: 'Claude-SearchBot', role: 'Claude Search', def: 'allow' },
+        { agent: 'PerplexityBot', role: 'Perplexity Citations', def: 'allow' },
+        { agent: 'Google-Extended', role: 'Gemini / Grounding', def: 'allow' },
+        { agent: 'Applebot-Extended', role: 'Apple Intelligence', def: 'allow' },
+        { agent: 'GPTBot', role: 'OpenAI Training', def: 'default' },
+        { agent: 'ClaudeBot', role: 'Anthropic Training', def: 'default' },
+        { agent: 'CCBot', role: 'CommonCrawl Archive', def: 'disallow' }
+      ];
+
+      function renderBotList() {
+        const box = document.getElementById('robots-bots-list');
+        box.innerHTML = '';
+        AI_BOTS.forEach((b, idx) => {
+          const row = document.createElement('div');
+          row.className = 'bot-row';
+          row.innerHTML = `
+            <div><strong>${b.agent}</strong><span>${b.role}</span></div>
+            <select class="seo-select" style="width:auto; padding:5px 8px; font-size:0.78rem;" data-idx="${idx}">
+              <option value="allow" ${b.def === 'allow' ? 'selected' : ''}>✅ Allow</option>
+              <option value="disallow" ${b.def === 'disallow' ? 'selected' : ''}>🚫 Block</option>
+              <option value="default" ${b.def === 'default' ? 'selected' : ''}>➖ Inherit</option>
+            </select>
+          `;
+          row.querySelector('select').addEventListener('change', (e) => {
+            AI_BOTS[idx].def = e.target.value;
+            renderRobots();
+          });
+          box.appendChild(row);
+        });
+      }
+
+      window.renderRobots = function () {
+        const defRule = document.getElementById('robots-default').value;
+        const sitemap = (document.getElementById('robots-sitemap').value || '').trim();
+        const disallows = (document.getElementById('robots-disallow').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+        const lines = ['User-agent: *', defRule === 'allow' ? 'Allow: /' : 'Disallow: /'];
+        if (defRule === 'allow') {
+          disallows.forEach(p => lines.push(`Disallow: ${p.startsWith('/') ? p : '/' + p}`));
+        }
+        lines.push('');
+        AI_BOTS.forEach(b => {
+          if (b.def === 'default') return;
+          lines.push(`User-agent: ${b.agent}`, b.def === 'allow' ? 'Allow: /' : 'Disallow: /', '');
+        });
+        if (sitemap) lines.push(`Sitemap: ${sitemap}`);
+        document.getElementById('robots-output').value = lines.join('\n').trim() + '\n';
+      };
+
+      renderLlmsList();
+      renderLlmsOutput();
+      renderSchemaFields();
+      renderSerp();
+      renderBotList();
+      renderRobots();
+    })();
+  </script>
+</body>
+</html>
