@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>网页免费屏幕录像机 — 无水印不限时长·系统音+麦克风混录 | 不烧心免费工具</title>
+  <meta name="description" content="免安装软件的网页在线屏幕录像机：直接调用浏览器原生录屏接口录制整个屏幕、单窗口或标签页，支持系统声音与麦克风解说同步混录、暂停继续、不限时长且绝无水印与上传。">
+  <meta name="keywords" content="在线录屏,网页屏幕录像机,免费无水印录屏,电脑录屏免安装,浏览器录屏,屏幕录制带声音,麦克风录屏">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/screen-recorder">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/screen-recorder">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/screen-recorder">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/screen-recorder">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="网页免费屏幕录像机 — 无水印不限时长·系统音+麦克风混录 | 不烧心免费工具">
+  <meta property="og:description" content="打开浏览器就能免费高清录屏，无时长限制、无任何水印、不传服务器，支持系统声音与人声混录。">
+  <meta property="og:url" content="https://tools.ucncn.cn/screen-recorder">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "网页免费高清屏幕录像机",
+        "alternateName": "Browser Screen & Audio Recorder",
+        "url": "https://tools.ucncn.cn/screen-recorder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "免安装浏览器原生屏幕录像工具，支持系统音频与麦克风混音、暂停续录和本地直出下载。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何同时录制网页/电脑里的播放声音和自己的麦克风讲话？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在上方同时勾选“录制系统/标签页声音”和“录制麦克风解说”，并在浏览器弹出的屏幕共享窗口底部勾选“同时共享系统音频 / 标签页音频”，工具会自动在本地用 Web Audio 将两路音频混成一轨。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "录屏时长有限制吗？画面会上传吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不限时长、不加水印，也绝不上传服务器。视频流直接缓存在您自己电脑的浏览器内存中，点击停止即可秒级保存导出。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 920px; margin: 0; }
+
+    .sr-workbench {
+      display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 32px;
+    }
+    @media (max-width: 920px) { .sr-workbench { grid-template-columns: 1fr; } }
+
+    .sr-panel {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px;
+    }
+    .sr-opt-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .sr-check {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: var(--bg-surface-alt); border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--text-main);
+    }
+    .sr-select {
+      width: 100%; padding: 9px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.86rem;
+    }
+    .sr-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+
+    .sr-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .sr-btn {
+      flex: 1; min-width: 110px; padding: 11px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700;
+      border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .sr-btn.record { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .sr-btn.record:hover { background: #b91c1c; }
+    .sr-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .sr-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .sr-status-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: var(--bg-surface-alt); border: 1px solid var(--border-light); font-size: 0.84rem; font-weight: 700;
+    }
+    .sr-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #94a3b8; }
+    .sr-rec-dot.live { background: #ef4444; animation: srPulse 1s infinite; }
+    @keyframes srPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .sr-video-wrap {
+      background: #0f172a; border-radius: var(--radius-md); overflow: hidden; margin-top: 12px;
+      aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: #94a3b8;
+    }
+    .sr-video-wrap video { width: 100%; height: 100%; object-fit: contain; display: none; }
+
+    .sr-clips { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .sr-clip-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; background: var(--bg-surface-alt); border: 1px solid var(--border-light); border-radius: var(--radius-sm);
+    }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/screen-recorder" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：录屏流仅存本地内存">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 工具大厅</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🖥️ 网页免费屏幕录像机</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            无水印 · 不限时长 · 0 安装
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          无需下载笨重录屏软件或忍受免费版水印！直接用浏览器录制电脑屏幕、单个应用窗口或浏览器标签页，支持系统音 + 麦克风解说同步混录、随时暂停续录，录制结束本地直出下载。
+        </p>
+      </div>
+
+      <section class="sr-workbench">
+        <div class="sr-panel">
+          <div class="sr-opt-group">
+            <label class="sr-check">
+              <span>🔊 录制系统 / 标签页声音</span>
+              <input type="checkbox" id="opt-sys-audio" checked>
+            </label>
+            <label class="sr-check">
+              <span>🎙️ 录制麦克风人声解说</span>
+              <input type="checkbox" id="opt-mic-audio">
+            </label>
+            <label class="sr-check">
+              <span>⏱️ 录制前 3 秒倒计时准备</span>
+              <input type="checkbox" id="opt-countdown" checked>
+            </label>
+          </div>
+
+          <label class="sr-field"><span>帧率与流畅度</span>
+            <select id="sr-fps" class="sr-select">
+              <option value="30" selected>30 fps (教程演示 / 体积均衡)</option>
+              <option value="60">60 fps (丝滑软件操作 / 游戏)</option>
+              <option value="15">15 fps (PPT / 超省空间长录)</option>
+            </select>
+          </label>
+
+          <label class="sr-field"><span>清晰度码率</span>
+            <select id="sr-bitrate" class="sr-select">
+              <option value="2500000">2.5 Mbps (清晰轻量)</option>
+              <option value="5000000" selected>5.0 Mbps (推荐 1080p 高清)</option>
+              <option value="8000000">8.0 Mbps (极清画质)</option>
+            </select>
+          </label>
+
+          <label class="sr-field"><span>输出格式</span>
+            <select id="sr-format" class="sr-select">
+              <option value="auto" selected>自动优先 (WebM / MP4 兼容最优)</option>
+              <option value="mp4">优先 MP4 (部分桌面 Chrome/Safari 原生支持)</option>
+              <option value="webm">WebM (VP9/VP8 高画质压缩)</option>
+            </select>
+          </label>
+
+          <div class="sr-controls">
+            <button type="button" class="sr-btn record" id="btn-start" onclick="startCapture()">⏺ 开始录屏</button>
+            <button type="button" class="sr-btn" id="btn-pause" disabled onclick="togglePause()">⏸ 暂停</button>
+            <button type="button" class="sr-btn" id="btn-stop" disabled onclick="stopCapture()">⏹ 停止保存</button>
+          </div>
+          <div id="sr-compat-warn" style="display:none; margin-top:12px; font-size:0.8rem; color:#b91c1c; background:#fef2f2; padding:10px; border-radius:8px;">
+            当前浏览器或环境暂不支持屏幕录制 API（请使用桌面端 Chrome / Edge / Firefox / Safari 13+，且在 HTTPS 下打开）。
+          </div>
+        </div>
+
+        <div class="sr-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div class="sr-status-pill">
+              <span class="sr-rec-dot" id="sr-dot"></span>
+              <span id="sr-state-text">待命就绪</span>
+              <span id="sr-timer" style="font-variant-numeric:tabular-nums; color:var(--primary); margin-left:6px;">00:00</span>
+            </div>
+            <a href="gif-maker" style="font-size:0.82rem; color:var(--primary); font-weight:700; text-decoration:none;">🎞️ 录完想转 GIF？去 GIF 制作器 &rarr;</a>
+          </div>
+
+          <div class="sr-video-wrap">
+            <span id="sr-placeholder" style="font-size:0.9rem; padding:20px; text-align:center;">点击左侧「开始录屏」选择要共享的屏幕、窗口或标签页，录制画面与成品回放将显示于此</span>
+            <video id="sr-preview" autoplay playsinline></video>
+          </div>
+
+          <div class="sr-clips" id="sr-clips"></div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 桌面浏览器免安装录屏实战技巧</h2>
+          <p>
+            很多电脑临时需要录制一段产品操作演示、Bug 复现视频或网课片段，如果现下安装第三方录屏软件，常常被强制加右下角水印、限制只能录 3 分钟或者捆绑全家桶。现代桌面浏览器原生内置了 `getDisplayMedia` 与 `MediaRecorder` 硬件加速编码能力，打开网页即可毫秒级高清开录。
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 为什么弹窗时我只看到了屏幕选项，没录到声音？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">在 Chrome/Edge 弹出的共享窗口中，如果选择“Chrome 标签页”或“整个屏幕”，请务必检查弹窗左下角是否勾选了「同时分享标签页音频 / 系统音频」。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 录出的 `.webm` 视频微信发不出去或剪映打不开怎么办？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">新版桌面 Chrome/Edge 在输出格式选择「优先 MP4」时可直接原生录出 H.264 `.mp4`；若只需要发短操作动图，下载后直接拖进本站的「视频转 GIF 制作器」即可。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开浏览器录屏指南与常见问答</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 收起浏览器录屏指南与常见问答' : '📖 展开浏览器录屏指南与常见问答';
+        });
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        document.getElementById('sr-compat-warn').style.display = 'block';
+      }
+
+      var btnStart = document.getElementById('btn-start');
+      var btnPause = document.getElementById('btn-pause');
+      var btnStop = document.getElementById('btn-stop');
+      var dotEl = document.getElementById('sr-dot');
+      var stateEl = document.getElementById('sr-state-text');
+      var timerEl = document.getElementById('sr-timer');
+      var preview = document.getElementById('sr-preview');
+      var placeholder = document.getElementById('sr-placeholder');
+      var clipsBox = document.getElementById('sr-clips');
+
+      var recorder = null;
+      var displayStream = null;
+      var micStream = null;
+      var audioCtx = null;
+      var chunks = [];
+      var timerInt = null;
+      var elapsedSec = 0;
+      var clipIndex = 0;
+
+      function fmtTime(s) {
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function pickMimeType() {
+        var pref = document.getElementById('sr-format').value;
+        var mp4List = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4'];
+        var webmList = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+        var list = pref === 'mp4' ? mp4List.concat(webmList) : webmList.concat(mp4List);
+        if (pref === 'auto') list = ['video/webm;codecs=vp9,opus', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+        for (var i = 0; i < list.length; i++) {
+          if (window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i];
+        }
+        return '';
+      }
+
+      function cleanupStreams() {
+        if (displayStream) { displayStream.getTracks().forEach(function (t) { t.stop(); }); displayStream = null; }
+        if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; }
+        if (audioCtx) { audioCtx.close().catch(function () {}); audioCtx = null; }
+        clearInterval(timerInt);
+        dotEl.classList.remove('live');
+        btnStart.disabled = false;
+        btnPause.disabled = true;
+        btnStop.disabled = true;
+        btnPause.textContent = '⏸ 暂停';
+      }
+
+      window.startCapture = async function () {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          CleanTools.showToast('当前环境不支持浏览器屏幕录制');
+          return;
+        }
+        var wantSys = document.getElementById('opt-sys-audio').checked;
+        var wantMic = document.getElementById('opt-mic-audio').checked;
+        var fps = parseInt(document.getElementById('sr-fps').value, 10) || 30;
+        var bitrate = parseInt(document.getElementById('sr-bitrate').value, 10) || 5000000;
+
+        try {
+          displayStream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: { ideal: fps } },
+            audio: wantSys
+          });
+          if (wantMic) {
+            try {
+              micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            } catch (e) {
+              CleanTools.showToast('未能开启麦克风权限，将继续仅录制屏幕');
+            }
+          }
+
+          if (document.getElementById('opt-countdown').checked) {
+            btnStart.disabled = true;
+            for (var c = 3; c >= 1; c--) {
+              stateEl.textContent = c + ' 秒后开始录制...';
+              await new Promise(function (r) { setTimeout(r, 850); });
+            }
+          }
+
+          // Combine video track + mixed audio tracks
+          var tracks = [].concat(displayStream.getVideoTracks());
+          var sysAudioTracks = displayStream.getAudioTracks();
+          var micAudioTracks = micStream ? micStream.getAudioTracks() : [];
+
+          if (sysAudioTracks.length > 0 && micAudioTracks.length > 0) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            var dest = audioCtx.createMediaStreamDestination();
+            audioCtx.createMediaStreamSource(new MediaStream(sysAudioTracks)).connect(dest);
+            audioCtx.createMediaStreamSource(new MediaStream(micAudioTracks)).connect(dest);
+            tracks = tracks.concat(dest.stream.getAudioTracks());
+          } else if (sysAudioTracks.length > 0) {
+            tracks = tracks.concat(sysAudioTracks);
+          } else if (micAudioTracks.length > 0) {
+            tracks = tracks.concat(micAudioTracks);
+          }
+
+          var mixedStream = new MediaStream(tracks);
+          preview.srcObject = displayStream;
+          preview.muted = true;
+          preview.controls = false;
+          preview.style.display = 'block';
+          placeholder.style.display = 'none';
+
+          var mime = pickMimeType();
+          var opts = { videoBitsPerSecond: bitrate };
+          if (mime) opts.mimeType = mime;
+
+          chunks = [];
+          recorder = new MediaRecorder(mixedStream, opts);
+          recorder.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = function () {
+            var finalMime = (recorder && recorder.mimeType) || mime || 'video/webm';
+            var ext = finalMime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+            var blob = new Blob(chunks, { type: finalMime });
+            var url = URL.createObjectURL(blob);
+            var durLabel = fmtTime(elapsedSec);
+            clipIndex++;
+
+            preview.srcObject = null;
+            preview.src = url;
+            preview.muted = false;
+            preview.controls = true;
+            preview.play().catch(function () {});
+
+            var mb = (blob.size / 1048576).toFixed(2);
+            var filename = 'screen-recording-' + clipIndex + '.' + ext;
+            var item = document.createElement('div');
+            item.className = 'sr-clip-item';
+            item.innerHTML = '<div><strong style="font-size:0.88rem;">🎬 录制片段 #' + clipIndex + '</strong>' +
+              '<span style="font-size:0.78rem;color:var(--text-muted);margin-left:8px;">' + durLabel + ' · ' + mb + ' MB · ' + ext.toUpperCase() + '</span></div>' +
+              '<div style="display:flex;gap:8px;">' +
+              '<button type="button" class="sr-btn" style="min-width:auto;padding:6px 12px;font-size:0.8rem;" onclick="playClip(\'' + url + '\')">▶ 回放</button>' +
+              '<a class="sr-btn primary" style="min-width:auto;padding:6px 12px;font-size:0.8rem;text-decoration:none;" href="' + url + '" download="' + filename + '">⬇ 下载视频</a></div>';
+            clipsBox.prepend(item);
+
+            stateEl.textContent = '录制完成（可继续下一段）';
+            cleanupStreams();
+            CleanTools.showToast('录屏完成！可立即下载视频');
+          };
+
+          displayStream.getVideoTracks()[0].addEventListener('ended', function () {
+            if (recorder && recorder.state !== 'inactive') stopCapture();
+          });
+
+          elapsedSec = 0;
+          timerEl.textContent = '00:00';
+          recorder.start(1000);
+          timerInt = setInterval(function () {
+            if (recorder && recorder.state === 'recording') {
+              elapsedSec++;
+              timerEl.textContent = fmtTime(elapsedSec);
+            }
+          }, 1000);
+
+          dotEl.classList.add('live');
+          stateEl.textContent = '正在录制中...';
+          btnStart.disabled = true;
+          btnPause.disabled = false;
+          btnStop.disabled = false;
+        } catch (err) {
+          console.error(err);
+          stateEl.textContent = '已取消共享或无权限';
+          cleanupStreams();
+        }
+      };
+
+      window.togglePause = function () {
+        if (!recorder) return;
+        if (recorder.state === 'recording') {
+          recorder.pause();
+          dotEl.classList.remove('live');
+          stateEl.textContent = '已暂停';
+          btnPause.textContent = '▶ 继续';
+        } else if (recorder.state === 'paused') {
+          recorder.resume();
+          dotEl.classList.add('live');
+          stateEl.textContent = '正在录制中...';
+          btnPause.textContent = '⏸ 暂停';
+        }
+      };
+
+      window.stopCapture = function () {
+        if (recorder && recorder.state !== 'inactive') {
+          recorder.stop();
+        } else {
+          cleanupStreams();
+        }
+      };
+
+      window.playClip = function (url) {
+        preview.srcObject = null;
+        preview.src = url;
+        preview.muted = false;
+        preview.controls = true;
+        preview.style.display = 'block';
+        placeholder.style.display = 'none';
+        preview.play().catch(function () {});
+      };
+    })();
+  </script>
+</body>
+</html>

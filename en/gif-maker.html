@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Video &amp; Images to GIF Maker — 100% Local GIF89a Encoder | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side Video to GIF and Images to GIF maker. Trim MP4/WebM clips, adjust FPS & width, combine image frames with custom delay and Floyd-Steinberg dithering—zero watermarks and zero server uploads.">
+  <meta name="keywords" content="video to gif,images to gif,gif maker online,mp4 to gif offline,free gif generator no watermark,browser gif encoder">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/gif-maker">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/gif-maker">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/gif-maker">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/gif-maker">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Video &amp; Images to GIF Maker — 100% Local GIF89a Encoder | NoHeartburn Tools">
+  <meta property="og:description" content="Convert MP4/WebM clips or stitch multiple images into crisp animated GIFs locally in your browser with no watermarks.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/gif-maker">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Video & Image to GIF Maker",
+        "url": "https://tools.ucncn.cn/en/gif-maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Free client-side GIF89a creator supporting MP4/WebM trim-to-GIF and multi-image animation stitching.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my videos or images uploaded to encode the GIF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Your browser natively decodes video frames onto an offscreen HTML5 Canvas and runs our built-in GIF89a LZW encoder completely in local RAM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I enable Floyd-Steinberg dithering?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enable dithering for real-world videos or photos with smooth gradients to avoid color banding. Disable it for flat UI screen recordings to get smaller file sizes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 920px; margin: 0; }
+
+    .gif-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .gif-tab {
+      padding: 10px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-regular);
+      background: var(--bg-surface); font-size: 0.92rem; font-weight: 700; color: var(--text-regular); cursor: pointer;
+    }
+    .gif-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .gif-workbench {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; margin-bottom: 32px;
+    }
+    @media (max-width: 920px) { .gif-workbench { grid-template-columns: 1fr; } }
+
+    .gif-panel {
+      background: var(--bg-surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px;
+    }
+    .gif-drop {
+      border: 2px dashed var(--border-regular); border-radius: var(--radius-md); background: var(--bg-surface-alt);
+      padding: 28px 16px; text-align: center; cursor: pointer; position: relative; transition: all var(--transition-fast);
+    }
+    .gif-drop:hover, .gif-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .gif-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .gif-video-box { margin-top: 14px; display: none; }
+    .gif-video-box video { width: 100%; max-height: 290px; background: #000; border-radius: var(--radius-sm); }
+
+    .gif-opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    @media (max-width: 560px) { .gif-opt-grid { grid-template-columns: 1fr; } }
+    .gif-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
+    .gif-input, .gif-select {
+      padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.86rem; width: 100%;
+    }
+    .gif-chip {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); font-size: 0.76rem; cursor: pointer; color: var(--text-regular);
+    }
+    .gif-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .gif-frame-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-height: 280px; overflow-y: auto; }
+    .gif-frame-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border: 1px solid var(--border-light); border-radius: var(--radius-sm); background: var(--bg-surface-alt);
+    }
+    .gif-frame-item img { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; }
+
+    .gif-btn {
+      padding: 11px 20px; border-radius: var(--radius-sm); font-size: 0.92rem; font-weight: 700;
+      border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .gif-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; width: 100%; margin-top: 16px; }
+    .gif-btn.primary:hover { background: var(--primary-hover); }
+    .gif-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .gif-progress-wrap { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 12px; display: none; }
+    .gif-progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.15s; }
+
+    .gif-preview-stage {
+      background: repeating-conic-gradient(#f3f4f6 0% 25%, #fff 0% 50%) 50% / 18px 18px;
+      border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      min-height: 300px; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center;
+    }
+    .gif-preview-stage img { max-width: 100%; max-height: 440px; border-radius: 6px; box-shadow: var(--shadow-sm); }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="Back to NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../gif-maker" class="lang-switch-btn" title="Switch to Chinese version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="100% Client-Side Sandbox: Zero uploads">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 Tools Hub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>🎞️ Video &amp; Images to GIF Maker</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            GIF89a Local Encoder · Zero Watermarks
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Trim MP4 / WebM / MOV video clips into smooth animated GIFs, or combine multiple PNG / JPG screenshots into slideshows. Control FPS, output width, frame delay, and dithering—all inside browser RAM.
+        </p>
+      </div>
+
+      <div class="gif-tabs">
+        <button type="button" class="gif-tab active" id="tab-video" onclick="switchGifTab('video')">🎬 Video to GIF</button>
+        <button type="button" class="gif-tab" id="tab-images" onclick="switchGifTab('images')">🖼️ Images to GIF</button>
+      </div>
+
+      <section class="gif-workbench">
+        <div class="gif-panel">
+          <div id="pane-video">
+            <div class="gif-drop" id="vid-drop">
+              <input type="file" id="vid-input" accept="video/mp4,video/webm,video/quicktime,video/*">
+              <div style="font-size:2rem; margin-bottom:4px;">🎬</div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);" id="vid-name">Click or drop an MP4 / WebM / MOV video</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">Frames sampled locally via HTML5 Video + Canvas</div>
+            </div>
+
+            <div class="gif-video-box" id="vid-box">
+              <video id="vid-player" controls muted playsinline></video>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                <button type="button" class="gif-chip" onclick="markTime('start')">📍 Set Start Here</button>
+                <button type="button" class="gif-chip" onclick="markTime('end')">🏁 Set End Here</button>
+                <span id="vid-duration-info" style="font-size:0.78rem; color:var(--text-muted); margin-left:auto; align-self:center;"></span>
+              </div>
+            </div>
+
+            <div class="gif-opt-grid">
+              <label class="gif-field"><span>Start Time (sec)</span><input type="number" id="vid-start" class="gif-input" min="0" step="0.1" value="0"></label>
+              <label class="gif-field"><span>End Time (sec)</span><input type="number" id="vid-end" class="gif-input" min="0.2" step="0.1" value="4"></label>
+              <label class="gif-field"><span>Frame Rate: <b id="vid-fps-val">10 fps</b></span><input type="range" id="vid-fps" min="5" max="15" value="10" style="accent-color:var(--primary);"></label>
+              <label class="gif-field"><span>Output Width</span>
+                <select id="vid-width" class="gif-select">
+                  <option value="240">240px (Ultra Light)</option>
+                  <option value="360">360px (Chat / Meme)</option>
+                  <option value="480" selected>480px (Standard Demo)</option>
+                  <option value="640">640px (High-Res)</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:0.82rem;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="vid-dither" checked> <span>Floyd-Steinberg Dithering</span></label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="vid-loop" checked> <span>Loop Forever</span></label>
+            </div>
+            <button type="button" class="gif-btn primary" id="btn-make-vid" onclick="buildVideoGif()">✨ Create Animated GIF</button>
+          </div>
+
+          <div id="pane-images" style="display:none;">
+            <div class="gif-drop" id="img-drop">
+              <input type="file" id="img-input" accept="image/*" multiple>
+              <div style="font-size:2rem; margin-bottom:4px;">🖼️</div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--text-main);">Click or drop multiple PNG / JPG / WebP images</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">Reorder frames freely before compiling</div>
+            </div>
+
+            <div class="gif-frame-list" id="img-list"></div>
+
+            <div class="gif-opt-grid">
+              <label class="gif-field"><span>Frame Delay: <b id="img-delay-val">300 ms</b></span><input type="range" id="img-delay" min="80" max="1500" step="20" value="300" style="accent-color:var(--primary);"></label>
+              <label class="gif-field"><span>Output Width</span>
+                <select id="img-width" class="gif-select">
+                  <option value="240">240px (Sticker)</option>
+                  <option value="400">400px (Compact)</option>
+                  <option value="540" selected>540px (Standard)</option>
+                  <option value="720">720px (Large)</option>
+                </select>
+              </label>
+              <label class="gif-field"><span>Aspect Fit</span>
+                <select id="img-fit" class="gif-select">
+                  <option value="contain" selected>Contain (Fit inside)</option>
+                  <option value="cover">Cover (Fill &amp; crop)</option>
+                </select>
+              </label>
+              <label class="gif-field" style="justify-content:flex-end;">
+                <span style="display:flex; align-items:center; gap:6px; padding:8px 0; cursor:pointer;">
+                  <input type="checkbox" id="img-dither" checked> <span>Enable Dithering</span>
+                </span>
+              </label>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.82rem;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="img-loop" checked> <span>Loop Forever</span></label>
+              <button type="button" class="gif-chip" style="color:var(--color-danger);" onclick="clearGifImages()">Clear Frames</button>
+            </div>
+            <button type="button" class="gif-btn primary" id="btn-make-img" onclick="buildImagesGif()">✨ Stitch Images into GIF</button>
+          </div>
+
+          <div class="gif-progress-wrap" id="gif-progress-wrap">
+            <div class="gif-progress-bar" id="gif-progress-bar"></div>
+          </div>
+          <div id="gif-status" style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;"></div>
+        </div>
+
+        <div class="gif-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <strong style="font-size:0.95rem;">Animated GIF Preview</strong>
+            <span id="gif-out-meta" style="font-size:0.8rem; color:var(--primary); font-weight:700;"></span>
+          </div>
+          <div class="gif-preview-stage" id="gif-preview-stage">
+            <span style="font-size:0.88rem; color:var(--text-muted);">Import a video clip or image frames on the left to preview your GIF here</span>
+          </div>
+          <button type="button" class="gif-btn primary" id="gif-download-btn" disabled onclick="downloadGif()">⬇ Download .GIF</button>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 How to Optimize Animated GIF Quality &amp; File Size</h2>
+          <p>
+            Unlike modern MP4 video, GIF89a uses a 256-color palette per frame with lossless LZW compression. Keeping clips focused (2–6 seconds), picking 8–12 FPS for tutorials, and choosing an appropriate width like 480px gives crisp motion at tiny file sizes.
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ What FPS works best for product demos vs memes?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">UI walkthroughs look sharp at <strong>8–10 fps</strong> with small file sizes, while live-action clips feel smoother at <strong>12–15 fps</strong>.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Does this work completely offline?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Yes. Both frame extraction and the median-cut GIF89a encoder execute entirely in browser memory with zero network uploads.</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Expand GIF Optimization Guide &amp; FAQ</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tiny-gif.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 Collapse Guide & FAQ' : '📖 Expand GIF Optimization Guide & FAQ';
+        });
+      }
+
+      var vidPlayer = document.getElementById('vid-player');
+      var vidStart = document.getElementById('vid-start');
+      var vidEnd = document.getElementById('vid-end');
+      var vidFps = document.getElementById('vid-fps');
+      var imgDelay = document.getElementById('img-delay');
+      var progressWrap = document.getElementById('gif-progress-wrap');
+      var progressBar = document.getElementById('gif-progress-bar');
+      var statusEl = document.getElementById('gif-status');
+      var previewStage = document.getElementById('gif-preview-stage');
+      var outMeta = document.getElementById('gif-out-meta');
+      var dlBtn = document.getElementById('gif-download-btn');
+
+      var gifImages = [];
+      var videoUrl = '';
+      var outGifBlob = null;
+      var outGifUrl = '';
+
+      window.switchGifTab = function (tab) {
+        document.getElementById('tab-video').classList.toggle('active', tab === 'video');
+        document.getElementById('tab-images').classList.toggle('active', tab === 'images');
+        document.getElementById('pane-video').style.display = tab === 'video' ? 'block' : 'none';
+        document.getElementById('pane-images').style.display = tab === 'images' ? 'block' : 'none';
+      };
+
+      vidFps.addEventListener('input', function () { document.getElementById('vid-fps-val').textContent = vidFps.value + ' fps'; });
+      imgDelay.addEventListener('input', function () { document.getElementById('img-delay-val').textContent = imgDelay.value + ' ms'; });
+
+      function setupDrop(dropId, inpId, onFiles) {
+        var z = document.getElementById(dropId);
+        var inp = document.getElementById(inpId);
+        z.addEventListener('dragover', function (e) { e.preventDefault(); z.classList.add('dragover'); });
+        z.addEventListener('dragleave', function () { z.classList.remove('dragover'); });
+        z.addEventListener('drop', function (e) {
+          e.preventDefault(); z.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files.length) onFiles(e.dataTransfer.files);
+        });
+        inp.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files.length) onFiles(e.target.files);
+          e.target.value = '';
+        });
+      }
+
+      setupDrop('vid-drop', 'vid-input', function (files) {
+        var f = files[0];
+        if (!f || !f.type.startsWith('video/')) { CleanTools.showToast('Please select an MP4 / WebM / MOV video file'); return; }
+        if (videoUrl) URL.revokeObjectURL(videoUrl);
+        videoUrl = URL.createObjectURL(f);
+        vidPlayer.src = videoUrl;
+        document.getElementById('vid-name').textContent = f.name;
+        document.getElementById('vid-box').style.display = 'block';
+        vidPlayer.onloadedmetadata = function () {
+          var dur = vidPlayer.duration || 5;
+          document.getElementById('vid-duration-info').textContent = 'Duration: ' + dur.toFixed(1) + 's';
+          vidStart.max = dur.toFixed(1);
+          vidEnd.max = dur.toFixed(1);
+          vidStart.value = 0;
+          vidEnd.value = Math.min(dur, 5).toFixed(1);
+        };
+      });
+
+      window.markTime = function (which) {
+        if (!vidPlayer.src) return;
+        var t = (vidPlayer.currentTime || 0).toFixed(1);
+        if (which === 'start') vidStart.value = t;
+        else vidEnd.value = t;
+      };
+
+      setupDrop('img-drop', 'img-input', function (files) {
+        var imgs = Array.from(files).filter(function (f) { return f.type.startsWith('image/'); });
+        if (!imgs.length) { CleanTools.showToast('Please select image files'); return; }
+        imgs.forEach(function (file) {
+          var url = URL.createObjectURL(file);
+          var im = new Image();
+          im.onload = function () {
+            gifImages.push({ name: file.name, url: url, img: im, w: im.naturalWidth, h: im.naturalHeight });
+            renderImgList();
+          };
+          im.src = url;
+        });
+      });
+
+      function renderImgList() {
+        var list = document.getElementById('img-list');
+        list.innerHTML = '';
+        gifImages.forEach(function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'gif-frame-item';
+          row.innerHTML = '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+            '<img src="' + item.url + '" alt="">' +
+            '<div style="min-width:0;"><div style="font-size:0.84rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (idx + 1) + '. ' + CleanTools.escapeHTML(item.name) + '</div>' +
+            '<div style="font-size:0.74rem;color:var(--text-muted);">' + item.w + '×' + item.h + '</div></div></div>' +
+            '<div style="display:flex;gap:4px;">' +
+            '<button type="button" class="gif-chip" onclick="moveFrame(' + idx + ',-1)">↑</button>' +
+            '<button type="button" class="gif-chip" onclick="moveFrame(' + idx + ',1)">↓</button>' +
+            '<button type="button" class="gif-chip" style="color:var(--color-danger);" onclick="removeFrame(' + idx + ')">×</button></div>';
+          list.appendChild(row);
+        });
+      }
+
+      window.moveFrame = function (idx, d) {
+        var t = idx + d;
+        if (t < 0 || t >= gifImages.length) return;
+        var tmp = gifImages[idx]; gifImages[idx] = gifImages[t]; gifImages[t] = tmp;
+        renderImgList();
+      };
+      window.removeFrame = function (idx) {
+        URL.revokeObjectURL(gifImages[idx].url);
+        gifImages.splice(idx, 1);
+        renderImgList();
+      };
+      window.clearGifImages = function () {
+        gifImages.forEach(function (x) { URL.revokeObjectURL(x.url); });
+        gifImages = [];
+        renderImgList();
+      };
+
+      function setProgress(pct, msg) {
+        progressWrap.style.display = 'block';
+        progressBar.style.width = Math.round(pct * 100) + '%';
+        statusEl.textContent = msg;
+      }
+
+      function showOutput(blob, width, height, frameCount) {
+        if (outGifUrl) URL.revokeObjectURL(outGifUrl);
+        outGifBlob = blob;
+        outGifUrl = URL.createObjectURL(blob);
+        var kb = (blob.size / 1024).toFixed(1);
+        var sizeStr = blob.size >= 1048576 ? (blob.size / 1048576).toFixed(2) + ' MB' : kb + ' KB';
+        outMeta.textContent = width + '×' + height + ' · ' + frameCount + ' frames · ' + sizeStr;
+        previewStage.innerHTML = '<img src="' + outGifUrl + '" alt="GIF Preview">';
+        dlBtn.disabled = false;
+        CleanTools.showToast('GIF created (' + sizeStr + ')');
+      }
+
+      function seekVideo(v, time) {
+        return new Promise(function (resolve) {
+          function onSeeked() { v.removeEventListener('seeked', onSeeked); resolve(); }
+          v.addEventListener('seeked', onSeeked);
+          v.currentTime = time;
+        });
+      }
+
+      window.buildVideoGif = async function () {
+        if (!vidPlayer.src || !vidPlayer.videoWidth) { CleanTools.showToast('Please select a video file first'); return; }
+        var s = Math.max(0, parseFloat(vidStart.value) || 0);
+        var e = Math.min(vidPlayer.duration || 10, parseFloat(vidEnd.value) || (s + 3));
+        if (e <= s) { CleanTools.showToast('End time must be greater than start time'); return; }
+        var fps = parseInt(vidFps.value, 10) || 10;
+        var outW = parseInt(document.getElementById('vid-width').value, 10) || 480;
+        var outH = Math.max(2, Math.round(outW * (vidPlayer.videoHeight / vidPlayer.videoWidth)));
+        var step = 1 / fps;
+        var totalFrames = Math.min(160, Math.max(2, Math.floor((e - s) / step)));
+        var delayMs = Math.round(1000 / fps);
+        var dither = document.getElementById('vid-dither').checked;
+        var loop = document.getElementById('vid-loop').checked ? 0 : -1;
+
+        var btn = document.getElementById('btn-make-vid');
+        btn.disabled = true;
+        vidPlayer.pause();
+
+        try {
+          var c = document.createElement('canvas');
+          c.width = outW; c.height = outH;
+          var ctx = c.getContext('2d', { willReadFrequently: true });
+          var frames = [];
+          for (var i = 0; i < totalFrames; i++) {
+            setProgress((i + 1) / (totalFrames * 2), 'Sampling frame ' + (i + 1) + ' / ' + totalFrames + '...');
+            await seekVideo(vidPlayer, Math.min(vidPlayer.duration - 0.02, s + i * step));
+            ctx.drawImage(vidPlayer, 0, 0, outW, outH);
+            frames.push({ rgba: ctx.getImageData(0, 0, outW, outH).data, delayMs: delayMs });
+          }
+          var blob = await window.TinyGif.encode(frames, {
+            width: outW, height: outH, loop: loop, dither: dither,
+            onProgress: function (p) { setProgress(0.5 + p * 0.5, 'Encoding GIF89a (' + Math.round(p * 100) + '%)...'); }
+          });
+          setProgress(1, '✅ GIF encoding complete!');
+          showOutput(blob, outW, outH, frames.length);
+        } catch (err) {
+          console.error(err);
+          CleanTools.showToast('Failed to decode video frames. Try MP4 or WebM.');
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      window.buildImagesGif = async function () {
+        if (gifImages.length < 2) { CleanTools.showToast('Please add at least 2 images'); return; }
+        var outW = parseInt(document.getElementById('img-width').value, 10) || 540;
+        var first = gifImages[0];
+        var outH = Math.max(2, Math.round(outW * (first.h / first.w)));
+        var delayMs = parseInt(imgDelay.value, 10) || 300;
+        var fit = document.getElementById('img-fit').value;
+        var dither = document.getElementById('img-dither').checked;
+        var loop = document.getElementById('img-loop').checked ? 0 : -1;
+
+        var btn = document.getElementById('btn-make-img');
+        btn.disabled = true;
+        try {
+          var c = document.createElement('canvas');
+          c.width = outW; c.height = outH;
+          var ctx = c.getContext('2d', { willReadFrequently: true });
+          var frames = gifImages.map(function (item) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, outW, outH);
+            var ratio = fit === 'cover' ? Math.max(outW / item.w, outH / item.h) : Math.min(outW / item.w, outH / item.h);
+            var dw = item.w * ratio, dh = item.h * ratio;
+            ctx.drawImage(item.img, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+            return { rgba: ctx.getImageData(0, 0, outW, outH).data, delayMs: delayMs };
+          });
+          var blob = await window.TinyGif.encode(frames, {
+            width: outW, height: outH, loop: loop, dither: dither,
+            onProgress: function (p) { setProgress(p, 'Encoding frames (' + Math.round(p * 100) + '%)...'); }
+          });
+          setProgress(1, '✅ GIF ready!');
+          showOutput(blob, outW, outH, frames.length);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      window.downloadGif = function () {
+        if (!outGifUrl) return;
+        var a = document.createElement('a');
+        a.href = outGifUrl;
+        a.download = 'noheartburn_' + Date.now() + '.gif';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ID &amp; Document Anti-Theft Watermark — Full-Canvas Diagonal Stamp | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side ID card, passport, driver license, and contract anti-theft watermark tool. Tile diagonal purpose text locally, stitch front & back images, and strip EXIF metadata with zero uploads.">
+  <meta name="keywords" content="id watermark,document watermark,passport watermark tool,anti theft watermark,tiled diagonal watermark,offline privacy watermark,strip exif id card">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/id-watermark">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/id-watermark">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/id-watermark">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/id-watermark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ID &amp; Document Anti-Theft Watermark — Full-Canvas Diagonal Stamp | NoHeartburn Tools">
+  <meta property="og:description" content="100% in-browser tiled watermark for IDs, KYC scans, and leases. Supports front + back stitching and automatic EXIF stripping.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/id-watermark">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "ID & Document Anti-Theft Watermark",
+        "url": "https://tools.ucncn.cn/en/id-watermark",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Private client-side HTML5 Canvas tool to apply tiled diagonal anti-theft watermarks on IDs, passports, and contracts without server uploads.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why tile diagonal text across the entire ID document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A small corner label can easily be cropped out. Tiling semi-transparent purpose and date text across the entire scan makes unauthorized reuse or forgery obvious while keeping fields legible for verification."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploaded ID photos sent to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Image decoding, stitching, and watermarking run strictly inside your browser Canvas memory, and re-encoding strips camera EXIF and GPS metadata automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .tool-page-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 920px;
+      margin: 0;
+    }
+
+    .idwm-workbench {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 960px) {
+      .idwm-workbench { grid-template-columns: 1fr; }
+    }
+
+    .idwm-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+    }
+    .idwm-sec-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .idwm-upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .idwm-drop-slot {
+      border: 1.5px dashed var(--border-regular);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+    .idwm-drop-slot:hover, .idwm-drop-slot.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .idwm-drop-slot.has-file {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #f0f9f2;
+    }
+    .idwm-slot-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .idwm-slot-title { font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
+    .idwm-slot-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; word-break: break-all; }
+
+    .idwm-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .idwm-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .idwm-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt);
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+    .idwm-input:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .idwm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .idwm-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt);
+      font-size: 0.75rem;
+      color: var(--text-regular);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .idwm-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    .idwm-range-row {
+      display: grid;
+      grid-template-columns: 82px 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--text-regular);
+    }
+    .idwm-range-row input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .idwm-range-val { text-align: right; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; }
+
+    .idwm-colors { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .idwm-dot {
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-regular);
+    }
+    .idwm-dot.active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.1); }
+
+    .idwm-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .idwm-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .idwm-canvas-wrap {
+      background: repeating-conic-gradient(#f3f4f6 0% 25%, #ffffff 0% 50%) 50% / 18px 18px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      overflow: auto;
+    }
+    #idwm-canvas {
+      max-width: 100%;
+      max-height: 70vh;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+    }
+    .idwm-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .idwm-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid var(--border-regular);
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-fast);
+    }
+    .idwm-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .idwm-btn.primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .idwm-btn.primary:hover { background: var(--primary-hover); }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 32px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="Back to NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../id-watermark" class="lang-switch-btn" title="Switch to Chinese version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="100% Client-Side Sandbox: Zero uploads">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 Tools Hub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>🔒 ID &amp; Document Anti-Theft Watermark</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            Front + Back Stitch · Zero Server Uploads
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Sharing a passport, driver license, or rental document? Tile crisp diagonal verification text across the entire scan locally in browser Canvas—with front/back stitching and automatic EXIF GPS metadata removal.
+        </p>
+      </div>
+
+      <section class="idwm-workbench">
+        <div class="idwm-panel">
+          <div class="idwm-sec-title">
+            <span>1. Select Document Images</span>
+            <button type="button" class="idwm-chip" onclick="loadDemoCard()">Sample Card</button>
+          </div>
+          <div class="idwm-upload-grid">
+            <div class="idwm-drop-slot" id="slot-front">
+              <input type="file" id="input-front" class="idwm-slot-input" accept="image/*">
+              <div style="font-size:1.4rem;">🪪</div>
+              <div class="idwm-slot-title">Front / Primary</div>
+              <div class="idwm-slot-sub" id="name-front">Click or drop image</div>
+            </div>
+            <div class="idwm-drop-slot" id="slot-back">
+              <input type="file" id="input-back" class="idwm-slot-input" accept="image/*">
+              <div style="font-size:1.4rem;">📄</div>
+              <div class="idwm-slot-title">Back Side (Optional)</div>
+              <div class="idwm-slot-sub" id="name-back">Auto-stitches below</div>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <label style="font-size:0.78rem; color:var(--text-regular); display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="opt-a4-sheet"> <span>Fit both onto A4 white sheet</span>
+            </label>
+            <button type="button" class="idwm-chip" style="color:var(--color-danger);" onclick="clearImages()">Clear</button>
+          </div>
+
+          <div class="idwm-field">
+            <label class="idwm-label" for="wm-text">
+              <span>2. Watermark Purpose Text</span>
+              <label style="font-weight:500; font-size:0.76rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; cursor:pointer;">
+                <input type="checkbox" id="opt-date" checked> Append Today's Date
+              </label>
+            </label>
+            <input type="text" id="wm-text" class="idwm-input" value="FOR KYC VERIFICATION ONLY - DO NOT REUSE" maxlength="60" placeholder="Enter purpose text...">
+            <div class="idwm-chips">
+              <button type="button" class="idwm-chip" onclick="setWmText('FOR KYC VERIFICATION ONLY - DO NOT REUSE')">KYC Check</button>
+              <button type="button" class="idwm-chip" onclick="setWmText('TENANCY APPLICATION ONLY - INVALID FOR OTHER USE')">Rental Lease</button>
+              <button type="button" class="idwm-chip" onclick="setWmText('HR ONBOARDING COPY ONLY')">HR Onboarding</button>
+              <button type="button" class="idwm-chip" onclick="setWmText('CONFIDENTIAL - INTERNAL REVIEW')">Confidential</button>
+            </div>
+          </div>
+
+          <div class="idwm-field">
+            <span class="idwm-label">3. Ink Color &amp; Contrast Edge</span>
+            <div class="idwm-colors">
+              <span class="idwm-dot active" style="background:#111827;" data-color="#111827" title="Charcoal Black"></span>
+              <span class="idwm-dot" style="background:#374151;" data-color="#374151" title="Slate Gray"></span>
+              <span class="idwm-dot" style="background:#b91c1c;" data-color="#b91c1c" title="Crimson Red"></span>
+              <span class="idwm-dot" style="background:#1d4ed8;" data-color="#1d4ed8" title="Navy Blue"></span>
+              <span class="idwm-dot" style="background:#ffffff;" data-color="#ffffff" title="White Ink"></span>
+              <input type="color" id="wm-color" value="#111827" style="width:28px; height:28px; border:1px solid var(--border-regular); border-radius:6px; padding:0; cursor:pointer;">
+              <label style="font-size:0.78rem; color:var(--text-regular); display:flex; align-items:center; gap:5px; margin-left:auto; cursor:pointer;">
+                <input type="checkbox" id="opt-stroke" checked> <span>Contrast Outline</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="idwm-range-row">
+            <span>Opacity</span>
+            <input type="range" id="rng-opacity" min="8" max="75" value="28">
+            <span class="idwm-range-val" id="val-opacity">28%</span>
+          </div>
+          <div class="idwm-range-row">
+            <span>Font Size</span>
+            <input type="range" id="rng-size" min="14" max="60" value="26">
+            <span class="idwm-range-val" id="val-size">26px</span>
+          </div>
+          <div class="idwm-range-row">
+            <span>Angle</span>
+            <input type="range" id="rng-angle" min="-60" max="60" value="-28">
+            <span class="idwm-range-val" id="val-angle">-28°</span>
+          </div>
+          <div class="idwm-range-row">
+            <span>Density</span>
+            <input type="range" id="rng-density" min="1" max="5" value="3">
+            <span class="idwm-range-val" id="val-density">Medium</span>
+          </div>
+        </div>
+
+        <div class="idwm-panel idwm-stage">
+          <div class="idwm-stage-bar">
+            <div>
+              <strong style="font-size:0.95rem;">Live Watermark Preview</strong>
+              <span id="idwm-dim" style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;"></span>
+            </div>
+            <div class="idwm-actions">
+              <button type="button" class="idwm-btn primary" onclick="exportImage('image/png')">⬇ Download PNG</button>
+              <button type="button" class="idwm-btn" onclick="exportImage('image/jpeg')">⬇ Download JPG</button>
+              <button type="button" class="idwm-btn" onclick="copyToClipboard()">📋 Copy Image</button>
+            </div>
+          </div>
+          <div class="idwm-canvas-wrap">
+            <canvas id="idwm-canvas"></canvas>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">
+            🔒 Tip: Paste screenshots directly with <strong>Ctrl+V / ⌘+V</strong>. Re-encoding through HTML5 Canvas automatically strips EXIF camera and GPS location metadata.
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 Why Watermark Sensitive IDs Locally in Your Browser?</h2>
+          <p>
+            Uploading a passport, driver license, or tax document to a remote watermark website exposes high-value identity assets to third-party logging. Running directly in browser Canvas guarantees zero network transfer while allowing you to clearly state the recipient, purpose, and expiration date across the document.
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ What opacity keeps an ID both readable and tamper-resistant?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">An opacity between 22% and 35% with medium diagonal spacing ensures human reviewers and OCR systems can still read numbers, while preventing clean cropping or cloning.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How does Contrast Outline help?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Adding a thin inverse-color stroke keeps tiled text legible over both dark photos and bright backgrounds and makes automated watermark removal much harder.</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Expand Security Guide &amp; FAQ</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 Collapse Guide & FAQ' : '📖 Expand Security Guide & FAQ';
+        });
+      }
+
+      var frontImg = null;
+      var backImg = null;
+      var isDemo = false;
+      var canvas = document.getElementById('idwm-canvas');
+      var ctx = canvas.getContext('2d');
+      var wmTextInput = document.getElementById('wm-text');
+      var wmColorInput = document.getElementById('wm-color');
+      var optDate = document.getElementById('opt-date');
+      var optStroke = document.getElementById('opt-stroke');
+      var optA4 = document.getElementById('opt-a4-sheet');
+      var rngOpacity = document.getElementById('rng-opacity');
+      var rngSize = document.getElementById('rng-size');
+      var rngAngle = document.getElementById('rng-angle');
+      var rngDensity = document.getElementById('rng-density');
+
+      var densityNames = { 1: 'Sparse', 2: 'Light', 3: 'Medium', 4: 'Dense', 5: 'Ultra' };
+      var densityGapMul = { 1: 2.1, 2: 1.55, 3: 1.15, 4: 0.82, 5: 0.6 };
+
+      function createSampleCardCanvas() {
+        var c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 604;
+        var g = c.getContext('2d');
+        var grad = g.createLinearGradient(0, 0, 960, 604);
+        grad.addColorStop(0, '#eef5fa');
+        grad.addColorStop(1, '#dcebf7');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 960, 604);
+        g.strokeStyle = '#9ec5e6';
+        g.lineWidth = 4;
+        g.strokeRect(18, 18, 924, 568);
+        g.fillStyle = '#1e3a8a';
+        g.font = 'bold 26px sans-serif';
+        g.fillText('SAMPLE ID PREVIEW (DROP YOUR REAL SCAN)', 58, 90);
+        g.fillStyle = '#334155';
+        g.font = '22px sans-serif';
+        g.fillText('NAME: DOE, JANE (DEMO)', 58, 175);
+        g.fillText('DOB: 1995-06-18   SEX: F', 58, 235);
+        g.fillText('ISSUED: 2024-01-10   EXP: 2034-01-10', 58, 295);
+        g.fillText('ADDRESS: 88 SAMPLE AVE, SUITE 400', 58, 355);
+        g.fillText('ID NO: A123-4567-8901', 58, 495);
+        g.fillStyle = '#cbd5e1';
+        g.fillRect(670, 120, 210, 260);
+        g.fillStyle = '#64748b';
+        g.font = 'bold 20px sans-serif';
+        g.textAlign = 'center';
+        g.fillText('PHOTO AREA', 775, 255);
+        return c;
+      }
+
+      function readImageFile(file, isBack) {
+        if (!file || !file.type.startsWith('image/')) {
+          CleanTools.showToast('Please select a valid image file');
+          return;
+        }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          isDemo = false;
+          if (isBack) {
+            backImg = img;
+            document.getElementById('slot-back').classList.add('has-file');
+            document.getElementById('name-back').textContent = file.name;
+          } else {
+            frontImg = img;
+            document.getElementById('slot-front').classList.add('has-file');
+            document.getElementById('name-front').textContent = file.name;
+          }
+          URL.revokeObjectURL(url);
+          render();
+        };
+        img.src = url;
+      }
+
+      function bindDrop(slotId, inputId, isBack) {
+        var slot = document.getElementById(slotId);
+        var inp = document.getElementById(inputId);
+        slot.addEventListener('dragover', function (e) { e.preventDefault(); slot.classList.add('dragover'); });
+        slot.addEventListener('dragleave', function () { slot.classList.remove('dragover'); });
+        slot.addEventListener('drop', function (e) {
+          e.preventDefault();
+          slot.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) readImageFile(e.dataTransfer.files[0], isBack);
+        });
+        inp.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) readImageFile(e.target.files[0], isBack);
+          e.target.value = '';
+        });
+      }
+      bindDrop('slot-front', 'input-front', false);
+      bindDrop('slot-back', 'input-back', true);
+
+      window.addEventListener('paste', function (e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') !== -1) {
+            var file = items[i].getAsFile();
+            if (file) {
+              readImageFile(file, !!frontImg && !backImg);
+              CleanTools.showToast('Imported image from clipboard');
+            }
+            break;
+          }
+        }
+      });
+
+      window.loadDemoCard = function () {
+        isDemo = true;
+        frontImg = createSampleCardCanvas();
+        backImg = null;
+        document.getElementById('slot-front').classList.remove('has-file');
+        document.getElementById('slot-back').classList.remove('has-file');
+        document.getElementById('name-front').textContent = 'Sample Card';
+        document.getElementById('name-back').textContent = 'Auto-stitches below';
+        render();
+      };
+
+      window.clearImages = function () {
+        frontImg = null;
+        backImg = null;
+        loadDemoCard();
+        CleanTools.showToast('Reset to sample canvas');
+      };
+
+      window.setWmText = function (txt) {
+        wmTextInput.value = txt;
+        render();
+      };
+
+      document.querySelectorAll('.idwm-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          document.querySelectorAll('.idwm-dot').forEach(function (d) { d.classList.remove('active'); });
+          dot.classList.add('active');
+          wmColorInput.value = dot.getAttribute('data-color');
+          render();
+        });
+      });
+
+      [wmTextInput, wmColorInput, optDate, optStroke, optA4, rngOpacity, rngSize, rngAngle, rngDensity].forEach(function (el) {
+        el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', render);
+      });
+
+      function render() {
+        var f = frontImg || createSampleCardCanvas();
+        var fw = f.naturalWidth || f.width;
+        var fh = f.naturalHeight || f.height;
+        var maxSide = 1600;
+        var fScale = Math.min(1, maxSide / Math.max(fw, fh));
+        var dw1 = Math.round(fw * fScale);
+        var dh1 = Math.round(fh * fScale);
+
+        var W = dw1, H = dh1;
+        if (backImg) {
+          var bw = backImg.naturalWidth || backImg.width;
+          var bh = backImg.naturalHeight || backImg.height;
+          var dw2 = dw1;
+          var dh2 = Math.round(bh * (dw2 / bw));
+          var gap = Math.round(dw1 * 0.04);
+          if (optA4.checked) {
+            W = 1240;
+            H = 1754;
+            canvas.width = W;
+            canvas.height = H;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+            var cardW = Math.round(W * 0.68);
+            var h1 = Math.round(fh * (cardW / fw));
+            var h2 = Math.round(bh * (cardW / bw));
+            var totalH = h1 + h2 + 64;
+            var scaleFit = totalH > H * 0.85 ? (H * 0.85) / totalH : 1;
+            cardW = Math.round(cardW * scaleFit);
+            h1 = Math.round(h1 * scaleFit);
+            h2 = Math.round(h2 * scaleFit);
+            var topY = Math.round((H - (h1 + h2 + 60)) / 2);
+            var leftX = Math.round((W - cardW) / 2);
+            ctx.drawImage(f, leftX, topY, cardW, h1);
+            ctx.drawImage(backImg, leftX, topY + h1 + 60, cardW, h2);
+          } else {
+            W = dw1;
+            H = dh1 + gap + dh2;
+            canvas.width = W;
+            canvas.height = H;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+            ctx.drawImage(f, 0, 0, dw1, dh1);
+            ctx.drawImage(backImg, 0, dh1 + gap, dw2, dh2);
+          }
+        } else {
+          canvas.width = W;
+          canvas.height = H;
+          ctx.drawImage(f, 0, 0, W, H);
+        }
+
+        document.getElementById('val-opacity').textContent = rngOpacity.value + '%';
+        document.getElementById('val-size').textContent = rngSize.value + 'px';
+        document.getElementById('val-angle').textContent = rngAngle.value + '°';
+        document.getElementById('val-density').textContent = densityNames[rngDensity.value] || 'Medium';
+        document.getElementById('idwm-dim').textContent = W + ' × ' + H + ' px';
+
+        var rawText = (wmTextInput.value || '').trim();
+        if (!rawText) return;
+        var fullText = optDate.checked ? (rawText + ' · ' + new Date().toISOString().slice(0, 10)) : rawText;
+
+        var fontSize = Math.round((parseInt(rngSize.value, 10) || 26) * (W / 960));
+        fontSize = Math.max(12, fontSize);
+        var opacity = (parseInt(rngOpacity.value, 10) || 28) / 100;
+        var angleRad = (parseInt(rngAngle.value, 10) || -28) * Math.PI / 180;
+        var mul = densityGapMul[rngDensity.value] || 1.15;
+
+        ctx.save();
+        ctx.font = '700 ' + fontSize + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = wmColorInput.value;
+
+        var isLightInk = wmColorInput.value.toLowerCase() === '#ffffff';
+        ctx.strokeStyle = isLightInk ? 'rgba(15, 23, 42, 0.55)' : 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = Math.max(1.2, fontSize * 0.08);
+
+        var textW = ctx.measureText(fullText).width;
+        var stepX = Math.max(160, (textW + fontSize * 2.4) * mul);
+        var stepY = Math.max(64, fontSize * 3.4 * mul);
+        var diag = Math.ceil(Math.sqrt(W * W + H * H));
+
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(angleRad);
+
+        for (var y = -diag; y <= diag; y += stepY) {
+          var shift = (Math.round(y / stepY) % 2) ? stepX * 0.5 : 0;
+          for (var x = -diag; x <= diag; x += stepX) {
+            if (optStroke.checked) ctx.strokeText(fullText, x + shift, y);
+            ctx.fillText(fullText, x + shift, y);
+          }
+        }
+        ctx.restore();
+      }
+
+      window.exportImage = function (mime) {
+        var ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+        canvas.toBlob(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'id-watermark_' + Date.now() + '.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          CleanTools.showToast((isDemo ? 'Exported sample' : 'Exported watermarked ID image') + ' (' + ext.toUpperCase() + ')');
+        }, mime, 0.92);
+      };
+
+      window.copyToClipboard = function () {
+        canvas.toBlob(async function (blob) {
+          try {
+            if (navigator.clipboard && window.ClipboardItem) {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              CleanTools.showToast('Copied watermarked image to clipboard!');
+            } else {
+              exportImage('image/png');
+            }
+          } catch (err) {
+            exportImage('image/png');
+          }
+        }, 'image/png');
+      };
+
+      loadDemoCard();
+    })();
+  </script>
+</body>
+</html>
