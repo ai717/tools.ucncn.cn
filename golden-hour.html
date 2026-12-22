@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>摄影黄金时刻与太阳方位罗盘 — 日出日落·蓝调时刻·晚霞出片评分 | 不烧心免费工具</title>
+  <meta name="description" content="免费纯前端风光摄影光线规划工具：内置 NOAA 太阳位置算法与 50+ 国内外摄影城市，精确到分钟计算日出、日落、黄金时刻、蓝调时刻与太阳方位角，结合实时云量预报评估朝霞晚霞出片率，支持全月光线日历、PDF 打印与 .ics 闹钟导出。">
+  <meta name="keywords" content="黄金时刻计算器,日出日落时间查询,蓝调时刻,太阳方位角罗盘,火烧云预报,晚霞概率,风光摄影光线规划,NOAA太阳算法">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/golden-hour">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/golden-hour">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/golden-hour">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/golden-hour">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="摄影黄金时刻与太阳方位罗盘 — 日出日落·蓝调时刻·晚霞出片评分 | 不烧心免费工具">
+  <meta property="og:description" content="用 NOAA 太阳算法本地算出任意地点与日期的日出日落、黄金时刻、蓝调时刻与方位罗盘，结合云量给出朝霞晚霞出片分，免注册无广告。">
+  <meta property="og:url" content="https://tools.ucncn.cn/golden-hour">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "摄影黄金时刻与太阳方位罗盘",
+        "alternateName": "Golden Hour & Sun Compass",
+        "url": "https://tools.ucncn.cn/golden-hour",
+        "applicationCategory": "PhotographyApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "基于 NOAA 太阳位置算法的免费光线规划器，提供日出日落、黄金时刻、蓝调时刻、太阳方位罗盘、云量出片评分与可打印月度光线日历。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是摄影的“黄金时刻”和“蓝调时刻”？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "黄金时刻（Golden Hour）指太阳位于地平线下方 4° 至上方 6° 之间的时段，此时阳光柔和温暖、阴影修长，极适合人像与风光；蓝调时刻（Blue Hour）指太阳位于地平线下方 6° 至 4° 之间，天空呈深邃宝蓝色，最适合城市建筑与夜景长曝光。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何通过云量判断日出日落是否容易出火烧云（晚霞/朝霞）？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最理想的火烧云条件是中高层云量在 25%~70% 之间（作为反射阳光的幕布），同时低层云量低于 25% 且太阳落点地平线方向开阔无浓雾遮挡。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 940px; margin: 0; }
+
+    .gh-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .gh-toolbar {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 860px) { .gh-toolbar { grid-template-columns: 1fr; } }
+
+    .gh-field { display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem; font-weight: 700; color: var(--text-main); }
+    .gh-input, .gh-select {
+      width: 100%; padding: 9px 11px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.88rem;
+    }
+    .gh-input:focus, .gh-select:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    .gh-btn {
+      padding: 9px 14px; border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 700;
+      border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all var(--transition-fast);
+    }
+    .gh-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .gh-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .gh-btn.primary:hover { background: var(--primary-hover); }
+
+    .gh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .gh-chip {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt); font-size: 0.77rem; color: var(--text-regular); cursor: pointer;
+    }
+    .gh-chip:hover, .gh-chip.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); font-weight: 700; }
+
+    .gh-custom-row {
+      display: none; margin-top: 12px; padding: 12px; background: var(--bg-surface-alt);
+      border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end;
+    }
+    .gh-custom-row.open { display: grid; }
+
+    .gh-main-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start;
+    }
+    @media (max-width: 960px) { .gh-main-grid { grid-template-columns: 1fr; } }
+
+    .gh-metrics {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (max-width: 640px) { .gh-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gh-metric {
+      padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light);
+      background: var(--bg-surface-alt);
+    }
+    .gh-metric.gold { background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
+    .gh-metric.blue { background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe; }
+    .gh-metric-k { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .gh-metric-v { font-size: 1.25rem; font-weight: 800; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .gh-metric-s { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .gh-ribbon-wrap { margin-top: 18px; }
+    .gh-ribbon {
+      height: 28px; border-radius: 999px; overflow: hidden; position: relative;
+      border: 1px solid var(--border-regular); background: #0f172a;
+    }
+    .gh-ribbon-needle {
+      position: absolute; top: 0; bottom: 0; width: 3px; background: #ef4444;
+      box-shadow: 0 0 0 1px #fff; pointer-events: none;
+    }
+    .gh-scrubber-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .gh-scrubber-row input[type="range"] { flex: 1; min-width: 180px; accent-color: #d97706; }
+
+    .gh-weather-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px;
+    }
+    @media (max-width: 600px) { .gh-weather-grid { grid-template-columns: 1fr; } }
+    .gh-wx-card {
+      padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: var(--bg-surface-alt);
+    }
+    .gh-score-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+    }
+    .gh-score-high { background: #dcfce7; color: #166534; }
+    .gh-score-mid { background: #fef3c7; color: #92400e; }
+    .gh-score-low { background: #f1f5f9; color: #475569; }
+
+    .gh-compass-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    #gh-compass-svg { width: 100%; max-width: 310px; height: auto; }
+    .gh-readout {
+      width: 100%; margin-top: 12px; padding: 12px; border-radius: var(--radius-md);
+      background: var(--bg-surface-alt); border: 1px solid var(--border-light); font-size: 0.84rem; text-align: left;
+    }
+
+    .gh-cal-table-wrap { overflow-x: auto; margin-top: 12px; }
+    .gh-cal-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+    .gh-cal-table th, .gh-cal-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border-light); text-align: left; white-space: nowrap;
+    }
+    .gh-cal-table th { background: var(--bg-surface-alt); font-weight: 700; color: var(--text-main); }
+    .gh-cal-table tr.is-today { background: #f0fdf4; font-weight: 700; }
+    .gh-cal-table tr.is-weekend td:first-child { color: var(--primary); font-weight: 700; }
+
+    .guide-collapse-wrapper { position: relative; margin-top: 24px; border-radius: var(--radius-lg, 16px); background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e5e7eb); overflow: hidden; }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay { display: none; position: absolute; bottom: 52px; left: 0; right: 0; height: 100px; background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--bg-card, #ffffff) 92%); pointer-events: none; z-index: 5; }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle { width: 100%; padding: 15px; background: var(--bg-subtle, #f9fafb); border: none; border-top: 1px solid var(--border-color, #e5e7eb); font-size: 0.95rem; font-weight: 600; color: var(--primary, #386641); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 10; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+
+    @media print {
+      .site-header, .site-footer, .back-link, .gh-no-print, .guide-collapse-wrapper { display: none !important; }
+      .gh-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/golden-hour" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="NOAA 天文算法本地运行">
+          <span class="pulse-dot"></span>
+          <span>NOAA 本地算法已就绪</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 工具大厅</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🌅 摄影黄金时刻与太阳方位罗盘</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            NOAA 精度 ±1 分钟 · 云量出片评分 · 可打印月历
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          专为风光摄影师与旅行者打造：本地通过 NOAA 太阳算法秒级算出全球任意坐标的日出、日落、黄金时刻与蓝调时刻，配动态太阳方位罗盘、未来 7 天火烧云云量评分、全月拍摄星历及 `.ics` 闹钟导出。
+        </p>
+      </div>
+
+      <!-- Location & Date Controls -->
+      <section class="gh-card gh-no-print">
+        <div class="gh-toolbar">
+          <label class="gh-field">
+            <span>选择拍摄城市 / 景点（内置 50+ 全球摄影目的地）</span>
+            <select id="gh-city-sel" class="gh-select"></select>
+          </label>
+          <label class="gh-field">
+            <span>拍摄日期</span>
+            <input type="date" id="gh-date" class="gh-input">
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="gh-btn" onclick="useMyLocation()">📍 定位我这里</button>
+            <button type="button" class="gh-btn" onclick="toggleCustomCoords()">🧭 自定义经纬度</button>
+            <button type="button" class="gh-btn" onclick="saveCurrentSpot()">⭐ 收藏机位</button>
+          </div>
+        </div>
+
+        <div class="gh-custom-row" id="gh-custom-row">
+          <label class="gh-field"><span>机位名称</span><input type="text" id="gh-custom-name" class="gh-input" value="自定义机位"></label>
+          <label class="gh-field"><span>纬度 (Lat)</span><input type="number" id="gh-custom-lat" class="gh-input" step="0.0001" value="39.9042"></label>
+          <label class="gh-field"><span>经度 (Lng)</span><input type="number" id="gh-custom-lng" class="gh-input" step="0.0001" value="116.4074"></label>
+          <label class="gh-field"><span>时区偏移 (UTC小时)</span><input type="number" id="gh-custom-tz" class="gh-input" step="0.5" min="-12" max="14" value="8"></label>
+          <button type="button" class="gh-btn primary" onclick="applyCustomCoords()">应用坐标</button>
+        </div>
+
+        <div class="gh-chips" id="gh-quick-cities"></div>
+        <div class="gh-chips" id="gh-saved-spots" style="display:none;"></div>
+      </section>
+
+      <!-- Main Sun Schedule & Compass -->
+      <section class="gh-main-grid">
+        <div class="gh-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div>
+              <strong style="font-size:1.08rem;" id="gh-loc-title">北京 (Beijing)</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);" id="gh-loc-sub"></div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;" class="gh-no-print">
+              <button type="button" class="gh-chip" onclick="exportIcs('morning')">📅 导早黄金闹钟</button>
+              <button type="button" class="gh-chip" onclick="exportIcs('evening')">📅 导晚黄金闹钟</button>
+            </div>
+          </div>
+
+          <div class="gh-metrics">
+            <div class="gh-metric blue">
+              <div class="gh-metric-k">🌌 晨间蓝调时刻</div>
+              <div class="gh-metric-v" id="m-blue-am">--:--</div>
+              <div class="gh-metric-s" id="m-blue-am-sub">民用曙光</div>
+            </div>
+            <div class="gh-metric gold">
+              <div class="gh-metric-k">✨ 晨间黄金时刻</div>
+              <div class="gh-metric-v" id="m-gold-am">--:--</div>
+              <div class="gh-metric-s">暖色低角度柔光</div>
+            </div>
+            <div class="gh-metric">
+              <div class="gh-metric-k">🌅 日出时间 &amp; 方位</div>
+              <div class="gh-metric-v" id="m-sunrise">--:--</div>
+              <div class="gh-metric-s" id="m-sunrise-az">--°</div>
+            </div>
+            <div class="gh-metric">
+              <div class="gh-metric-k">☀️ 太阳正午 &amp; 昼长</div>
+              <div class="gh-metric-v" id="m-noon">--:--</div>
+              <div class="gh-metric-s" id="m-daylen">--</div>
+            </div>
+            <div class="gh-metric">
+              <div class="gh-metric-k">🌇 日落时间 &amp; 方位</div>
+              <div class="gh-metric-v" id="m-sunset">--:--</div>
+              <div class="gh-metric-s" id="m-sunset-az">--°</div>
+            </div>
+            <div class="gh-metric gold">
+              <div class="gh-metric-k">🔥 晚间黄金 / 蓝调</div>
+              <div class="gh-metric-v" id="m-gold-pm">--:--</div>
+              <div class="gh-metric-s" id="m-blue-pm-sub">蓝调 --:--</div>
+            </div>
+          </div>
+
+          <!-- 24h Light Ribbon & Time Machine -->
+          <div class="gh-ribbon-wrap">
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px;">
+              <span>24 小时昼夜光线时间轴（本地时）</span>
+              <span id="gh-scrub-readout" style="font-weight:700; color:var(--primary);"></span>
+            </div>
+            <div class="gh-ribbon" id="gh-ribbon">
+              <div class="gh-ribbon-needle" id="gh-needle"></div>
+            </div>
+            <div class="gh-scrubber-row gh-no-print">
+              <input type="range" id="gh-time-slider" min="0" max="1439" value="720">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="gh-chip" onclick="jumpTo('now')">此刻</button>
+                <button type="button" class="gh-chip" onclick="jumpTo('sunrise')">日出</button>
+                <button type="button" class="gh-chip" onclick="jumpTo('noon')">正午</button>
+                <button type="button" class="gh-chip" onclick="jumpTo('goldpm')">晚黄金</button>
+                <button type="button" class="gh-chip" onclick="jumpTo('sunset')">日落</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open-Meteo Cloud & Afterglow Score -->
+          <div class="gh-weather-grid">
+            <div class="gh-wx-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:0.86rem;">🌅 早场朝霞出片评分</strong>
+                <span class="gh-score-badge gh-score-mid" id="wx-am-badge">查询云量中...</span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-regular); line-height:1.5;" id="wx-am-desc">正在读取 Open-Meteo 实时分层云量...</div>
+            </div>
+            <div class="gh-wx-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:0.86rem;">🌇 晚场火烧云评分</strong>
+                <span class="gh-score-badge gh-score-mid" id="wx-pm-badge">查询云量中...</span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-regular); line-height:1.5;" id="wx-pm-desc">正在读取 Open-Meteo 实时分层云量...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compass Card -->
+        <div class="gh-card gh-compass-wrap">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.95rem;">🧭 太阳方位与机位朝向罗盘</strong>
+            <span id="gh-compass-time" style="font-size:0.82rem; font-weight:700; color:var(--primary);"></span>
+          </div>
+          <svg id="gh-compass-svg" viewBox="0 0 320 320" aria-label="太阳方位罗盘">
+            <circle cx="160" cy="160" r="132" fill="#f8faf8" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="160" cy="160" r="90" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+            <circle cx="160" cy="160" r="45" fill="none" stroke="#e2e8f0" stroke-dasharray="3 4"/>
+            <line x1="160" y1="22" x2="160" y2="298" stroke="#e2e8f0"/>
+            <line x1="22" y1="160" x2="298" y2="160" stroke="#e2e8f0"/>
+            <text x="160" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">N 北</text>
+            <text x="304" y="164" text-anchor="start" font-size="12" font-weight="700" fill="#475569">E</text>
+            <text x="160" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">S 南</text>
+            <text x="14" y="164" text-anchor="end" font-size="12" font-weight="700" fill="#475569">W</text>
+            <g id="compass-dynamic"></g>
+            <circle cx="160" cy="160" r="6" fill="#334155"/>
+          </svg>
+          <div class="gh-readout" id="gh-compass-readout"></div>
+        </div>
+      </section>
+
+      <!-- Monthly Calendar & Print -->
+      <section class="gh-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="font-size:1rem;" id="gh-cal-title">本月每日黄金时刻光线计划表</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted); margin-left:8px;">★ 周末日适合出片规划 · 点击任意行可切换日期</span>
+          </div>
+          <button type="button" class="gh-btn primary gh-no-print" onclick="window.print()">🖨️ 打印 / 另存 PDF 拍摄计划</button>
+        </div>
+        <div class="gh-cal-table-wrap">
+          <table class="gh-cal-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>晨间蓝调</th>
+                <th>晨间黄金</th>
+                <th>日出 (方位)</th>
+                <th>正午仰角</th>
+                <th>日落 (方位)</th>
+                <th>晚间黄金</th>
+                <th>晚间蓝调</th>
+                <th>白昼时长</th>
+              </tr>
+            </thead>
+            <tbody id="gh-cal-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 摄影黄金时刻、蓝调时刻与火烧云预判原理</h2>
+          <p>
+            风景与人像摄影的出片质量，80% 取决于自然光线的角度与质感。本工具内置 NOAA 天文太阳位置公式，无需联网即可根据任意地点经纬度精确计算太阳赤纬、时差方程与大气折射，开阔地平线误差约 ±1 分钟。
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 为什么太阳方位角在不同季节会变化很大？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">夏至时太阳在东北升起、西北落下（北京约 59° / 301°）；冬至时则偏东南升起、西南落下（约 120° / 240°）。出发前用罗盘确认方位，才能选对不会逆光过曝或被山体遮挡的机位。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 如何把黄金时刻提醒导入手机日历？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">点击右上角「📅 导早黄金闹钟」或「📅 导晚黄金闹钟」，浏览器会生成一个标准的 `.ics` 日历事件（已自带提前 15 分钟闹钟提醒），双击即可导入苹果/华为/小米或 Google 日历。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开摄影光线与火烧云预报指南</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/solar-engine.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 收起摄影光线与火烧云预报指南' : '📖 展开摄影光线与火烧云预报指南';
+        });
+      }
+
+      var S = window.SolarEngine;
+      var citySel = document.getElementById('gh-city-sel');
+      var dateInput = document.getElementById('gh-date');
+      var timeSlider = document.getElementById('gh-time-slider');
+      var quickIds = ['beijing', 'shanghai', 'hangzhou', 'chengdu', 'dali', 'lhasa', 'zhangjiajie', 'huangshan', 'tokyo', 'reykjavik', 'london', 'newyork'];
+
+      var currentSpot = { name: '北京', sub: '中国 · Asia/Shanghai', lat: 39.9042, lng: 116.4074, tz: 'Asia/Shanghai', customOffsetMin: null };
+      var dayEvents = null;
+      var wxCache = {};
+
+      // Populate city dropdown
+      S.CITIES.forEach(function (c) {
+        var opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.zh + ' (' + c.en + ') · ' + c.regionZh;
+        citySel.appendChild(opt);
+      });
+
+      var quickBox = document.getElementById('gh-quick-cities');
+      quickIds.forEach(function (id) {
+        var c = S.CITIES.find(function (x) { return x.id === id; });
+        if (!c) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gh-chip';
+        b.dataset.cityId = id;
+        b.textContent = c.zh;
+        b.onclick = function () { selectCityById(id); };
+        quickBox.appendChild(b);
+      });
+
+      function todayLocalISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      dateInput.value = todayLocalISO();
+
+      function parseYMD() {
+        var p = (dateInput.value || todayLocalISO()).split('-');
+        return { y: parseInt(p[0], 10), m: parseInt(p[1], 10), d: parseInt(p[2], 10) };
+      }
+
+      function getActiveOffsetMin(y, m, d) {
+        if (currentSpot.customOffsetMin !== null) return currentSpot.customOffsetMin;
+        return S.getTimeZoneOffsetMinutes(currentSpot.tz, y, m, d);
+      }
+
+      function selectCityById(id) {
+        var c = S.CITIES.find(function (x) { return x.id === id; });
+        if (!c) return;
+        citySel.value = id;
+        currentSpot = {
+          name: c.zh + ' (' + c.en + ')',
+          sub: c.regionZh + ' · ' + c.tz + ' · ' + c.lat.toFixed(2) + '°, ' + c.lng.toFixed(2) + '°',
+          lat: c.lat,
+          lng: c.lng,
+          tz: c.tz,
+          customOffsetMin: null
+        };
+        document.querySelectorAll('#gh-quick-cities .gh-chip').forEach(function (ch) {
+          ch.classList.toggle('active', ch.dataset.cityId === id);
+        });
+        updateAll(true);
+      }
+
+      citySel.addEventListener('change', function () { selectCityById(citySel.value); });
+      dateInput.addEventListener('change', function () { updateAll(true); });
+
+      window.toggleCustomCoords = function () {
+        document.getElementById('gh-custom-row').classList.toggle('open');
+      };
+
+      window.applyCustomCoords = function () {
+        var nm = (document.getElementById('gh-custom-name').value || '自定义机位').trim();
+        var lat = parseFloat(document.getElementById('gh-custom-lat').value);
+        var lng = parseFloat(document.getElementById('gh-custom-lng').value);
+        var tzh = parseFloat(document.getElementById('gh-custom-tz').value);
+        if (isNaN(lat) || isNaN(lng) || lat < -89.9 || lat > 89.9 || lng < -180 || lng > 180) {
+          CleanTools.showToast('请输入合法的经纬度坐标');
+          return;
+        }
+        var offMin = isNaN(tzh) ? Math.round(lng / 15) * 60 : Math.round(tzh * 60);
+        currentSpot = {
+          name: nm,
+          sub: '自定义坐标 · UTC' + (offMin >= 0 ? '+' : '') + (offMin / 60) + ' · ' + lat.toFixed(3) + '°, ' + lng.toFixed(3) + '°',
+          lat: lat,
+          lng: lng,
+          tz: null,
+          customOffsetMin: offMin
+        };
+        document.querySelectorAll('#gh-quick-cities .gh-chip').forEach(function (ch) { ch.classList.remove('active'); });
+        updateAll(true);
+      };
+
+      window.useMyLocation = function () {
+        if (!navigator.geolocation) {
+          CleanTools.showToast('当前浏览器不支持地理定位');
+          return;
+        }
+        CleanTools.showToast('正在获取本地 GPS 坐标...');
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var lat = pos.coords.latitude;
+          var lng = pos.coords.longitude;
+          var offMin = -new Date().getTimezoneOffset();
+          document.getElementById('gh-custom-name').value = '我的当前位置';
+          document.getElementById('gh-custom-lat').value = lat.toFixed(4);
+          document.getElementById('gh-custom-lng').value = lng.toFixed(4);
+          document.getElementById('gh-custom-tz').value = (offMin / 60).toFixed(1);
+          currentSpot = {
+            name: '我的当前位置 (GPS)',
+            sub: '浏览器定位 · ' + lat.toFixed(4) + '°, ' + lng.toFixed(4) + '°',
+            lat: lat,
+            lng: lng,
+            tz: Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+            customOffsetMin: null
+          };
+          updateAll(true);
+        }, function () {
+          CleanTools.showToast('未获得定位权限，请在浏览器中允许定位或直接选择城市');
+        });
+      };
+
+      function loadSavedSpots() {
+        var box = document.getElementById('gh-saved-spots');
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('cleantools_solar_spots') || '[]'); } catch (_) {}
+        if (!list.length) { box.style.display = 'none'; return; }
+        box.style.display = 'flex';
+        box.innerHTML = '<span style="font-size:0.75rem;color:var(--text-muted);align-self:center;">我的机位：</span>';
+        list.forEach(function (sp, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'gh-chip';
+          b.textContent = '⭐ ' + sp.name;
+          b.onclick = function () {
+            currentSpot = sp;
+            updateAll(true);
+          };
+          var del = document.createElement('span');
+          del.textContent = ' ×';
+          del.style.color = '#dc2626';
+          del.onclick = function (ev) {
+            ev.stopPropagation();
+            list.splice(idx, 1);
+            localStorage.setItem('cleantools_solar_spots', JSON.stringify(list));
+            loadSavedSpots();
+          };
+          b.appendChild(del);
+          box.appendChild(b);
+        });
+      }
+
+      window.saveCurrentSpot = function () {
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem('cleantools_solar_spots') || '[]'); } catch (_) {}
+        if (list.length >= 10) list.pop();
+        list.unshift(Object.assign({}, currentSpot));
+        localStorage.setItem('cleantools_solar_spots', JSON.stringify(list));
+        loadSavedSpots();
+        CleanTools.showToast('已将该机位坐标收藏到当前浏览器！');
+      };
+
+      function renderMetrics() {
+        var ymd = parseYMD();
+        var off = getActiveOffsetMin(ymd.y, ymd.m, ymd.d);
+        dayEvents = S.getDaySolarEvents(ymd.y, ymd.m, ymd.d, currentSpot.lat, currentSpot.lng, off);
+
+        document.getElementById('gh-loc-title').textContent = currentSpot.name;
+        document.getElementById('gh-loc-sub').textContent = currentSpot.sub + ' · UTC' + (off >= 0 ? '+' : '') + (off / 60).toFixed(1).replace('.0', '');
+
+        document.getElementById('m-blue-am').textContent = dayEvents.blueMorning ? (S.formatMin(dayEvents.blueMorning.start) + ' – ' + S.formatMin(dayEvents.blueMorning.end)) : '无蓝调窗口';
+        document.getElementById('m-blue-am-sub').textContent = dayEvents.civilDawn !== null ? ('民用曙光 ' + S.formatMin(dayEvents.civilDawn)) : '极昼/极夜';
+        document.getElementById('m-gold-am').textContent = dayEvents.goldenMorning ? (S.formatMin(dayEvents.goldenMorning.start) + ' – ' + S.formatMin(dayEvents.goldenMorning.end)) : '无黄金窗口';
+
+        document.getElementById('m-sunrise').textContent = dayEvents.sunrise ? S.formatMin(dayEvents.sunrise.localMin) : (dayEvents.dayLengthMin === 1440 ? '极昼 (不落)' : '极夜 (不出)');
+        document.getElementById('m-sunrise-az').textContent = dayEvents.sunrise ? ('方位角 ' + Math.round(dayEvents.sunrise.azimuthDeg) + '° (' + azText(dayEvents.sunrise.azimuthDeg) + ')') : '—';
+
+        document.getElementById('m-noon').textContent = S.formatMin(dayEvents.noon.localMin);
+        document.getElementById('m-daylen').textContent = '最大仰角 ' + dayEvents.noon.elevationDeg.toFixed(1) + '° · 昼长 ' + S.formatDuration(dayEvents.dayLengthMin);
+
+        document.getElementById('m-sunset').textContent = dayEvents.sunset ? S.formatMin(dayEvents.sunset.localMin) : (dayEvents.dayLengthMin === 1440 ? '极昼' : '极夜');
+        document.getElementById('m-sunset-az').textContent = dayEvents.sunset ? ('方位角 ' + Math.round(dayEvents.sunset.azimuthDeg) + '° (' + azText(dayEvents.sunset.azimuthDeg) + ')') : '—';
+
+        document.getElementById('m-gold-pm').textContent = dayEvents.goldenEvening ? (S.formatMin(dayEvents.goldenEvening.start) + ' – ' + S.formatMin(dayEvents.goldenEvening.end)) : '—';
+        document.getElementById('m-blue-pm-sub').textContent = dayEvents.blueEvening ? ('蓝调 ' + S.formatMin(dayEvents.blueEvening.start) + ' – ' + S.formatMin(dayEvents.blueEvening.end)) : '无蓝调窗口';
+
+        renderRibbon(ymd, off);
+      }
+
+      function azText(deg) {
+        var dirs = ['正北', '东北', '正东', '东南', '正南', '西南', '正西', '西北'];
+        return dirs[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
+      }
+
+      function renderRibbon(ymd, off) {
+        var ribbon = document.getElementById('gh-ribbon');
+        var stops = [];
+        for (var m = 0; m <= 1440; m += 30) {
+          var pos = S.getSolarPosition(ymd.y, ymd.m, ymd.d, m - off, currentSpot.lat, currentSpot.lng);
+          var el = pos.elevationDeg;
+          var col = '#0f172a';
+          if (el >= 6) col = '#38bdf8';
+          else if (el >= -4) col = '#f59e0b';
+          else if (el >= -6) col = '#2563eb';
+          else if (el >= -12) col = '#1e293b';
+          stops.push(col + ' ' + ((m / 1440) * 100).toFixed(1) + '%');
+        }
+        ribbon.style.background = 'linear-gradient(90deg, ' + stops.join(', ') + ')';
+      }
+
+      function renderCompass() {
+        var ymd = parseYMD();
+        var off = getActiveOffsetMin(ymd.y, ymd.m, ymd.d);
+        var localMin = parseInt(timeSlider.value, 10) || 720;
+        var pos = S.getSolarPosition(ymd.y, ymd.m, ymd.d, localMin - off, currentSpot.lat, currentSpot.lng);
+        var needle = document.getElementById('gh-needle');
+        needle.style.left = ((localMin / 1439) * 100).toFixed(2) + '%';
+
+        var phase = '夜晚';
+        if (pos.elevationDeg >= 6) phase = '白昼日光';
+        else if (pos.elevationDeg >= -4) phase = '✨ 黄金时刻';
+        else if (pos.elevationDeg >= -6) phase = '🌌 蓝调时刻';
+        else if (pos.elevationDeg >= -12) phase = '航海暮光';
+
+        document.getElementById('gh-scrub-readout').textContent = S.formatMin(localMin) + ' · ' + phase;
+        document.getElementById('gh-compass-time').textContent = S.formatMin(localMin);
+
+        var dyn = document.getElementById('compass-dynamic');
+        var cx = 160, cy = 160, maxR = 128;
+
+        function azXY(azDeg, r) {
+          var rad = (azDeg - 90) * Math.PI / 180;
+          return { x: cx + Math.cos(rad) * r, y: cy + Math.sin(rad) * r };
+        }
+
+        var svgParts = [];
+        if (dayEvents && dayEvents.sunrise) {
+          var sr = azXY(dayEvents.sunrise.azimuthDeg, maxR);
+          svgParts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + sr.x.toFixed(1) + '" y2="' + sr.y.toFixed(1) + '" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>');
+          svgParts.push('<text x="' + sr.x.toFixed(1) + '" y="' + (sr.y - 6).toFixed(1) + '" font-size="11" font-weight="700" fill="#b45309" text-anchor="middle">日出 ' + Math.round(dayEvents.sunrise.azimuthDeg) + '°</text>');
+        }
+        if (dayEvents && dayEvents.sunset) {
+          var ss = azXY(dayEvents.sunset.azimuthDeg, maxR);
+          svgParts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + ss.x.toFixed(1) + '" y2="' + ss.y.toFixed(1) + '" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>');
+          svgParts.push('<text x="' + ss.x.toFixed(1) + '" y="' + (ss.y - 6).toFixed(1) + '" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">日落 ' + Math.round(dayEvents.sunset.azimuthDeg) + '°</text>');
+        }
+
+        // Sun dot & shadow line
+        var elevClamped = Math.max(0, Math.min(90, pos.elevationDeg));
+        var sunR = pos.elevationDeg >= 0 ? Math.max(12, maxR * (1 - elevClamped / 95)) : maxR;
+        var sp = azXY(pos.azimuthDeg, sunR);
+        var shadowAz = (pos.azimuthDeg + 180) % 360;
+        var sh = azXY(shadowAz, 86);
+
+        if (pos.elevationDeg > -6) {
+          svgParts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + sh.x.toFixed(1) + '" y2="' + sh.y.toFixed(1) + '" stroke="#64748b" stroke-width="2" stroke-dasharray="2 3"/>');
+          svgParts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + sp.x.toFixed(1) + '" y2="' + sp.y.toFixed(1) + '" stroke="' + (pos.elevationDeg >= 0 ? '#eab308' : '#3b82f6') + '" stroke-width="3.5"/>');
+          svgParts.push('<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="10" fill="' + (pos.elevationDeg >= 0 ? '#facc15' : '#60a5fa') + '" stroke="#ffffff" stroke-width="2.5"/>');
+        }
+        dyn.innerHTML = svgParts.join('');
+
+        var tip = pos.elevationDeg >= 6 ? '光线偏高偏硬，适合扫街、森林丁达尔或使用偏振镜。'
+          : (pos.elevationDeg >= -4 ? '黄金拍摄期！逆光可拍剪影与发丝光，顺光可拍暖金建筑/山峰（如日照金山）。'
+            : (pos.elevationDeg >= -6 ? '蓝调时刻！适合开启三脚架拍冷暖反差城市夜景。' : '天文夜晚，若远离光污染且晴朗可拍星空/银河。'));
+
+        document.getElementById('gh-compass-readout').innerHTML =
+          '<div><strong>太阳方位角：</strong>' + pos.azimuthDeg.toFixed(1) + '° (' + azText(pos.azimuthDeg) + ') · <strong>高度角：</strong>' + pos.elevationDeg.toFixed(1) + '°</div>' +
+          '<div style="margin-top:4px;"><strong>物体影子朝向：</strong>' + shadowAz.toFixed(0) + '° (' + azText(shadowAz) + ')</div>' +
+          '<div style="margin-top:6px; color:var(--text-muted); font-size:0.78rem;">💡 ' + tip + '</div>';
+      }
+
+      timeSlider.addEventListener('input', renderCompass);
+
+      window.jumpTo = function (which) {
+        if (!dayEvents) return;
+        var m = 720;
+        if (which === 'now') {
+          var now = new Date();
+          var ymd = parseYMD();
+          var off = getActiveOffsetMin(ymd.y, ymd.m, ymd.d);
+          var utcM = now.getUTCHours() * 60 + now.getUTCMinutes();
+          m = ((utcM + off) % 1440 + 1440) % 1440;
+        } else if (which === 'sunrise' && dayEvents.sunrise) m = Math.round(dayEvents.sunrise.localMin);
+        else if (which === 'noon') m = Math.round(dayEvents.noon.localMin);
+        else if (which === 'goldpm' && dayEvents.goldenEvening) m = Math.round(dayEvents.goldenEvening.start);
+        else if (which === 'sunset' && dayEvents.sunset) m = Math.round(dayEvents.sunset.localMin);
+        timeSlider.value = Math.max(0, Math.min(1439, m));
+        renderCompass();
+      };
+
+      function scoreSkyWindow(low, mid, high, visKm, rainProb) {
+        var score = 55;
+        if (rainProb > 50) score -= 35;
+        else if (rainProb > 20) score -= 12;
+
+        // Low clouds block horizon sunlight; mid+high clouds catch red sunset glow
+        if (low > 65) score -= 38;
+        else if (low > 35) score -= 15;
+        else if (low <= 20) score += 12;
+
+        var upper = Math.max(mid, high);
+        if (upper >= 25 && upper <= 72 && low <= 30) score += 28; // Peak afterglow / 火烧云 window
+        else if (upper < 10 && low < 15) score += 12; // Crisp clear sky
+
+        if (visKm >= 15) score += 8;
+        else if (visKm < 5) score -= 22;
+
+        return Math.max(5, Math.min(98, Math.round(score)));
+      }
+
+      async function fetchWeatherAndScore() {
+        var amBadge = document.getElementById('wx-am-badge');
+        var pmBadge = document.getElementById('wx-pm-badge');
+        var amDesc = document.getElementById('wx-am-desc');
+        var pmDesc = document.getElementById('wx-pm-desc');
+
+        var ymd = parseYMD();
+        var targetDateStr = dateInput.value;
+        var cacheKey = currentSpot.lat.toFixed(2) + ',' + currentSpot.lng.toFixed(2);
+
+        try {
+          var data = wxCache[cacheKey];
+          if (!data) {
+            var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + currentSpot.lat.toFixed(4) +
+              '&longitude=' + currentSpot.lng.toFixed(4) +
+              '&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,precipitation_probability&timezone=auto&forecast_days=14';
+            var resp = await fetch(url);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            data = await resp.json();
+            wxCache[cacheKey] = data;
+          }
+
+          var times = data.hourly && data.hourly.time ? data.hourly.time : [];
+          function evalHour(localMin, badgeEl, descEl) {
+            if (localMin === null || localMin === undefined) {
+              badgeEl.className = 'gh-score-badge gh-score-low';
+              badgeEl.textContent = '无窗口';
+              descEl.textContent = '该日无常规日出或日落窗口。';
+              return;
+            }
+            var hh = String(Math.max(0, Math.min(23, Math.round(localMin / 60)))).padStart(2, '0');
+            var key = targetDateStr + 'T' + hh + ':00';
+            var idx = times.indexOf(key);
+            if (idx === -1) {
+              badgeEl.className = 'gh-score-badge gh-score-low';
+              badgeEl.textContent = '超出 14 天预报';
+              descEl.textContent = 'Open-Meteo 仅提供未来 14 天及近期实况云量，天文时刻依然 100% 精准。';
+              return;
+            }
+            var low = data.hourly.cloud_cover_low[idx] || 0;
+            var mid = data.hourly.cloud_cover_mid[idx] || 0;
+            var high = data.hourly.cloud_cover_high[idx] || 0;
+            var visKm = ((data.hourly.visibility[idx] || 15000) / 1000);
+            var rain = data.hourly.precipitation_probability ? (data.hourly.precipitation_probability[idx] || 0) : 0;
+
+            var sc = scoreSkyWindow(low, mid, high, visKm, rain);
+            badgeEl.textContent = sc + ' 分 · ' + (sc >= 75 ? '🔥 极佳火烧云' : (sc >= 55 ? '🌤️ 适合拍摄' : '☁️ 云厚偏阴'));
+            badgeEl.className = 'gh-score-badge ' + (sc >= 75 ? 'gh-score-high' : (sc >= 55 ? 'gh-score-mid' : 'gh-score-low'));
+            descEl.innerHTML = '低云 <b>' + low + '%</b> · 中云 <b>' + mid + '%</b> · 高云 <b>' + high + '%</b><br>能见度 <b>' + visKm.toFixed(1) + ' km</b> · 降雨概率 <b>' + rain + '%</b>';
+          }
+
+          evalHour(dayEvents.sunrise ? dayEvents.sunrise.localMin : null, amBadge, amDesc);
+          evalHour(dayEvents.sunset ? dayEvents.sunset.localMin : null, pmBadge, pmDesc);
+        } catch (err) {
+          amBadge.className = 'gh-score-badge gh-score-low';
+          pmBadge.className = 'gh-score-badge gh-score-low';
+          amBadge.textContent = '离线天文模式';
+          pmBadge.textContent = '离线天文模式';
+          amDesc.textContent = '无法连接实时云量接口（不影响纯本地太阳时刻计算）。';
+          pmDesc.textContent = '无法连接实时云量接口（不影响纯本地太阳时刻计算）。';
+        }
+      }
+
+      function renderMonthlyCalendar() {
+        var ymd = parseYMD();
+        var daysInMonth = new Date(ymd.y, ymd.m, 0).getDate();
+        document.getElementById('gh-cal-title').textContent = ymd.y + ' 年 ' + ymd.m + ' 月每日黄金时刻计划表 · ' + currentSpot.name;
+        var tbody = document.getElementById('gh-cal-body');
+        tbody.innerHTML = '';
+
+        var weekNames = ['日', '一', '二', '三', '四', '五', '六'];
+        for (var d = 1; d <= daysInMonth; d++) {
+          var off = getActiveOffsetMin(ymd.y, ymd.m, d);
+          var ev = S.getDaySolarEvents(ymd.y, ymd.m, d, currentSpot.lat, currentSpot.lng, off);
+          var dow = new Date(ymd.y, ymd.m - 1, d).getDay();
+          var isWeekend = dow === 0 || dow === 6;
+          var tr = document.createElement('tr');
+          if (d === ymd.d) tr.className = 'is-today';
+          else if (isWeekend) tr.className = 'is-weekend';
+          tr.style.cursor = 'pointer';
+          (function (dayNum) {
+            tr.onclick = function () {
+              dateInput.value = ymd.y + '-' + String(ymd.m).padStart(2, '0') + '-' + String(dayNum).padStart(2, '0');
+              updateAll(false);
+            };
+          })(d);
+
+          tr.innerHTML = '<td>' + (isWeekend ? '★ ' : '') + ymd.m + '/' + d + ' (周' + weekNames[dow] + ')</td>' +
+            '<td>' + (ev.blueMorning ? S.formatMin(ev.blueMorning.start) + '–' + S.formatMin(ev.blueMorning.end) : '—') + '</td>' +
+            '<td>' + (ev.goldenMorning ? S.formatMin(ev.goldenMorning.start) + '–' + S.formatMin(ev.goldenMorning.end) : '—') + '</td>' +
+            '<td>' + (ev.sunrise ? S.formatMin(ev.sunrise.localMin) + ' (' + Math.round(ev.sunrise.azimuthDeg) + '°)' : '极昼/夜') + '</td>' +
+            '<td>' + ev.noon.elevationDeg.toFixed(1) + '°</td>' +
+            '<td>' + (ev.sunset ? S.formatMin(ev.sunset.localMin) + ' (' + Math.round(ev.sunset.azimuthDeg) + '°)' : '极昼/夜') + '</td>' +
+            '<td>' + (ev.goldenEvening ? S.formatMin(ev.goldenEvening.start) + '–' + S.formatMin(ev.goldenEvening.end) : '—') + '</td>' +
+            '<td>' + (ev.blueEvening ? S.formatMin(ev.blueEvening.start) + '–' + S.formatMin(ev.blueEvening.end) : '—') + '</td>' +
+            '<td>' + S.formatDuration(ev.dayLengthMin) + '</td>';
+          tbody.appendChild(tr);
+        }
+      }
+
+      window.exportIcs = function (which) {
+        if (!dayEvents) return;
+        var win = which === 'morning' ? dayEvents.goldenMorning : dayEvents.goldenEvening;
+        if (!win) { CleanTools.showToast('所选日期没有该黄金时刻窗口'); return; }
+        var ymd = parseYMD();
+        var off = getActiveOffsetMin(ymd.y, ymd.m, ymd.d);
+        var title = (which === 'morning' ? '🌅 晨间黄金时刻拍摄 - ' : '🌇 晚间黄金时刻拍摄 - ') + currentSpot.name;
+        var desc = '黄金时刻：' + S.formatMin(win.start) + ' ~ ' + S.formatMin(win.end) +
+          '\\n由不烧心摄影光线工具 (tools.ucncn.cn/golden-hour) 生成';
+        var ics = S.createIcsContent(title, desc, currentSpot.name, ymd.y, ymd.m, ymd.d, win.start, win.end, off);
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+        a.download = 'golden-hour-' + dateInput.value + '-' + which + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        CleanTools.showToast('已导出提前 15 分钟响铃的 .ics 日历文件');
+      };
+
+      function updateAll(fetchWx) {
+        renderMetrics();
+        renderCompass();
+        renderMonthlyCalendar();
+        if (fetchWx) fetchWeatherAndScore();
+      }
+
+      loadSavedSpots();
+      var params = new URLSearchParams(window.location.search);
+      var initCity = params.get('city');
+      selectCityById(S.CITIES.some(function (x) { return x.id === initCity; }) ? initCity : 'beijing');
+      jumpTo('now');
+    })();
+  </script>
+</body>
+</html>
