@@ -648,6 +648,7 @@
 
   
   <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/tiny-zip.js"></script>
 
   
   <script>
@@ -901,14 +902,27 @@
         document.body.removeChild(a);
       };
 
-      window.downloadAll = function () {
+      window.downloadAll = async function () {
         if (processedList.length === 0) return;
-        processedList.forEach((item, index) => {
-          setTimeout(() => {
-            downloadSingle(item.id);
-          }, index * 250);
-        });
-        CleanTools.showToast(`Downloading ${processedList.length} images...`);
+        const btn = document.getElementById('download-all-btn');
+        if (btn) btn.disabled = true;
+        try {
+          const entries = processedList.map(item => ({ name: item.outName, blob: item.blob }));
+          const zipBlob = await window.TinyZip.createZipBlob(entries);
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `compressed-images-${Date.now()}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          CleanTools.showToast(`Downloaded ${processedList.length} images as ZIP`);
+        } catch (err) {
+          CleanTools.showToast('ZIP packaging failed: ' + err.message);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       };
 
       window.removeItem = function (id) {

@@ -180,6 +180,44 @@
       gap: 12px;
     }
 
+    .keyword-panel {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-light);
+    }
+    .keyword-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .keyword-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-regular);
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+    .keyword-tag b {
+      color: var(--primary);
+      font-size: 0.76rem;
+    }
+
     /* 底部 SEO 文章 */
     .guide-article {
       background: var(--bg-surface);
@@ -377,6 +415,10 @@
       <div class="counter-actions">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="chip-btn" onclick="loadSampleText()">载入示例文本</button>
+          <button type="button" class="chip-btn" onclick="transformCase('upper')">ABC 全大写</button>
+          <button type="button" class="chip-btn" onclick="transformCase('lower')">abc 全小写</button>
+          <button type="button" class="chip-btn" onclick="transformCase('title')">Abc 词首大写</button>
+          <button type="button" class="chip-btn" onclick="transformCase('trim')">去除空行与多余空格</button>
           <button type="button" class="chip-btn" style="color: var(--color-danger);" onclick="clearText()">清空输入</button>
         </div>
 
@@ -387,6 +429,17 @@
           </svg>
           <span>复制当前文本</span>
         </button>
+      </div>
+
+      <!-- 高频词统计面板 -->
+      <div class="keyword-panel" id="keyword-panel">
+        <div class="keyword-panel-head">
+          <span>🔍 高频关键词密度分析 (Top 10)</span>
+          <span style="font-size:0.75rem; font-weight:500; color:var(--text-muted);">自动过滤常见虚词，辅助 SEO 与查重自检</span>
+        </div>
+        <div class="keyword-chips" id="keyword-chips">
+          <span style="font-size:0.8rem; color:var(--text-muted);">输入文本后自动分析词频</span>
+        </div>
       </div>
     </section>
 
@@ -482,6 +535,8 @@
           timeFast.textContent = '约 0 秒';
           timeSlow.textContent = '约 0 秒';
           textStructure.textContent = '0 段落 · 0 标点';
+          const kc = document.getElementById('keyword-chips');
+          if (kc) kc.innerHTML = '<span style="font-size:0.8rem; color:var(--text-muted);">输入文本后自动分析词频</span>';
           return;
         }
 
@@ -521,7 +576,50 @@
         timeNormal.textContent = formatDuration(secNormal);
         timeFast.textContent = formatDuration(secFast);
         timeSlow.textContent = formatDuration(secSlow);
+        renderKeywords(text);
       }
+
+      const STOP_ZH = new Set(['我们','你们','他们','自己','可以','这个','那个','因为','所以','如果','虽然','但是','已经','还是','没有','不是','什么','怎么','一个','这样','那样','而且','以及','关于','通过','进行','今天','大家']);
+      const STOP_EN = new Set(['the','and','for','that','this','with','you','are','from','your','have','not','was','but','they','all','can','our','will','one','about','into','over','than','just','very','more']);
+
+      function renderKeywords(text) {
+        const box = document.getElementById('keyword-chips');
+        if (!box) return;
+        const freq = new Map();
+        const zhRuns = text.match(/[\u4e00-\u9fa5]{2,}/g) || [];
+        zhRuns.forEach(run => {
+          if (run.length <= 4) {
+            if (!STOP_ZH.has(run)) freq.set(run, (freq.get(run) || 0) + 1);
+          } else {
+            for (let i = 0; i <= run.length - 2; i++) {
+              const bg = run.slice(i, i + 2);
+              if (!STOP_ZH.has(bg)) freq.set(bg, (freq.get(bg) || 0) + 1);
+            }
+          }
+        });
+        const enWords = text.toLowerCase().match(/[a-z]{3,}/g) || [];
+        enWords.forEach(w => {
+          if (!STOP_EN.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
+        });
+        const top = Array.from(freq.entries()).filter(e => e[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        if (top.length === 0) {
+          box.innerHTML = '<span style="font-size:0.8rem; color:var(--text-muted);">暂无明显高频词（可继续输入更多正文）</span>';
+          return;
+        }
+        box.innerHTML = top.map(([word, count]) => `<span class="keyword-tag"><span>${CleanTools.escapeHTML(word)}</span><b>×${count}</b></span>`).join('');
+      }
+
+      window.transformCase = function (mode) {
+        let v = textInput.value;
+        if (!v) return;
+        if (mode === 'upper') v = v.toUpperCase();
+        else if (mode === 'lower') v = v.toLowerCase();
+        else if (mode === 'title') v = v.toLowerCase().replace(/\b[a-z]/g, ch => ch.toUpperCase());
+        else if (mode === 'trim') v = v.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+        textInput.value = v;
+        compute();
+        CleanTools.showToast('已完成文本格式转换');
+      };
 
       textInput.addEventListener('input', compute);
 

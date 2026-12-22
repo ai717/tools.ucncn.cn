@@ -309,6 +309,106 @@
       color: var(--primary);
     }
 
+    .qr-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .qr-mode-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt);
+      color: var(--text-regular);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .qr-mode-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .qr-mode-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .qr-builder-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+      display: none;
+    }
+    .qr-builder-box.active {
+      display: block;
+    }
+    .qr-builder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .qr-builder-grid { grid-template-columns: 1fr; }
+    }
+    .qr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: var(--text-regular);
+      font-weight: 600;
+    }
+    .qr-field.full {
+      grid-column: 1 / -1;
+    }
+    .qr-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+    .qr-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .qr-scan-drop {
+      border: 2px dashed var(--border-regular);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+    .qr-scan-drop:hover, .qr-scan-drop.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .qr-scan-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+    .qr-scan-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      word-break: break-all;
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
     
     .guide-article {
       background: var(--bg-surface);
@@ -445,18 +545,76 @@
       
       <div class="form-section">
         <div class="form-group">
-          <label for="qr-text" class="form-label">
-            <span>QR Code Content (URL or Text)</span>
-            <span class="form-hint">Instant encoding · Supports URLs, text &amp; UTF-8</span>
+          <div class="form-label">
+            <span>Payload Mode &amp; Builder</span>
+            <span class="form-hint">Instant encoding · URL / Wi-Fi / vCard / Scanner</span>
+          </div>
+          <div class="qr-mode-tabs" role="tablist">
+            <button type="button" class="qr-mode-tab active" data-qr-mode="text" onclick="switchQrMode('text')">📝 URL / Text</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="wifi" onclick="switchQrMode('wifi')">📶 Wi-Fi Card</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="vcard" onclick="switchQrMode('vcard')">👤 vCard Contact</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="scan" onclick="switchQrMode('scan')">📷 Scan QR Image</button>
+          </div>
+
+          <div id="builder-wifi" class="qr-builder-box">
+            <div class="qr-builder-grid">
+              <label class="qr-field"><span>Network Name (SSID)</span><input type="text" id="wifi-ssid" class="qr-input" placeholder="e.g. Home_5G" value="MyHomeWiFi"></label>
+              <label class="qr-field"><span>Password</span><input type="text" id="wifi-pass" class="qr-input" placeholder="Leave empty if open" value="12345678"></label>
+              <label class="qr-field"><span>Security</span>
+                <select id="wifi-enc" class="qr-input">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (Open Network)</option>
+                </select>
+              </label>
+              <label class="qr-field" style="justify-content: flex-end;">
+                <span style="display:flex; align-items:center; gap:6px; padding:8px 0; cursor:pointer;">
+                  <input type="checkbox" id="wifi-hidden"> Hidden SSID
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="builder-vcard" class="qr-builder-box">
+            <div class="qr-builder-grid">
+              <label class="qr-field"><span>Full Name</span><input type="text" id="vc-name" class="qr-input" placeholder="e.g. Jane Doe" value="Jane Doe"></label>
+              <label class="qr-field"><span>Company / Role</span><input type="text" id="vc-org" class="qr-input" placeholder="e.g. NoHeartburn Tools" value="NoHeartburn Tools"></label>
+              <label class="qr-field"><span>Phone Number</span><input type="text" id="vc-tel" class="qr-input" placeholder="+1 555-0100" value="+1 555-0100"></label>
+              <label class="qr-field"><span>Email</span><input type="email" id="vc-email" class="qr-input" placeholder="hello@example.com" value="hi@ucncn.cn"></label>
+              <label class="qr-field full"><span>Website URL</span><input type="url" id="vc-url" class="qr-input" placeholder="https://tools.ucncn.cn/en/" value="https://tools.ucncn.cn/en/"></label>
+            </div>
+          </div>
+
+          <div id="builder-scan" class="qr-builder-box">
+            <div class="qr-scan-drop" id="qr-scan-drop">
+              <div style="font-size:1.5rem; margin-bottom:4px;">📷</div>
+              <div style="font-size:0.88rem; font-weight:700; color:var(--text-main);">Click or drop a QR code image here</div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">Decoded 100% locally in your browser</div>
+              <input type="file" id="qr-scan-input" accept="image/*" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;">
+            </div>
+            <div id="qr-scan-result" class="qr-scan-result">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:4px;">✅ Decoded Content:</div>
+              <div id="qr-scan-text" class="qr-scan-text"></div>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" onclick="copyScannedText()">📋 Copy Result</button>
+                <button type="button" class="preset-chip" onclick="applyScannedToGen()">➡️ Load into Generator</button>
+                <a id="qr-scan-open" class="preset-chip" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">🔗 Open Link</a>
+              </div>
+            </div>
+          </div>
+
+          <label for="qr-text" class="form-label" style="margin-top:4px;">
+            <span>Encoded Payload (URL or Text)</span>
+            <span class="form-hint">Live UTF-8 QR output</span>
           </label>
-          <textarea id="qr-text" class="text-input" placeholder="Enter URL e.g. https://... or text to encode..."
-          
+          <textarea id="qr-text" class="text-input" placeholder="Enter URL e.g. https://tools.ucncn.cn/en/ or text to encode..." spellcheck="false">https://tools.ucncn.cn/en/</textarea>
           
           <div class="preset-chips">
             <span style="font-size: 0.775rem; color: var(--text-muted); align-self: center;">Presets: </span>
-            <button type="button" class="preset-chip" onclick="setText('https:
-            <button type="button" class="preset-chip" onclick="setText('https:
-            <button type="button" class="preset-chip" onclick="setText('WIFI:S:MyHomeWiFi;T:WPA;P:12345678;;')">WiFi Card</button>
+            <button type="button" class="preset-chip" onclick="setText('https://tools.ucncn.cn/en/')">Tool Hub</button>
+            <button type="button" class="preset-chip" onclick="setText('https://ucncn.cn/')">Blog</button>
+            <button type="button" class="preset-chip" onclick="switchQrMode('wifi')">WiFi Card</button>
+            <button type="button" class="preset-chip" onclick="switchQrMode('vcard')">vCard Contact</button>
             <button type="button" class="preset-chip" onclick="setText('Welcome to NoHeartburn Tools - Free & Private Online Utilities!')">Sample Text</button>
           </div>
         </div>
@@ -647,6 +805,7 @@
   <script src="../assets/js/common.js"></script>
   
   <script src="../assets/js/qrcode.min.js"></script>
+  <script src="../assets/js/jsQR.min.js"></script>
 
   
   <script>
@@ -814,6 +973,135 @@
       };
 
       
+      function escWifi(v) {
+        return String(v || '').replace(/([\\;,:"])/g, '\\$1');
+      }
+      function updateWifiPayload() {
+        const ssid = escWifi(document.getElementById('wifi-ssid').value);
+        const enc = document.getElementById('wifi-enc').value;
+        const pass = enc === 'nopass' ? '' : escWifi(document.getElementById('wifi-pass').value);
+        const hidden = document.getElementById('wifi-hidden').checked ? 'H:true;' : '';
+        qrText.value = `WIFI:T:${enc};S:${ssid};P:${pass};${hidden};`;
+        renderQRCode();
+      }
+      function updateVcardPayload() {
+        const name = (document.getElementById('vc-name').value || '').trim();
+        const org = (document.getElementById('vc-org').value || '').trim();
+        const tel = (document.getElementById('vc-tel').value || '').trim();
+        const email = (document.getElementById('vc-email').value || '').trim();
+        const url = (document.getElementById('vc-url').value || '').trim();
+        const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+        if (name) { lines.push(`N:${name};;;;`, `FN:${name}`); }
+        if (org) lines.push(`ORG:${org}`);
+        if (tel) lines.push(`TEL;TYPE=CELL:${tel}`);
+        if (email) lines.push(`EMAIL:${email}`);
+        if (url) lines.push(`URL:${url}`);
+        lines.push('END:VCARD');
+        qrText.value = lines.join('\n');
+        renderQRCode();
+      }
+
+      window.switchQrMode = function (mode) {
+        document.querySelectorAll('.qr-mode-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.qrMode === mode);
+        });
+        document.getElementById('builder-wifi').classList.toggle('active', mode === 'wifi');
+        document.getElementById('builder-vcard').classList.toggle('active', mode === 'vcard');
+        document.getElementById('builder-scan').classList.toggle('active', mode === 'scan');
+        if (mode === 'wifi') updateWifiPayload();
+        else if (mode === 'vcard') updateVcardPayload();
+      };
+
+      ['wifi-ssid', 'wifi-pass', 'wifi-enc', 'wifi-hidden'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', updateWifiPayload);
+      });
+      ['vc-name', 'vc-org', 'vc-tel', 'vc-email', 'vc-url'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateVcardPayload);
+      });
+
+      const scanDrop = document.getElementById('qr-scan-drop');
+      const scanInput = document.getElementById('qr-scan-input');
+      const scanResultBox = document.getElementById('qr-scan-result');
+      const scanTextEl = document.getElementById('qr-scan-text');
+      const scanOpenEl = document.getElementById('qr-scan-open');
+      let lastScanned = '';
+
+      async function decodeQrFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          CleanTools.showToast('Please choose an image file containing a QR code');
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = async () => {
+          try {
+            let decoded = '';
+            if ('BarcodeDetector' in window) {
+              try {
+                const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+                const codes = await det.detect(img);
+                if (codes && codes.length > 0 && codes[0].rawValue) decoded = codes[0].rawValue;
+              } catch (_) {}
+            }
+            if (!decoded && typeof window.jsQR === 'function') {
+              const c = document.createElement('canvas');
+              const maxSide = 1400;
+              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              const imgData = ctx.getImageData(0, 0, c.width, c.height);
+              const hit = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+              if (hit && hit.data) decoded = hit.data;
+            }
+            if (decoded) {
+              lastScanned = decoded;
+              scanTextEl.textContent = decoded;
+              scanResultBox.style.display = 'block';
+              if (/^https?:\/\//i.test(decoded.trim())) {
+                scanOpenEl.href = decoded.trim();
+                scanOpenEl.style.display = 'inline-block';
+              } else {
+                scanOpenEl.style.display = 'none';
+              }
+              CleanTools.showToast('QR code decoded successfully');
+            } else {
+              scanResultBox.style.display = 'none';
+              CleanTools.showToast('No QR code detected. Try a sharper or cropped image.');
+            }
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        };
+        img.src = url;
+      }
+
+      if (scanDrop && scanInput) {
+        scanDrop.addEventListener('dragover', e => { e.preventDefault(); scanDrop.classList.add('dragover'); });
+        scanDrop.addEventListener('dragleave', () => scanDrop.classList.remove('dragover'));
+        scanDrop.addEventListener('drop', e => {
+          e.preventDefault();
+          scanDrop.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) decodeQrFile(e.dataTransfer.files[0]);
+        });
+        scanInput.addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) decodeQrFile(e.target.files[0]);
+        });
+      }
+
+      window.copyScannedText = function () {
+        if (!lastScanned) return;
+        CleanTools.copyText(lastScanned, 'Decoded content copied');
+      };
+      window.applyScannedToGen = function () {
+        if (!lastScanned) return;
+        switchQrMode('text');
+        setText(lastScanned);
+      };
+
       renderQRCode();
     })();
   </script>

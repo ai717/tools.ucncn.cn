@@ -175,6 +175,44 @@
       gap: 12px;
     }
 
+    .keyword-panel {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-light);
+    }
+    .keyword-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .keyword-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-regular);
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+    .keyword-tag b {
+      color: var(--primary);
+      font-size: 0.76rem;
+    }
+
     
     .guide-article {
       background: var(--bg-surface);
@@ -361,6 +399,10 @@
       <div class="counter-actions">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="chip-btn" onclick="loadSampleText()">Load Sample Speech</button>
+          <button type="button" class="chip-btn" onclick="transformCase('upper')">UPPERCASE</button>
+          <button type="button" class="chip-btn" onclick="transformCase('lower')">lowercase</button>
+          <button type="button" class="chip-btn" onclick="transformCase('title')">Title Case</button>
+          <button type="button" class="chip-btn" onclick="transformCase('trim')">Remove Empty Lines</button>
           <button type="button" class="chip-btn" style="color: var(--color-danger);" onclick="clearText()">Clear Input</button>
         </div>
 
@@ -371,6 +413,16 @@
           </svg>
           <span>Copy Analyzed Text</span>
         </button>
+      </div>
+
+      <div class="keyword-panel" id="keyword-panel">
+        <div class="keyword-panel-head">
+          <span>🔍 Top Keyword Density (Top 10)</span>
+          <span style="font-size:0.75rem; font-weight:500; color:var(--text-muted);">Common stopwords filtered for SEO &amp; repetition check</span>
+        </div>
+        <div class="keyword-chips" id="keyword-chips">
+          <span style="font-size:0.8rem; color:var(--text-muted);">Type or paste text to inspect keyword frequency</span>
+        </div>
       </div>
     </section>
 
@@ -484,6 +536,8 @@
           timeFast.textContent = 'about 0s';
           timeSlow.textContent = 'about 0s';
           textStructure.textContent = '0 paragraphs · 0 punctuation marks';
+          const kc = document.getElementById('keyword-chips');
+          if (kc) kc.innerHTML = '<span style="font-size:0.8rem; color:var(--text-muted);">Type or paste text to inspect keyword frequency</span>';
           return;
         }
 
@@ -514,16 +568,51 @@
         textStructure.textContent = `${paragraphs} paragraphs · ${punctCount} punctuation marks`;
 
         
-        const readingUnits = chineseCount + wordCount;
+        const readingUnits = wordCount + chineseCount * 0.5;
 
-        const secNormal = Math.round((readingUnits / 260) * 60);
-        const secFast = Math.round((readingUnits / 340) * 60);
-        const secSlow = Math.round((readingUnits / 190) * 60);
+        const secNormal = Math.round((readingUnits / 140) * 60);
+        const secFast = Math.round((readingUnits / 220) * 60);
+        const secSlow = Math.round((readingUnits / 100) * 60);
 
         timeNormal.textContent = formatDuration(secNormal);
         timeFast.textContent = formatDuration(secFast);
         timeSlow.textContent = formatDuration(secSlow);
+        renderKeywords(text);
       }
+
+      const STOP_EN = new Set(['the','and','for','that','this','with','you','are','from','your','have','not','was','but','they','all','can','our','will','one','about','into','over','than','just','very','more','also','when','which','their','there','what','were','been','would','could','should','other']);
+
+      function renderKeywords(text) {
+        const box = document.getElementById('keyword-chips');
+        if (!box) return;
+        const freq = new Map();
+        const enWords = text.toLowerCase().match(/[a-z]{3,}/g) || [];
+        enWords.forEach(w => {
+          if (!STOP_EN.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
+        });
+        const top = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        if (top.length === 0) {
+          box.innerHTML = '<span style="font-size:0.8rem; color:var(--text-muted);">No recurring keywords yet</span>';
+          return;
+        }
+        const total = enWords.length || 1;
+        box.innerHTML = top.map(([word, count]) => {
+          const pct = ((count / total) * 100).toFixed(1);
+          return `<span class="keyword-tag"><span>${CleanTools.escapeHTML(word)}</span><b>×${count} (${pct}%)</b></span>`;
+        }).join('');
+      }
+
+      window.transformCase = function (mode) {
+        let v = textInput.value;
+        if (!v) return;
+        if (mode === 'upper') v = v.toUpperCase();
+        else if (mode === 'lower') v = v.toLowerCase();
+        else if (mode === 'title') v = v.toLowerCase().replace(/\b[a-z]/g, ch => ch.toUpperCase());
+        else if (mode === 'trim') v = v.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+        textInput.value = v;
+        compute();
+        CleanTools.showToast('Text transformed');
+      };
 
       textInput.addEventListener('input', compute);
 
@@ -540,7 +629,7 @@
       };
 
       window.loadSampleText = function () {
-        textInput.value = Ladies and gentlemen, esteemed colleagues:
+        textInput.value = `Ladies and gentlemen, esteemed colleagues:
 
 Thank you for joining today. I am thrilled to share our perspective regarding minimalist software design and user trust.
 
@@ -548,7 +637,7 @@ Over the past decade, the web tool ecosystem expanded exponentially, yet user fr
 
 We firmly believe that everyday digital tools should be straightforward, fast, and respectful: zero required logins, genuinely free access, and 100% client-side privacy where your data never leaves your device.
 
-Thank you for your time and support!;
+Thank you for your time and support!`;
         compute();
         CleanTools.showToast('Loaded sample 3-minute speech');
       };

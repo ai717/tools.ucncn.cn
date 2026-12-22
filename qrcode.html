@@ -314,6 +314,107 @@
       color: var(--primary);
     }
 
+    /* 模式切换卡与结构化生成器 */
+    .qr-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .qr-mode-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface-alt);
+      color: var(--text-regular);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .qr-mode-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .qr-mode-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .qr-builder-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+      display: none;
+    }
+    .qr-builder-box.active {
+      display: block;
+    }
+    .qr-builder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .qr-builder-grid { grid-template-columns: 1fr; }
+    }
+    .qr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: var(--text-regular);
+      font-weight: 600;
+    }
+    .qr-field.full {
+      grid-column: 1 / -1;
+    }
+    .qr-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-regular);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+    .qr-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .qr-scan-drop {
+      border: 2px dashed var(--border-regular);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+    .qr-scan-drop:hover, .qr-scan-drop.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .qr-scan-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+    .qr-scan-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      word-break: break-all;
+      white-space: pre-wrap;
+      margin-bottom: 8px;
+    }
+
     /* 底部 SEO 文章 */
     .guide-article {
       background: var(--bg-surface);
@@ -469,9 +570,67 @@
       <!-- 左侧配置区 -->
       <div class="form-section">
         <div class="form-group">
-          <label for="qr-text" class="form-label">
-            <span>输入二维码内容（网址或文本）</span>
-            <span class="form-hint">即输即转 · 支持多行文本与 UTF-8 中文</span>
+          <div class="form-label">
+            <span>内容模式与快捷生成</span>
+            <span class="form-hint">即输即转 · 支持网址 / Wi-Fi / 电子名片 / 扫码识别</span>
+          </div>
+          <div class="qr-mode-tabs" role="tablist">
+            <button type="button" class="qr-mode-tab active" data-qr-mode="text" onclick="switchQrMode('text')">📝 网址 / 文本</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="wifi" onclick="switchQrMode('wifi')">📶 Wi-Fi 连接卡</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="vcard" onclick="switchQrMode('vcard')">👤 vCard 电子名片</button>
+            <button type="button" class="qr-mode-tab" data-qr-mode="scan" onclick="switchQrMode('scan')">📷 图片扫码识别</button>
+          </div>
+
+          <div id="builder-wifi" class="qr-builder-box">
+            <div class="qr-builder-grid">
+              <label class="qr-field"><span>Wi-Fi 名称 (SSID)</span><input type="text" id="wifi-ssid" class="qr-input" placeholder="例如：Home_5G" value="MyHomeWiFi"></label>
+              <label class="qr-field"><span>Wi-Fi 密码</span><input type="text" id="wifi-pass" class="qr-input" placeholder="无密码可留空" value="12345678"></label>
+              <label class="qr-field"><span>加密方式</span>
+                <select id="wifi-enc" class="qr-input">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">无密码 (开放网络)</option>
+                </select>
+              </label>
+              <label class="qr-field" style="justify-content: flex-end;">
+                <span style="display:flex; align-items:center; gap:6px; padding:8px 0; cursor:pointer;">
+                  <input type="checkbox" id="wifi-hidden"> 隐藏 SSID 网络
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="builder-vcard" class="qr-builder-box">
+            <div class="qr-builder-grid">
+              <label class="qr-field"><span>姓名 / 昵称</span><input type="text" id="vc-name" class="qr-input" placeholder="例如：张小明" value="张小明"></label>
+              <label class="qr-field"><span>公司 / 头衔</span><input type="text" id="vc-org" class="qr-input" placeholder="例如：不烧心工作室" value="不烧心工具"></label>
+              <label class="qr-field"><span>手机 / 电话</span><input type="text" id="vc-tel" class="qr-input" placeholder="+86 13800138000" value="13800138000"></label>
+              <label class="qr-field"><span>电子邮箱</span><input type="email" id="vc-email" class="qr-input" placeholder="name@example.com" value="hi@ucncn.cn"></label>
+              <label class="qr-field full"><span>个人主页 / 网址</span><input type="url" id="vc-url" class="qr-input" placeholder="https://tools.ucncn.cn/" value="https://tools.ucncn.cn/"></label>
+            </div>
+          </div>
+
+          <div id="builder-scan" class="qr-builder-box">
+            <div class="qr-scan-drop" id="qr-scan-drop">
+              <div style="font-size:1.5rem; margin-bottom:4px;">📷</div>
+              <div style="font-size:0.88rem; font-weight:700; color:var(--text-main);">点击上传或拖拽含二维码的图片</div>
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">纯本地解码，图片不上传服务器</div>
+              <input type="file" id="qr-scan-input" accept="image/*" style="position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%;">
+            </div>
+            <div id="qr-scan-result" class="qr-scan-result">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--primary); margin-bottom:4px;">✅ 解码内容：</div>
+              <div id="qr-scan-text" class="qr-scan-text"></div>
+              <div class="preset-chips">
+                <button type="button" class="preset-chip" onclick="copyScannedText()">📋 复制结果</button>
+                <button type="button" class="preset-chip" onclick="applyScannedToGen()">➡️ 填入左侧重绘美化</button>
+                <a id="qr-scan-open" class="preset-chip" href="#" target="_blank" rel="noopener" style="display:none; text-decoration:none;">🔗 打开链接</a>
+              </div>
+            </div>
+          </div>
+
+          <label for="qr-text" class="form-label" style="margin-top:4px;">
+            <span>实时编码载荷（可直接微调文本或网址）</span>
+            <span class="form-hint">UTF-8 中文直出</span>
           </label>
           <textarea id="qr-text" class="text-input" placeholder="输入网址如：https://tools.ucncn.cn 或任意文本内容..." spellcheck="false">https://tools.ucncn.cn/</textarea>
           
@@ -480,7 +639,8 @@
             <span style="font-size: 0.775rem; color: var(--text-muted); align-self: center;">快捷填入：</span>
             <button type="button" class="preset-chip" onclick="setText('https://tools.ucncn.cn/')">本站网址</button>
             <button type="button" class="preset-chip" onclick="setText('https://ucncn.cn/')">菜鸟笔记</button>
-            <button type="button" class="preset-chip" onclick="setText('WIFI:S:MyHomeWiFi;T:WPA;P:12345678;;')">WiFi 连接卡</button>
+            <button type="button" class="preset-chip" onclick="switchQrMode('wifi')">WiFi 卡片</button>
+            <button type="button" class="preset-chip" onclick="switchQrMode('vcard')">电子名片</button>
             <button type="button" class="preset-chip" onclick="setText('你好，欢迎使用不烧心免费在线工具！')">纯中文文本</button>
           </div>
         </div>
@@ -660,8 +820,9 @@
 
   <!-- 公共交互脚本 -->
   <script src="assets/js/common.js"></script>
-  <!-- 二维码核心引擎 -->
+  <!-- 二维码核心引擎与扫码解码库 -->
   <script src="assets/js/qrcode.min.js"></script>
+  <script src="assets/js/jsQR.min.js"></script>
 
   <!-- 二维码页面驱动逻辑 -->
   <script>
@@ -826,6 +987,136 @@
           console.warn('剪贴板复制图片受限:', err);
           downloadPNG();
         }
+      };
+
+      // 模式切换、WiFi/vCard 生成与扫码识别
+      function escWifi(v) {
+        return String(v || '').replace(/([\\;,:"])/g, '\\$1');
+      }
+      function updateWifiPayload() {
+        const ssid = escWifi(document.getElementById('wifi-ssid').value);
+        const enc = document.getElementById('wifi-enc').value;
+        const pass = enc === 'nopass' ? '' : escWifi(document.getElementById('wifi-pass').value);
+        const hidden = document.getElementById('wifi-hidden').checked ? 'H:true;' : '';
+        qrText.value = `WIFI:T:${enc};S:${ssid};P:${pass};${hidden};`;
+        renderQRCode();
+      }
+      function updateVcardPayload() {
+        const name = (document.getElementById('vc-name').value || '').trim();
+        const org = (document.getElementById('vc-org').value || '').trim();
+        const tel = (document.getElementById('vc-tel').value || '').trim();
+        const email = (document.getElementById('vc-email').value || '').trim();
+        const url = (document.getElementById('vc-url').value || '').trim();
+        const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+        if (name) { lines.push(`N:${name};;;;`, `FN:${name}`); }
+        if (org) lines.push(`ORG:${org}`);
+        if (tel) lines.push(`TEL;TYPE=CELL:${tel}`);
+        if (email) lines.push(`EMAIL:${email}`);
+        if (url) lines.push(`URL:${url}`);
+        lines.push('END:VCARD');
+        qrText.value = lines.join('\n');
+        renderQRCode();
+      }
+
+      window.switchQrMode = function (mode) {
+        document.querySelectorAll('.qr-mode-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.qrMode === mode);
+        });
+        document.getElementById('builder-wifi').classList.toggle('active', mode === 'wifi');
+        document.getElementById('builder-vcard').classList.toggle('active', mode === 'vcard');
+        document.getElementById('builder-scan').classList.toggle('active', mode === 'scan');
+        if (mode === 'wifi') updateWifiPayload();
+        else if (mode === 'vcard') updateVcardPayload();
+      };
+
+      ['wifi-ssid', 'wifi-pass', 'wifi-enc', 'wifi-hidden'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', updateWifiPayload);
+      });
+      ['vc-name', 'vc-org', 'vc-tel', 'vc-email', 'vc-url'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateVcardPayload);
+      });
+
+      const scanDrop = document.getElementById('qr-scan-drop');
+      const scanInput = document.getElementById('qr-scan-input');
+      const scanResultBox = document.getElementById('qr-scan-result');
+      const scanTextEl = document.getElementById('qr-scan-text');
+      const scanOpenEl = document.getElementById('qr-scan-open');
+      let lastScanned = '';
+
+      async function decodeQrFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          CleanTools.showToast('请选择包含二维码的图片文件');
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = async () => {
+          try {
+            let decoded = '';
+            if ('BarcodeDetector' in window) {
+              try {
+                const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+                const codes = await det.detect(img);
+                if (codes && codes.length > 0 && codes[0].rawValue) decoded = codes[0].rawValue;
+              } catch (_) {}
+            }
+            if (!decoded && typeof window.jsQR === 'function') {
+              const c = document.createElement('canvas');
+              const maxSide = 1400;
+              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              c.width = Math.max(1, Math.round(img.width * scale));
+              c.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              const imgData = ctx.getImageData(0, 0, c.width, c.height);
+              const hit = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+              if (hit && hit.data) decoded = hit.data;
+            }
+            if (decoded) {
+              lastScanned = decoded;
+              scanTextEl.textContent = decoded;
+              scanResultBox.style.display = 'block';
+              if (/^https?:\/\//i.test(decoded.trim())) {
+                scanOpenEl.href = decoded.trim();
+                scanOpenEl.style.display = 'inline-block';
+              } else {
+                scanOpenEl.style.display = 'none';
+              }
+              CleanTools.showToast('二维码识别成功');
+            } else {
+              scanResultBox.style.display = 'none';
+              CleanTools.showToast('未能识别到二维码，请换清晰图片或裁剪后重试');
+            }
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        };
+        img.src = url;
+      }
+
+      if (scanDrop && scanInput) {
+        scanDrop.addEventListener('dragover', e => { e.preventDefault(); scanDrop.classList.add('dragover'); });
+        scanDrop.addEventListener('dragleave', () => scanDrop.classList.remove('dragover'));
+        scanDrop.addEventListener('drop', e => {
+          e.preventDefault();
+          scanDrop.classList.remove('dragover');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) decodeQrFile(e.dataTransfer.files[0]);
+        });
+        scanInput.addEventListener('change', e => {
+          if (e.target.files && e.target.files[0]) decodeQrFile(e.target.files[0]);
+        });
+      }
+
+      window.copyScannedText = function () {
+        if (!lastScanned) return;
+        CleanTools.copyText(lastScanned, '已复制二维码解码内容');
+      };
+      window.applyScannedToGen = function () {
+        if (!lastScanned) return;
+        switchQrMode('text');
+        setText(lastScanned);
       };
 
       // 页面载入初始生成

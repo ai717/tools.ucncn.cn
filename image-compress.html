@@ -579,7 +579,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>批量全部下载</span>
+              <span>打包 ZIP 下载</span>
             </button>
             <button type="button" class="batch-btn ghost" onclick="clearQueue()">清空列表</button>
           </div>
@@ -660,6 +660,7 @@
 
   <!-- 公共交互脚本 -->
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/tiny-zip.js"></script>
 
   <!-- 纯前端图片压缩引擎脚本 -->
   <script>
@@ -915,14 +916,27 @@
         document.body.removeChild(a);
       };
 
-      window.downloadAll = function () {
+      window.downloadAll = async function () {
         if (processedList.length === 0) return;
-        processedList.forEach((item, index) => {
-          setTimeout(() => {
-            downloadSingle(item.id);
-          }, index * 250);
-        });
-        CleanTools.showToast(`已触发 ${processedList.length} 张图片下载`);
+        const btn = document.getElementById('download-all-btn');
+        if (btn) btn.disabled = true;
+        try {
+          const entries = processedList.map(item => ({ name: item.outName, blob: item.blob }));
+          const zipBlob = await window.TinyZip.createZipBlob(entries);
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `compressed-images-${Date.now()}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          CleanTools.showToast(`已打包 ${processedList.length} 张图片为 ZIP 下载`);
+        } catch (err) {
+          CleanTools.showToast('打包 ZIP 失败: ' + err.message);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       };
 
       window.removeItem = function (id) {
