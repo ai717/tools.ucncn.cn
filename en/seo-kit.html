@@ -407,30 +407,33 @@
       </div>
     </section>
 
-    <article class="guide-section">
-      <div class="guide-collapse-wrapper collapsed" id="seo-guide-wrapper">
-        <div class="guide-collapse-header" onclick="document.getElementById('seo-guide-wrapper').classList.toggle('collapsed')">
-          <h3>📘 SEO &amp; AI GEO Best Practices Guide</h3>
-          <span class="guide-toggle-icon">Expand</span>
-        </div>
-        <div class="guide-collapse-body">
-          <div class="guide-grid">
-            <div class="guide-card">
-              <h4>1. Why llms.txt Matters</h4>
-              <p>AI answer engines retrieve curated pages faster when your root domain hosts <code>/llms.txt</code> containing a crisp summary and clean Markdown links.</p>
-            </div>
-            <div class="guide-card">
-              <h4>2. Search Bots vs. Training Bots</h4>
-              <p><code>OAI-SearchBot</code> and <code>PerplexityBot</code> drive direct citation traffic to your site, while <code>GPTBot</code> and <code>CCBot</code> scrape training corpora. Configure them separately here.</p>
-            </div>
-            <div class="guide-card">
-              <h4>3. Accurate SERP Pixel Width</h4>
-              <p>Avoid clipped headlines in search results by targeting ~580 px for titles and ~920 px for meta descriptions.</p>
-            </div>
+    <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper" style="margin-bottom: 40px;">
+      <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
+        <h2>📘 SEO &amp; AI GEO Best Practices Guide</h2>
+        <p>
+          Modern visibility requires serving both classic search engines (SEO) and AI answer engines (GEO) like ChatGPT, Claude, and Perplexity. Keep these three essentials in place across your core pages:
+        </p>
+        <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">1. Why llms.txt Matters</h3>
+            <p style="margin: 0; font-size: 0.86rem;">AI assistants retrieve curated pages faster when your root domain hosts <code>/llms.txt</code> with a crisp Markdown summary and key documentation links free of layout clutter.</p>
+          </div>
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">2. Search Bots vs. Training Bots</h3>
+            <p style="margin: 0; font-size: 0.86rem;"><code>OAI-SearchBot</code> and <code>PerplexityBot</code> drive direct citation traffic to your site, while <code>GPTBot</code> and <code>CCBot</code> scrape training corpora. Configure them independently.</p>
+          </div>
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">3. JSON-LD &amp; SERP Pixel Limits</h3>
+            <p style="margin: 0; font-size: 0.86rem;">Embed valid <code>application/ld+json</code> schemas for rich snippets and keep desktop titles under ~580 px and meta descriptions under ~920 px to prevent awkward truncation.</p>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+      <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+      <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+        <span id="guideToggleText">📖 Expand SEO &amp; AI GEO Guide</span>
+        <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -539,7 +542,18 @@
 
       window.addLlmsLink = function () {
         llmsLinks.push({ title: 'Documentation Page', url: 'https://example.com/docs', desc: 'Brief summary of page purpose' });
-        renderLlmsList();
+        const guideWrap = document.getElementById('guideCollapseWrapper');
+      const btnGuide = document.getElementById('btnToggleGuide');
+      const txtGuide = document.getElementById('guideToggleText');
+      if (btnGuide && guideWrap) {
+        btnGuide.addEventListener('click', function () {
+          const isCollapsed = guideWrap.classList.contains('collapsed');
+          guideWrap.classList.toggle('collapsed', !isCollapsed);
+          txtGuide.textContent = isCollapsed ? '🔼 Collapse SEO & AI GEO Guide' : '📖 Expand SEO & AI GEO Guide';
+        });
+      }
+
+      renderLlmsList();
         renderLlmsOutput();
       };
 
@@ -850,6 +864,17 @@
         if (sitemap) lines.push(`Sitemap: ${sitemap}`);
         document.getElementById('robots-output').value = lines.join('\n').trim() + '\n';
       };
+
+      const guideWrap = document.getElementById('guideCollapseWrapper');
+      const btnGuide = document.getElementById('btnToggleGuide');
+      const txtGuide = document.getElementById('guideToggleText');
+      if (btnGuide && guideWrap) {
+        btnGuide.addEventListener('click', function () {
+          const isCollapsed = guideWrap.classList.contains('collapsed');
+          guideWrap.classList.toggle('collapsed', !isCollapsed);
+          txtGuide.textContent = isCollapsed ? '🔼 Collapse SEO & AI GEO Guide' : '📖 Expand SEO & AI GEO Guide';
+        });
+      }
 
       renderLlmsList();
       renderLlmsOutput();

@@ -417,30 +417,33 @@
     </section>
 
     <!-- 使用指南（默认折叠） -->
-    <article class="guide-section">
-      <div class="guide-collapse-wrapper collapsed" id="seo-guide-wrapper">
-        <div class="guide-collapse-header" onclick="document.getElementById('seo-guide-wrapper').classList.toggle('collapsed')">
-          <h3>📘 SEO 与 AI GEO 优化速查指南（为什么需要 llms.txt 与 AI 爬虫策略？）</h3>
-          <span class="guide-toggle-icon">展开</span>
-        </div>
-        <div class="guide-collapse-body">
-          <div class="guide-grid">
-            <div class="guide-card">
-              <h4>1. llms.txt：AI 时代的新标准</h4>
-              <p>越来越多用户直接通过 ChatGPT、Claude 或 Perplexity 寻找答案。将结构清晰的 Markdown 摘要文件放在 <code>https://你的域名/llms.txt</code>，能让 AI 快速抓住产品核心卖点与关键文档链接。</p>
-            </div>
-            <div class="guide-card">
-              <h4>2. 区分 AI 搜索与训练爬虫</h4>
-              <p>例如 OpenAI 的 <code>OAI-SearchBot</code> 与 <code>ChatGPT-User</code> 负责带回实时引用流量，而 <code>GPTBot</code> 主要用于预训练。精细化控制可实现“屏蔽白嫖训练，同时欢迎搜索引用”。</p>
-            </div>
-            <div class="guide-card">
-              <h4>3. JSON-LD 富媒体摘要</h4>
-              <p>为网页嵌入标准的 <code>application/ld+json</code> 脚本，可帮助 Google、Bing 等搜索引擎识别产品价格、评分、FAQ 问答与作者信息，提升搜索结果点击率。</p>
-            </div>
+    <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper" style="margin-bottom: 40px;">
+      <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
+        <h2>📘 SEO 与 AI GEO 优化速查指南</h2>
+        <p>
+          随着越来越多用户通过 ChatGPT、Claude、Perplexity 和 Google AI Overviews 获取信息，站点不仅需要传统搜索引擎优化（SEO），还需要针对大模型索引与实时引用的生成式引擎优化（GEO）。以下三条为站长高频核心配置：
+        </p>
+        <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">1. llms.txt：AI 时代的新标准</h3>
+            <p style="margin: 0; font-size: 0.86rem;">将结构清晰的 Markdown 摘要文件放在 <code>https://你的域名/llms.txt</code>，去掉冗余 HTML 导航干扰，让大模型快速抓住产品核心卖点与关键文档链接。</p>
+          </div>
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">2. 区分 AI 搜索与训练爬虫</h3>
+            <p style="margin: 0; font-size: 0.86rem;">OpenAI 的 <code>OAI-SearchBot</code> 与 <code>ChatGPT-User</code> 负责带回实时引用流量，而 <code>GPTBot</code> 主要用于预训练。精细化配置可实现“拦截白嫖训练，同时欢迎搜索引用”。</p>
+          </div>
+          <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">3. JSON-LD 富媒体与像素预览</h3>
+            <p style="margin: 0; font-size: 0.86rem;">为网页嵌入标准 <code>application/ld+json</code> 声明价格、评分与 FAQ，并结合 Canvas 像素测算控制 Title（≤580 px）与描述（≤920 px），防止搜索摘要被截断。</p>
           </div>
         </div>
-      </div>
-    </article>
+      </article>
+      <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+      <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+        <span id="guideToggleText">📖 展开 SEO 与 AI GEO 优化速查指南</span>
+        <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -546,7 +549,18 @@
 
       window.addLlmsLink = function () {
         llmsLinks.push({ title: '新页面标题', url: 'https://example.com/docs', desc: '一句话介绍该页面包含的核心内容' });
-        renderLlmsList();
+        const guideWrap = document.getElementById('guideCollapseWrapper');
+      const btnGuide = document.getElementById('btnToggleGuide');
+      const txtGuide = document.getElementById('guideToggleText');
+      if (btnGuide && guideWrap) {
+        btnGuide.addEventListener('click', function () {
+          const isCollapsed = guideWrap.classList.contains('collapsed');
+          guideWrap.classList.toggle('collapsed', !isCollapsed);
+          txtGuide.textContent = isCollapsed ? '🔼 收起 SEO 与 AI GEO 优化速查指南' : '📖 展开 SEO 与 AI GEO 优化速查指南';
+        });
+      }
+
+      renderLlmsList();
         renderLlmsOutput();
       };
 
@@ -864,6 +878,17 @@
         if (sitemap) lines.push(`Sitemap: ${sitemap}`);
         document.getElementById('robots-output').value = lines.join('\n').trim() + '\n';
       };
+
+      const guideWrap = document.getElementById('guideCollapseWrapper');
+      const btnGuide = document.getElementById('btnToggleGuide');
+      const txtGuide = document.getElementById('guideToggleText');
+      if (btnGuide && guideWrap) {
+        btnGuide.addEventListener('click', function () {
+          const isCollapsed = guideWrap.classList.contains('collapsed');
+          guideWrap.classList.toggle('collapsed', !isCollapsed);
+          txtGuide.textContent = isCollapsed ? '🔼 收起 SEO 与 AI GEO 优化速查指南' : '📖 展开 SEO 与 AI GEO 优化速查指南';
+        });
+      }
 
       renderLlmsList();
       renderLlmsOutput();
