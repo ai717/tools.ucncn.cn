@@ -518,11 +518,16 @@
           <div class="preset-btns">
             <button type="button" class="preset-btn active" data-target="auto">智能平衡</button>
             <button type="button" class="preset-btn" data-target="2048">≤ 2MB (报销)</button>
-            <button type="button" class="preset-btn" data-target="1024">≤ 1MB</button>
             <button type="button" class="preset-btn" data-target="500">≤ 500KB (政务)</button>
-            <button type="button" class="preset-btn" data-target="200">≤ 200KB (证件)</button>
+            <button type="button" class="preset-btn" data-target="200">≤ 200KB (教资)</button>
+            <button type="button" class="preset-btn" data-target="100">≤ 100KB (报名)</button>
+            <button type="button" class="preset-btn" data-target="50">≤ 50KB (严控)</button>
+            <button type="button" class="preset-btn" data-target="20">≤ 20KB (国考)</button>
           </div>
-          <span style="font-size: 0.725rem; color: var(--text-muted); margin-top: 4px;">自动使用二分逼近算法将体积精准压在限制以内</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+            <input type="number" id="custom-kb-input" class="control-select" min="5" max="10240" placeholder="或输入任意目标 KB，如 30" style="padding:6px 10px; font-size:0.8rem; max-width:210px;">
+            <span style="font-size: 0.725rem; color: var(--text-muted);">自适应二分逼近压在指定 KB 以下</span>
+          </div>
         </div>
 
         <!-- 画质选择 -->
@@ -661,6 +666,7 @@
   <!-- 公共交互脚本 -->
   <script src="assets/js/common.js"></script>
   <script src="assets/js/tiny-zip.js"></script>
+  <script src="assets/js/kb-compress.js"></script>
 
   <!-- 纯前端图片压缩引擎脚本 -->
   <script>
@@ -677,6 +683,7 @@
 
       let currentTargetKB = 0; // 0 表示自动按 quality 处理，>0 表示按二分逼近压到指定 KB 以内
       let processedList = []; // 存储已压缩图片结果
+      const customKbInput = document.getElementById('custom-kb-input');
 
       // 预设按钮事件
       presetBtns.forEach(btn => {
@@ -686,11 +693,28 @@
           const target = btn.getAttribute('data-target');
           if (target === 'auto') {
             currentTargetKB = 0;
+            if (customKbInput) customKbInput.value = '';
           } else {
             currentTargetKB = parseInt(target, 10);
+            if (customKbInput) customKbInput.value = currentTargetKB;
           }
         });
       });
+      if (customKbInput) {
+        customKbInput.addEventListener('input', () => {
+          const val = parseInt(customKbInput.value, 10);
+          presetBtns.forEach(b => b.classList.remove('active'));
+          if (val > 0) {
+            currentTargetKB = val;
+            presetBtns.forEach(b => {
+              if (parseInt(b.getAttribute('data-target'), 10) === val) b.classList.add('active');
+            });
+          } else {
+            currentTargetKB = 0;
+            presetBtns[0].classList.add('active');
+          }
+        });
+      }
 
       // 拖拽高亮与文件接收
       ['dragenter', 'dragover'].forEach(name => {
@@ -801,24 +825,13 @@
             let initialQuality = parseFloat(qualitySelect.value);
             let finalBlob;
 
-            // 若设定了目标体积 (currentTargetKB)，利用二分逼近寻找最佳画质
-            if (currentTargetKB > 0 && outFormat !== 'image/png') {
-              const targetBytes = currentTargetKB * 1024;
-              let low = 0.1;
-              let high = 0.98;
-              let bestBlob = null;
-
-              for (let step = 0; step < 6; step++) {
-                let mid = (low + high) / 2;
-                let b = await toBlobAsync(canvas, outFormat, mid);
-                if (b.size <= targetBytes) {
-                  bestBlob = b;
-                  low = mid; // 尝试争取更高画质
-                } else {
-                  high = mid; // 超过限制，降低画质
-                }
-              }
-              finalBlob = bestBlob || await toBlobAsync(canvas, outFormat, 0.2);
+            // 若设定了目标体积 (currentTargetKB)，调用自适应二分逼近压到指定 KB 以下
+            if (currentTargetKB > 0 && window.KbCompress) {
+              const effectiveFmt = outFormat === 'image/png' ? 'image/jpeg' : outFormat;
+              const res = await window.KbCompress.compressCanvasToTargetKB(canvas, effectiveFmt, currentTargetKB);
+              finalBlob = res.blob;
+              width = res.width;
+              height = res.height;
             } else {
               finalBlob = await toBlobAsync(canvas, outFormat, initialQuality);
             }

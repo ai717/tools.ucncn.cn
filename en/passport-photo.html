@@ -313,13 +313,20 @@
           </div>
 
           <div class="pp-sec" style="margin-bottom:0;">
-            <label class="pp-label" for="pp-max-kb"><span>4. Portal File Size Cap (Optional)</span></label>
+            <label class="pp-label" for="pp-max-kb"><span>4. Exact KB File Size Cap (Optional)</span></label>
             <select id="pp-max-kb" class="pp-select">
               <option value="0" selected>Full High Quality (No KB cap)</option>
               <option value="240">Under 240 KB JPG (US DS-160 / DV Lottery)</option>
+              <option value="200">Under 200 KB JPG (Exam Portals)</option>
               <option value="100">Under 100 KB JPG</option>
-              <option value="40">Under 40 KB JPG</option>
+              <option value="50">Under 50 KB JPG</option>
+              <option value="20">Under 20 KB JPG (Strict ID Cap)</option>
             </select>
+            <input type="number" id="pp-custom-kb" class="pp-select" min="5" max="2048" placeholder="Or enter exact custom KB, e.g. 30" style="margin-top:8px; padding:7px 10px; font-size:0.82rem;">
+            <div style="margin-top:10px; padding:8px 10px; border-radius:var(--radius-sm); background:#fffbeb; border:1px solid #fde68a; font-size:0.74rem; color:#92400e; line-height:1.5;">
+              ⚠️ <strong>Notice:</strong> Specifications are for reference only; verify the latest official portal requirements before uploading.<br>
+              Dedicated Specs: <a href="exam-photo" style="color:var(--primary); font-weight:700;">Exam Photo KB Tool</a> · <a href="jiaozhi-photo" style="color:var(--primary); font-weight:700;">200KB Teacher Exam</a> · <a href="visa-photo" style="color:var(--primary); font-weight:700;">US/JP/Schengen Visa</a>
+            </div>
           </div>
         </div>
 
@@ -417,6 +424,7 @@
 
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/dpi-metadata.js"></script>
+  <script src="../assets/js/kb-compress.js"></script>
   <script type="module">
     import { removeBackground } from '../assets/js/imgly-bg.mjs';
     (function () {
@@ -622,14 +630,15 @@
         sheetCtx.fillStyle = '#ffffff';
         sheetCtx.fillRect(0, 0, 1800, 1200);
 
-        var gap = 24;
-        var margin = 54;
-        var colsA = Math.floor((1800 - margin * 2 + gap) / (specW + gap));
-        var rowsA = Math.floor((1200 - margin * 2 + gap) / (specH + gap));
+        var gap = 22;
+        var marginX = 28;
+        var marginY = 18;
+        var colsA = Math.floor((1800 - marginX * 2 + gap) / (specW + gap));
+        var rowsA = Math.floor((1200 - marginY * 2 + gap) / (specH + gap));
         var countA = colsA * rowsA;
 
-        var colsB = Math.floor((1800 - margin * 2 + gap) / (specH + gap));
-        var rowsB = Math.floor((1200 - margin * 2 + gap) / (specW + gap));
+        var colsB = Math.floor((1800 - marginX * 2 + gap) / (specH + gap));
+        var rowsB = Math.floor((1200 - marginY * 2 + gap) / (specW + gap));
         var countB = colsB * rowsB;
 
         var rotatePhotos = countB > countA;
@@ -872,17 +881,14 @@
       window.downloadSinglePhoto = async function (mime) {
         var clean = document.createElement('canvas');
         renderCleanSingleCanvas(clean);
-        var maxKB = parseInt(document.getElementById('pp-max-kb').value, 10) || 0;
+        var customKB = parseInt((document.getElementById('pp-custom-kb') || {}).value, 10) || 0;
+        var maxKB = customKB > 0 ? customKB : (parseInt(document.getElementById('pp-max-kb').value, 10) || 0);
         var blob;
-        if (maxKB > 0 && mime === 'image/jpeg') {
-          var target = maxKB * 1024;
-          var lo = 0.15, hi = 0.96, best = null;
-          for (var i = 0; i < 6; i++) {
-            var mid = (lo + hi) / 2;
-            var b = await toBlobAsync(clean, 'image/jpeg', mid);
-            if (b.size <= target) { best = b; lo = mid; } else { hi = mid; }
-          }
-          blob = best || await toBlobAsync(clean, 'image/jpeg', 0.15);
+        if (maxKB > 0 && window.KbCompress) {
+          var effMime = mime === 'image/png' ? 'image/jpeg' : mime;
+          var res = await window.KbCompress.compressCanvasToTargetKB(clean, effMime, maxKB);
+          blob = res.blob;
+          mime = effMime;
         } else {
           blob = await toBlobAsync(clean, mime, 0.95);
         }

@@ -494,11 +494,16 @@
           <div class="preset-btns">
             <button type="button" class="preset-btn active" data-target="auto">Smart Auto</button>
             <button type="button" class="preset-btn" data-target="2048">≤ 2MB (Portals)</button>
-            <button type="button" class="preset-btn" data-target="1024">≤ 1MB</button>
             <button type="button" class="preset-btn" data-target="500">≤ 500KB (Email)</button>
-            <button type="button" class="preset-btn" data-target="200">≤ 200KB (Avatars)</button>
+            <button type="button" class="preset-btn" data-target="200">≤ 200KB (Forms)</button>
+            <button type="button" class="preset-btn" data-target="100">≤ 100KB (Upload)</button>
+            <button type="button" class="preset-btn" data-target="50">≤ 50KB (Strict)</button>
+            <button type="button" class="preset-btn" data-target="20">≤ 20KB (ID Cap)</button>
           </div>
-          <span style="font-size: 0.725rem; color: var(--text-muted); margin-top: 4px;">Automatically uses binary search algorithm to optimize file size within limit</span>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+            <input type="number" id="custom-kb-input" class="control-select" min="5" max="10240" placeholder="Custom target KB, e.g. 30" style="padding:6px 10px; font-size:0.8rem; max-width:210px;">
+            <span style="font-size: 0.725rem; color: var(--text-muted);">Adaptive binary search stays under KB limit</span>
+          </div>
         </div>
 
         
@@ -649,6 +654,7 @@
   
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/tiny-zip.js"></script>
+  <script src="../assets/js/kb-compress.js"></script>
 
   
   <script>
@@ -665,6 +671,7 @@
 
       let currentTargetKB = 0; 
       let processedList = []; 
+      const customKbInput = document.getElementById('custom-kb-input');
 
       
       presetBtns.forEach(btn => {
@@ -674,11 +681,28 @@
           const target = btn.getAttribute('data-target');
           if (target === 'auto') {
             currentTargetKB = 0;
+            if (customKbInput) customKbInput.value = '';
           } else {
             currentTargetKB = parseInt(target, 10);
+            if (customKbInput) customKbInput.value = currentTargetKB;
           }
         });
       });
+      if (customKbInput) {
+        customKbInput.addEventListener('input', () => {
+          const val = parseInt(customKbInput.value, 10);
+          presetBtns.forEach(b => b.classList.remove('active'));
+          if (val > 0) {
+            currentTargetKB = val;
+            presetBtns.forEach(b => {
+              if (parseInt(b.getAttribute('data-target'), 10) === val) b.classList.add('active');
+            });
+          } else {
+            currentTargetKB = 0;
+            presetBtns[0].classList.add('active');
+          }
+        });
+      }
 
       
       ['dragenter', 'dragover'].forEach(name => {
@@ -788,23 +812,12 @@
             let finalBlob;
 
             
-            if (currentTargetKB > 0 && outFormat !== 'image/png') {
-              const targetBytes = currentTargetKB * 1024;
-              let low = 0.1;
-              let high = 0.98;
-              let bestBlob = null;
-
-              for (let step = 0; step < 6; step++) {
-                let mid = (low + high) / 2;
-                let b = await toBlobAsync(canvas, outFormat, mid);
-                if (b.size <= targetBytes) {
-                  bestBlob = b;
-                  low = mid; 
-                } else {
-                  high = mid; 
-                }
-              }
-              finalBlob = bestBlob || await toBlobAsync(canvas, outFormat, 0.2);
+            if (currentTargetKB > 0 && window.KbCompress) {
+              const effectiveFmt = outFormat === 'image/png' ? 'image/jpeg' : outFormat;
+              const res = await window.KbCompress.compressCanvasToTargetKB(canvas, effectiveFmt, currentTargetKB);
+              finalBlob = res.blob;
+              width = res.width;
+              height = res.height;
             } else {
               finalBlob = await toBlobAsync(canvas, outFormat, initialQuality);
             }
