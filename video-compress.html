@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>视频压到指定大小 — 8MB/20MB/100MB 免费无水印在线视频压缩 | 不烧心免费工具</title>
+  <meta name="description" content="免费纯前端视频压缩器：在浏览器本地按目标体积（8MB、10MB、20MB、25MB、100MB）精准压缩 MP4/MOV/WebM 视频，专治微信发视频、邮箱附件、Discord 与小红书超限痛点，免登录、无水印、绝不上传。">
+  <meta name="keywords" content="视频压缩,视频压到8MB,视频压到20MB,微信发视频太大怎么压缩,在线视频压缩无水印,MP4压缩大小,Discord视频压缩">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/video-compress">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/video-compress">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/video-compress">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/video-compress">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="视频压到指定大小 — 8MB/20MB/100MB 免费无水印本地压缩 | 不烧心免费工具">
+  <meta property="og:description" content="无需排队上传云端，浏览器本地按目标 MB 精准压缩 MP4/MOV 视频，无任何平台水印与登录门槛。">
+  <meta property="og:url" content="https://tools.ucncn.cn/video-compress">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "视频压到指定大小工具",
+        "alternateName": "Compress Video to Target Size",
+        "url": "https://tools.ucncn.cn/video-compress",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "纯浏览器本地运行的单点视频压缩器：根据视频时长与目标 MB 自动计算码率，一键压到 8MB、20MB、100MB 等常见平台门槛。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "微信、QQ 邮箱、Discord 传视频一般限制多大？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "微信朋友圈/好友原画发送常见限制在 25MB 以内（或需压缩至 8~20MB 避免二次糊画）；Discord 免费版限制 10MB；Gmail / 常见企业邮箱附件上限为 20~25MB。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "压缩后的视频会被上传到服务器或添加水印吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "绝不上传且绝无水印。视频转码引擎（FFmpeg WebAssembly）在您放入视频后才会懒加载到您自己的浏览器内存中运行，原始视频不会离开本机。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 920px; margin: 0; }
+
+    .vc-workbench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 24px; align-items: start; margin-bottom: 32px; }
+    @media (max-width: 920px) { .vc-workbench { grid-template-columns: 1fr; } }
+
+    .vc-panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px; }
+    .vc-drop { border: 2px dashed var(--border-regular); border-radius: var(--radius-md); background: var(--bg-surface-alt); padding: 28px 16px; text-align: center; cursor: pointer; position: relative; transition: all var(--transition-fast); margin-bottom: 16px; }
+    .vc-drop:hover, .vc-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .vc-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .vc-sec { margin-bottom: 16px; }
+    .vc-label { font-size: 0.84rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .vc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .vc-chip { padding: 7px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all var(--transition-fast); }
+    .vc-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .vc-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .vc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .vc-row { grid-template-columns: 1fr; } }
+    .vc-input, .vc-select { width: 100%; padding: 9px 11px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.88rem; }
+
+    .vc-btn { padding: 11px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all var(--transition-fast); }
+    .vc-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .vc-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; width: 100%; }
+    .vc-btn.primary:hover { background: var(--primary-hover); }
+    .vc-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .vc-meta-box { padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); border: 1px solid var(--border-light); font-size: 0.82rem; color: var(--text-regular); line-height: 1.6; margin-bottom: 14px; }
+    .vc-prog-wrap { display: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); border: 1px solid var(--border-light); }
+    .vc-prog-bar-bg { height: 8px; border-radius: 99px; background: var(--border-light); overflow: hidden; margin-top: 6px; }
+    .vc-prog-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+
+    .vc-stage { min-height: 280px; border-radius: var(--radius-md); background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px; }
+    .vc-stage video { width: 100%; max-height: 380px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/video-compress" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：视频文件绝不上传服务器">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 工具大厅</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🗜️ 视频压到指定大小 (8MB / 20MB / 100MB)</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            免登录 · 无水印 · 零上传本地压缩
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          发微信、QQ 邮箱、Discord 或小红书提示视频文件太大？拖入 MP4 / MOV / WebM 视频并设定目标大小（如 8MB、20MB、100MB），浏览器本地按时长自动精算码率压缩导出，绝不上传服务器。
+        </p>
+      </div>
+
+      <section class="vc-workbench">
+        <div class="vc-panel">
+          <div class="vc-drop" id="vc-drop">
+            <input type="file" id="vc-file" accept="video/*">
+            <div style="font-size:1.8rem; margin-bottom:6px;">🎬</div>
+            <div style="font-size:0.94rem; font-weight:700; color:var(--text-main);" id="vc-file-label">点击上传或拖入视频文件 (MP4 / MOV / WebM / MKV)</div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">首屏 0KB 静默，选定文件并点击压缩时才按需加载转码引擎</div>
+          </div>
+
+          <div id="vc-plan-box" class="vc-meta-box" style="display:none;"></div>
+
+          <div class="vc-sec">
+            <div class="vc-label"><span>1. 目标文件大小限制（预设或自定义）</span><span id="vc-target-badge" style="color:var(--primary);">目标 ≤ 8 MB</span></div>
+            <div class="vc-presets">
+              <button type="button" class="vc-chip active" data-mb="8" onclick="setTargetMB(8, this)">8 MB (微信/QQ)</button>
+              <button type="button" class="vc-chip" data-mb="10" onclick="setTargetMB(10, this)">10 MB (Discord)</button>
+              <button type="button" class="vc-chip" data-mb="20" onclick="setTargetMB(20, this)">20 MB (邮箱/公众号)</button>
+              <button type="button" class="vc-chip" data-mb="25" onclick="setTargetMB(25, this)">25 MB (Gmail)</button>
+              <button type="button" class="vc-chip" data-mb="50" onclick="setTargetMB(50, this)">50 MB (小红书)</button>
+              <button type="button" class="vc-chip" data-mb="100" onclick="setTargetMB(100, this)">100 MB (大文件)</button>
+            </div>
+            <div class="vc-row">
+              <div>
+                <label class="vc-label" for="vc-custom-mb" style="font-size:0.78rem;">自定义目标体积 (MB)</label>
+                <input id="vc-custom-mb" class="vc-input" type="number" min="1" max="1000" step="0.5" value="8">
+              </div>
+              <div>
+                <label class="vc-label" for="vc-scale" style="font-size:0.78rem;">清晰度分辨率策略</label>
+                <select id="vc-scale" class="vc-select">
+                  <option value="auto" selected>智能匹配（保清晰防色块）</option>
+                  <option value="orig">保持原分辨率</option>
+                  <option value="1280">限宽 720p (极速省体积)</option>
+                  <option value="854">限宽 480p (极限压小)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="vc-sec">
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.84rem; color:var(--text-main); cursor:pointer;">
+              <input type="checkbox" id="vc-mute-audio">
+              <span>🔇 同时消除音轨（把所有宝贵码率全留给视频画质）</span>
+            </label>
+          </div>
+
+          <button type="button" id="vc-run-btn" class="vc-btn primary" onclick="startCompress()">🗜️ 开始本地精准压缩</button>
+
+          <div id="vc-prog-wrap" class="vc-prog-wrap">
+            <div id="vc-prog-text" style="font-size:0.8rem; font-weight:700; color:var(--text-main);">准备就绪</div>
+            <div class="vc-prog-bar-bg"><div id="vc-prog-bar" class="vc-prog-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="vc-panel">
+          <div class="vc-label">
+            <span>压缩结果预览与导出</span>
+            <span id="vc-out-stat" style="color:var(--primary); font-weight:700;">等待处理</span>
+          </div>
+          <div class="vc-stage" id="vc-stage">
+            <div style="color:#94a3b8; font-size:0.88rem; text-align:center; padding:24px;">拖入视频并点击「开始本地精准压缩」<br>成品将直接显示在这里对比与下载</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <a id="vc-dl-btn" class="vc-btn primary" style="display:none; text-decoration:none;" download="compressed.mp4">⬇ 下载无水印压缩 MP4</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
+          <h2>📖 在线视频压到指定大小（8MB / 20MB / 100MB）使用指南</h2>
+          <p>
+            日常在微信发文件、提交企业网申附件、Discord 频道分享录屏，或上传平台短视频时，最头疼的就是“视频超过 10MB / 25MB 无法发送”。市面上绝大多数在线视频压缩网站不仅需要排队上传几十上百兆的原始素材到未知服务器，而且免费版还会强制压缩成糊画质，或在角落打上醒目水印。
+          </p>
+          <p>
+            本工具采用浏览器端懒加载 <strong>FFmpeg WebAssembly</strong> 引擎：当您刚打开网页时不会预先下载沉重的内核文件；只有当您拖入视频并点击“开始本地精准压缩”时，才会在您的浏览器沙盒内计算音频与视频码率预算（已预留 6% MP4 容器封装冗余），通过 H.264（<code>libx264</code>）一气呵成压进您设定的 MB 上限。您的原始家庭录像、工作录屏或保密会议视频自始至终不会上传到任何云端服务器，真正实现免登录、零水印、安全不烧心。
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 为什么有时建议选“智能匹配分辨率”？</h3>
+              <p style="margin: 0; font-size: 0.86rem;">如果一段 60 秒的 4K 手机视频硬要压到 8MB，直接保留 4K 像素会导致码率严重不足而产生大片马赛克。勾选“智能匹配”会自动将高分辨率缩至 720p 或 480p，画面观感更锐利，同时压缩速度提升 3 倍以上。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 第一次点击压缩为什么会下载约 31MB 的进度条？</h3>
+              <p style="margin: 0; font-size: 0.86rem;">这是纯本地 FFmpeg WASM 计算核心首次下载并缓存到您的浏览器中，完成后无需再上传视频，断网或连续压缩下一个视频即可秒级启动。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开视频精准压缩攻略与常见问题</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script type="module">
+    import { probeVideoMeta, formatBytes, safeExt } from './assets/js/lazy-ffmpeg.mjs';
+
+    const wrap = document.getElementById('guideCollapseWrapper');
+    const btnToggle = document.getElementById('btnToggleGuide');
+    const txtToggle = document.getElementById('guideToggleText');
+    if (btnToggle && wrap) {
+      btnToggle.addEventListener('click', () => {
+        const collapsed = wrap.classList.contains('collapsed');
+        wrap.classList.toggle('collapsed', !collapsed);
+        txtToggle.textContent = collapsed ? '🔼 收起视频精准压缩攻略与常见问题' : '📖 展开视频精准压缩攻略与常见问题';
+      });
+    }
+
+    let currentFile = null;
+    let videoMeta = { duration: 0, width: 0, height: 0 };
+    let outUrl = '';
+
+    const customMb = document.getElementById('vc-custom-mb');
+    const scaleSel = document.getElementById('vc-scale');
+    const muteChk = document.getElementById('vc-mute-audio');
+
+    function computePlan() {
+      const mb = Math.max(0.5, parseFloat(customMb.value) || 8);
+      document.getElementById('vc-target-badge').textContent = `目标 ≤ ${mb} MB`;
+      const planBox = document.getElementById('vc-plan-box');
+      if (!currentFile) {
+        planBox.style.display = 'none';
+        return null;
+      }
+      const dur = Math.max(1, videoMeta.duration || 15);
+      // 6% safety margin for MP4 moov + container overhead
+      const totalKbps = Math.floor((mb * 0.94 * 8192) / dur);
+      const audioKbps = muteChk.checked ? 0 : (totalKbps < 260 ? 64 : (totalKbps < 650 ? 96 : 128));
+      const videoKbps = Math.max(60, totalKbps - audioKbps);
+      let targetW = 0;
+      const mode = scaleSel.value;
+      if (mode === '1280') targetW = 1280;
+      else if (mode === '854') targetW = 854;
+      else if (mode === 'auto') {
+        if (videoKbps < 450) targetW = 854;
+        else if (videoKbps < 1300) targetW = 1280;
+      }
+      const srcInfo = `${formatBytes(currentFile.size)} · ${videoMeta.duration ? videoMeta.duration.toFixed(1) + '秒' : '未知时长'} · ${videoMeta.width ? videoMeta.width + '×' + videoMeta.height : '视频'}`;
+      const resLabel = targetW > 0 ? `自动限宽 ${targetW}px` : '保持原分辨率';
+      planBox.style.display = 'block';
+      planBox.innerHTML = `<strong>源视频：</strong>${srcInfo}<br><strong>本地预算：</strong>视频码率约 <code>${videoKbps} kbps</code>${audioKbps ? ` + 音频 <code>${audioKbps} kbps</code>` : '（静音）'} · ${resLabel}`;
+      return { mb, videoKbps, audioKbps, targetW };
+    }
+
+    window.setTargetMB = (mb, btn) => {
+      document.querySelectorAll('.vc-chip').forEach(b => b.classList.toggle('active', b === btn));
+      customMb.value = mb;
+      computePlan();
+    };
+
+    customMb.addEventListener('input', () => {
+      document.querySelectorAll('.vc-chip').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.mb) === parseFloat(customMb.value)));
+      computePlan();
+    });
+    scaleSel.addEventListener('change', computePlan);
+    muteChk.addEventListener('change', computePlan);
+
+    async function handleFile(file) {
+      if (!file) return;
+      currentFile = file;
+      document.getElementById('vc-file-label').textContent = `${file.name} (${formatBytes(file.size)})`;
+      videoMeta = await probeVideoMeta(file);
+      computePlan();
+    }
+
+    const drop = document.getElementById('vc-drop');
+    const inp = document.getElementById('vc-file');
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault(); drop.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    inp.addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    window.startCompress = async () => {
+      if (!currentFile) {
+        CleanTools.showToast('请先选择要压缩的视频文件');
+        return;
+      }
+      const plan = computePlan();
+      const btn = document.getElementById('vc-run-btn');
+      const pWrap = document.getElementById('vc-prog-wrap');
+      const pText = document.getElementById('vc-prog-text');
+      const pBar = document.getElementById('vc-prog-bar');
+      btn.disabled = true;
+      pWrap.style.display = 'block';
+      pBar.style.width = '5%';
+      pText.textContent = '正在懒加载浏览器本地 FFmpeg 引擎...';
+
+      try {
+        const { getLazyFFmpeg } = await import('./assets/js/lazy-ffmpeg.mjs');
+        const ff = await getLazyFFmpeg({
+          onDownloadProgress: (loaded, total) => {
+            const pct = total ? Math.min(99, Math.round((loaded / total) * 100)) : 50;
+            pBar.style.width = pct + '%';
+            pText.textContent = `首次缓存本地转码引擎：${(loaded / 1048576).toFixed(1)} MB${total ? ' / ' + (total / 1048576).toFixed(1) + ' MB' : ''} (${pct}%)`;
+          },
+          onExecProgress: ({ progress }) => {
+            if (typeof progress === 'number' && !Number.isNaN(progress)) {
+              const pct = Math.max(1, Math.min(99, Math.round(progress * 100)));
+              pBar.style.width = pct + '%';
+              pText.textContent = `正在本地高速压缩视频：${pct}%`;
+            }
+          }
+        });
+
+        pBar.style.width = '8%';
+        pText.textContent = '写入视频到沙盒内存...';
+        const inName = `in.${safeExt(currentFile.name, 'mp4')}`;
+        const outName = 'out_compressed.mp4';
+        const buf = new Uint8Array(await currentFile.arrayBuffer());
+        await ff.writeFile(inName, buf);
+
+        const args = ['-i', inName, '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', `${plan.videoKbps}k`, '-maxrate', `${Math.round(plan.videoKbps * 1.25)}k`, '-bufsize', `${Math.round(plan.videoKbps * 2)}k`, '-pix_fmt', 'yuv420p'];
+        if (plan.targetW > 0) {
+          args.push('-vf', `scale='min(${plan.targetW},iw)':-2`);
+        }
+        if (plan.audioKbps === 0) {
+          args.push('-an');
+        } else {
+          args.push('-c:a', 'aac', '-b:a', `${plan.audioKbps}k`, '-ac', '2');
+        }
+        args.push('-movflags', '+faststart', outName);
+
+        const ret = await ff.exec(args);
+        if (ret !== 0) throw new Error('FFmpeg exited with code ' + ret);
+
+        const data = await ff.readFile(outName);
+        try { await ff.deleteFile(inName); await ff.deleteFile(outName); } catch (_) {}
+
+        const outBlob = new Blob([data.buffer], { type: 'video/mp4' });
+        if (outUrl) URL.revokeObjectURL(outUrl);
+        outUrl = URL.createObjectURL(outBlob);
+
+        const stage = document.getElementById('vc-stage');
+        stage.innerHTML = '';
+        const vid = document.createElement('video');
+        vid.controls = true;
+        vid.src = outUrl;
+        stage.appendChild(vid);
+
+        const dl = document.getElementById('vc-dl-btn');
+        const baseName = currentFile.name.replace(/\.[^.]+$/, '');
+        dl.href = outUrl;
+        dl.download = `${baseName}_${plan.mb}MB.mp4`;
+        dl.style.display = 'inline-flex';
+
+        const savedPct = currentFile.size > 0 ? Math.max(0, Math.round((1 - outBlob.size / currentFile.size) * 100)) : 0;
+        document.getElementById('vc-out-stat').textContent = `${formatBytes(outBlob.size)}（原 ${formatBytes(currentFile.size)}，省 ${savedPct}%）`;
+        pBar.style.width = '100%';
+        pText.textContent = `✅ 压缩完成！成品体积 ${formatBytes(outBlob.size)}`;
+        CleanTools.showToast(`视频压缩完成：${formatBytes(outBlob.size)}`);
+      } catch (err) {
+        console.error(err);
+        pText.textContent = '❌ 压缩失败：请检查视频编码或刷新重试（超大视频建议分片）';
+        CleanTools.showToast('压缩失败，请重试');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MP4 一键提取 MP3 音频 — 视频转 MP3/WAV/M4A·免上传无损音质 | 不烧心免费工具</title>
+  <meta name="description" content="免费纯本地视频提取音频工具：把 MP4、MOV、WebM、MKV 视频中的人声、网课录音或背景音乐一键提取导出为 MP3 (128k/192k/320k)、WAV 或 M4A，免登录、绝不上传、无时长限制。">
+  <meta name="keywords" content="MP4转MP3,视频提取音频,视频转MP3,从视频提取背景音乐,网课视频转音频,MP4提取人声,免费视频转音频不上传">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/video-to-mp3">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/video-to-mp3">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/video-to-mp3">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/video-to-mp3">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MP4 一键提取 MP3 音频 — 视频转音频免上传极速提取 | 不烧心免费工具">
+  <meta property="og:description" content="无需把几百兆的网课录像上传服务器，直接在浏览器内存把 MP4/MOV 提取为 MP3、WAV 或 M4A 音频并在线试听下载。">
+  <meta property="og:url" content="https://tools.ucncn.cn/video-to-mp3">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MP4 一键提取 MP3 音频",
+        "alternateName": "Video to MP3 Audio Extractor",
+        "url": "https://tools.ucncn.cn/video-to-mp3",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "纯浏览器本地运行的单点视频提取音频工具，支持导出 MP3 (128/192/320 kbps)、无损 WAV 与 M4A。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "视频提取音频支持哪些视频格式？会压缩音质吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持常见 MP4、MOV、WebM、MKV、AVI 与手机录屏文件。默认提供 192 kbps MP3（兼顾大小与清晰度），也可以选 320 kbps 高品 MP3 或未压缩 WAV 原音导出。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持提取多长或几个 G 的网课视频吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "没有人工时长门槛，只要浏览器内存足够容纳源文件即可本地抽离音轨；通常 500MB 以内的视频提取速度极快。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 920px; margin: 0; }
+
+    .va-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: 24px; align-items: start; margin-bottom: 32px; }
+    @media (max-width: 900px) { .va-workbench { grid-template-columns: 1fr; } }
+
+    .va-panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px; }
+    .va-drop { border: 2px dashed var(--border-regular); border-radius: var(--radius-md); background: var(--bg-surface-alt); padding: 28px 16px; text-align: center; cursor: pointer; position: relative; transition: all var(--transition-fast); margin-bottom: 16px; }
+    .va-drop:hover, .va-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .va-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .va-label { font-size: 0.84rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .va-select { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.88rem; margin-bottom: 16px; }
+    .va-btn { padding: 11px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all var(--transition-fast); }
+    .va-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; width: 100%; }
+    .va-btn.primary:hover { background: var(--primary-hover); }
+    .va-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .va-prog-wrap { display: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); border: 1px solid var(--border-light); }
+    .va-prog-bar-bg { height: 8px; border-radius: 99px; background: var(--border-light); overflow: hidden; margin-top: 6px; }
+    .va-prog-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+
+    .va-result-box { min-height: 220px; border-radius: var(--radius-md); background: var(--bg-surface-alt); border: 1px solid var(--border-light); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; gap: 14px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/video-to-mp3" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：音视频绝不上传服务器">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 工具大厅</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🎵 MP4 一键提取 MP3 音频</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            MP3 / WAV / M4A · 极速本地抽取 · 不传服务器
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          把网课录像、MV 短视频、播客录屏或会议回放瞬间剥离出纯净音轨。支持导出通用 MP3、无损 WAV 与苹果 M4A，无需排队上传大体积视频，纯本地毫秒响应。
+        </p>
+      </div>
+
+      <section class="va-workbench">
+        <div class="va-panel">
+          <div class="va-drop" id="va-drop">
+            <input type="file" id="va-file" accept="video/*">
+            <div style="font-size:1.8rem; margin-bottom:6px;">🎧</div>
+            <div style="font-size:0.94rem; font-weight:700; color:var(--text-main);" id="va-file-label">点击选择或拖入视频文件 (MP4 / MOV / WebM / MKV)</div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">零视频重编码，比压缩视频快 10 倍，不消耗流量上传</div>
+          </div>
+
+          <label class="va-label" for="va-fmt"><span>输出音频格式与音质</span><span id="va-src-meta" style="color:var(--text-muted); font-weight:500;"></span></label>
+          <select id="va-fmt" class="va-select">
+            <option value="mp3_192" selected>MP3 标准高音质 (192 kbps · 通用推荐)</option>
+            <option value="mp3_320">MP3 发烧极品音质 (320 kbps)</option>
+            <option value="mp3_128">MP3 轻量化语音 (128 kbps · 适合网课/播客)</option>
+            <option value="m4a">M4A / AAC (192 kbps · 苹果设备友好)</option>
+            <option value="wav">WAV 未压缩无损母带 (体积较大)</option>
+          </select>
+
+          <button type="button" id="va-run-btn" class="va-btn primary" onclick="extractAudio()">🎵 一键提取纯音频</button>
+
+          <div id="va-prog-wrap" class="va-prog-wrap">
+            <div id="va-prog-text" style="font-size:0.8rem; font-weight:700; color:var(--text-main);">准备就绪</div>
+            <div class="va-prog-bar-bg"><div id="va-prog-bar" class="va-prog-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="va-panel">
+          <div class="va-label">
+            <span>提取结果在线试听与下载</span>
+            <span id="va-out-stat" style="color:var(--primary);">等待提取</span>
+          </div>
+          <div class="va-result-box" id="va-result-box">
+            <div style="color:var(--text-muted); font-size:0.88rem;">拖入视频并点击「一键提取纯音频」<br>提取后的 MP3 将在此直接播放试听</div>
+          </div>
+          <div style="margin-top:14px;">
+            <a id="va-dl-btn" class="va-btn primary" style="display:none; text-decoration:none;" download="audio.mp3">⬇ 下载提取后的音频</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
+          <h2>📖 浏览器本地从视频提取 MP3 / 音频使用指南</h2>
+          <p>
+            当你想把 B 站缓存、网课视频、演唱会片段或手机拍的会议录像变成随时可以锁屏听的 MP3 音频，或提取 BGM 放进剪辑软件时，传统网站往往要求先把 300MB 的视频完整上传到云服务器，不仅耗时久，还可能受限于免费 5 分钟或每天 2 次额度。
+          </p>
+          <p>
+            本工具使用按需懒加载的本地 <strong>FFmpeg WebAssembly</strong> 引擎（附带 <code>libmp3lame</code> 专业 MP3 编码器），完全跳过耗时的视频画面解码，仅针对音频流在本地进行分离与编码，因此提取一段 10 分钟的视频往往只需数秒。支持网课人声常用的轻量 <code>128 kbps MP3</code>、音乐推荐的 <code>192~320 kbps MP3</code>，以及后续用于专业混音的 <code>16-bit WAV</code> 无损格式。
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 演讲网课和音乐提取分别选哪种参数？</h3>
+              <p style="margin: 0; font-size: 0.86rem;">纯人声网课、播客或会议纪要选 <strong>MP3 128 kbps</strong>，音质通透且 1 小时录音仅约 55 MB；音乐、演唱或配音素材推荐 <strong>192 kbps / 320 kbps MP3</strong> 或直接导出 <strong>WAV</strong>。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 提取出来没声音或报错是怎么回事？</h3>
+              <p style="margin: 0; font-size: 0.86rem;">说明原始视频本身是一段无音轨的纯画面视频（例如屏幕 GIF 转换来的 MP4 或已消音素材），因此没有可供抽取的音频流。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开视频提取 MP3 使用指南与常见问题</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script type="module">
+    import { probeVideoMeta, formatBytes, safeExt } from './assets/js/lazy-ffmpeg.mjs';
+
+    const wrap = document.getElementById('guideCollapseWrapper');
+    const btnToggle = document.getElementById('btnToggleGuide');
+    const txtToggle = document.getElementById('guideToggleText');
+    if (btnToggle && wrap) {
+      btnToggle.addEventListener('click', () => {
+        const collapsed = wrap.classList.contains('collapsed');
+        wrap.classList.toggle('collapsed', !collapsed);
+        txtToggle.textContent = collapsed ? '🔼 收起视频提取 MP3 使用指南与常见问题' : '📖 展开视频提取 MP3 使用指南与常见问题';
+      });
+    }
+
+    let currentFile = null;
+    let outUrl = '';
+
+    async function handleFile(file) {
+      if (!file) return;
+      currentFile = file;
+      document.getElementById('va-file-label').textContent = `${file.name} (${formatBytes(file.size)})`;
+      const meta = await probeVideoMeta(file);
+      document.getElementById('va-src-meta').textContent = meta.duration ? `时长约 ${meta.duration.toFixed(1)} 秒` : '';
+    }
+
+    const drop = document.getElementById('va-drop');
+    const inp = document.getElementById('va-file');
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault(); drop.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    inp.addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    const FMT_CFG = {
+      mp3_192: { ext: 'mp3', mime: 'audio/mpeg', args: ['-vn', '-c:a', 'libmp3lame', '-b:a', '192k'] },
+      mp3_320: { ext: 'mp3', mime: 'audio/mpeg', args: ['-vn', '-c:a', 'libmp3lame', '-b:a', '320k'] },
+      mp3_128: { ext: 'mp3', mime: 'audio/mpeg', args: ['-vn', '-c:a', 'libmp3lame', '-b:a', '128k'] },
+      m4a: { ext: 'm4a', mime: 'audio/mp4', args: ['-vn', '-c:a', 'aac', '-b:a', '192k'] },
+      wav: { ext: 'wav', mime: 'audio/wav', args: ['-vn', '-c:a', 'pcm_s16le'] }
+    };
+
+    window.extractAudio = async () => {
+      if (!currentFile) {
+        CleanTools.showToast('请先选择要提取音频的视频');
+        return;
+      }
+      const cfg = FMT_CFG[document.getElementById('va-fmt').value] || FMT_CFG.mp3_192;
+      const btn = document.getElementById('va-run-btn');
+      const pWrap = document.getElementById('va-prog-wrap');
+      const pText = document.getElementById('va-prog-text');
+      const pBar = document.getElementById('va-prog-bar');
+      btn.disabled = true;
+      pWrap.style.display = 'block';
+      pBar.style.width = '5%';
+      pText.textContent = '正在懒加载本地音频分离引擎...';
+
+      try {
+        const { getLazyFFmpeg } = await import('./assets/js/lazy-ffmpeg.mjs');
+        const ff = await getLazyFFmpeg({
+          onDownloadProgress: (loaded, total) => {
+            const pct = total ? Math.min(99, Math.round((loaded / total) * 100)) : 50;
+            pBar.style.width = pct + '%';
+            pText.textContent = `首次缓存本地引擎：${(loaded / 1048576).toFixed(1)} MB${total ? ' / ' + (total / 1048576).toFixed(1) + ' MB' : ''} (${pct}%)`;
+          },
+          onExecProgress: ({ progress }) => {
+            if (typeof progress === 'number' && !Number.isNaN(progress)) {
+              const pct = Math.max(1, Math.min(99, Math.round(progress * 100)));
+              pBar.style.width = pct + '%';
+              pText.textContent = `正在提取音轨并编码 ${cfg.ext.toUpperCase()}：${pct}%`;
+            }
+          }
+        });
+
+        pBar.style.width = '10%';
+        pText.textContent = '读取视频流...';
+        const inName = `in.${safeExt(currentFile.name, 'mp4')}`;
+        const outName = `out.${cfg.ext}`;
+        await ff.writeFile(inName, new Uint8Array(await currentFile.arrayBuffer()));
+
+        const ret = await ff.exec(['-i', inName, ...cfg.args, outName]);
+        if (ret !== 0) throw new Error('Audio extraction failed (video may have no audio track)');
+
+        const data = await ff.readFile(outName);
+        try { await ff.deleteFile(inName); await ff.deleteFile(outName); } catch (_) {}
+
+        const blob = new Blob([data.buffer], { type: cfg.mime });
+        if (outUrl) URL.revokeObjectURL(outUrl);
+        outUrl = URL.createObjectURL(blob);
+
+        const box = document.getElementById('va-result-box');
+        box.innerHTML = `<div style="font-size:2rem;">🎶</div><div style="font-weight:700; color:var(--text-main);">${currentFile.name.replace(/\.[^.]+$/, '')}.${cfg.ext}</div>`;
+        const aud = document.createElement('audio');
+        aud.controls = true;
+        aud.style.width = '100%';
+        aud.src = outUrl;
+        box.appendChild(aud);
+
+        const dl = document.getElementById('va-dl-btn');
+        dl.href = outUrl;
+        dl.download = `${currentFile.name.replace(/\.[^.]+$/, '')}.${cfg.ext}`;
+        dl.style.display = 'inline-flex';
+        document.getElementById('va-out-stat').textContent = `${cfg.ext.toUpperCase()} · ${formatBytes(blob.size)}`;
+        pBar.style.width = '100%';
+        pText.textContent = `✅ 音轨提取成功！(${formatBytes(blob.size)})`;
+        CleanTools.showToast(`已成功提取 ${cfg.ext.toUpperCase()} 音频！`);
+      } catch (err) {
+        console.error(err);
+        pText.textContent = '❌ 提取失败：原视频可能没有音轨或编码格式受限';
+        CleanTools.showToast('提取失败，请检查视频是否包含音频');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

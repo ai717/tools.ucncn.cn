@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mute Video Online - Remove Audio Track Losslessly | NoHeartburn Tools</title>
+  <meta name="description" content="Free client-side video muter: strip audio tracks from MP4, MOV, or WebM videos without re-encoding video quality. Zero watermarks, zero uploads, 100% browser private.">
+  <meta name="keywords" content="mute video online, remove audio from video, strip audio track mp4, lossless mute video no upload, silent video maker">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/mute-video">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/mute-video">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/mute-video">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/mute-video">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mute Video Online - Lossless Audio Track Removal | NoHeartburn Tools">
+  <meta property="og:description" content="Instantly remove background noise or voice from videos in your browser without re-encoding video frames or uploading private clips.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/mute-video">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mute Video Online",
+        "url": "https://tools.ucncn.cn/en/mute-video",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en",
+        "description": "Free client-side tool that removes the audio stream from MP4, MOV, and WebM videos using stream copy with zero quality loss.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does muting a video reduce its video quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Lossless stream copy (-c:v copy -an) copies original video frames bit-for-bit while discarding only the audio stream."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can someone unmute the exported video later?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The audio stream is permanently stripped from the container rather than merely muted in playback metadata."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title { font-size: 1.85rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 12px; margin: 0 0 10px 0; letter-spacing: -0.02em; flex-wrap: wrap; }
+    .tool-page-desc { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 920px; margin: 0; }
+
+    .mv-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 32px; }
+    @media (max-width: 900px) { .mv-workbench { grid-template-columns: 1fr; } }
+
+    .mv-panel { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px; }
+    .mv-drop { border: 2px dashed var(--border-regular); border-radius: var(--radius-md); background: var(--bg-surface-alt); padding: 28px 16px; text-align: center; cursor: pointer; position: relative; transition: all var(--transition-fast); margin-bottom: 16px; }
+    .mv-drop:hover, .mv-drop.dragover { border-color: var(--primary); background: var(--primary-light); }
+    .mv-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    .mv-label { font-size: 0.84rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .mv-select { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-regular); background: var(--bg-surface-alt); color: var(--text-main); font-size: 0.88rem; margin-bottom: 16px; }
+    .mv-btn { padding: 11px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 700; border: 1px solid var(--border-regular); background: #fff; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all var(--transition-fast); }
+    .mv-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; width: 100%; }
+    .mv-btn.primary:hover { background: var(--primary-hover); }
+    .mv-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .mv-prog-wrap { display: none; margin-top: 12px; padding: 12px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); border: 1px solid var(--border-light); }
+    .mv-prog-bar-bg { height: 8px; border-radius: 99px; background: var(--border-light); overflow: hidden; margin-top: 6px; }
+    .mv-prog-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s; }
+
+    .mv-stage { min-height: 260px; border-radius: var(--radius-md); background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px; }
+    .mv-stage video { width: 100%; max-height: 360px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="Back to NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../mute-video" class="lang-switch-btn" title="Switch to Chinese version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="100% Client-Side Sandbox: Files never leave your device">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link"><span>🏠 Tools Hub</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>🔇 Mute Video Online (Strip Audio Track)</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            Lossless Stream Copy · No Watermark · Zero Uploads
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Permanently remove ambient wind, keyboard noise, or private background voices before sharing clips online. Uses lossless video stream copy by default so every pixel remains untouched and finishes in seconds.
+        </p>
+      </div>
+
+      <section class="mv-workbench">
+        <div class="mv-panel">
+          <div class="mv-drop" id="mv-drop">
+            <input type="file" id="mv-file" accept="video/*">
+            <div style="font-size:1.8rem; margin-bottom:6px;">🎞️</div>
+            <div style="font-size:0.94rem; font-weight:700; color:var(--text-main);" id="mv-file-label">Click or drop a video file (MP4 / MOV / WebM)</div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Lazy-loaded FFmpeg WASM · Preserves 100% original clarity</div>
+          </div>
+
+          <label class="mv-label" for="mv-mode"><span>Audio Removal Mode</span><span id="mv-src-meta" style="color:var(--text-muted); font-weight:500;"></span></label>
+          <select id="mv-mode" class="mv-select">
+            <option value="copy" selected>⚡ Lossless Stream Copy (Zero video re-encoding, fastest)</option>
+            <option value="compat">🔄 Re-encode Compatible MP4 (Use if source is exotic codec)</option>
+          </select>
+
+          <button type="button" id="mv-run-btn" class="mv-btn primary" onclick="muteVideoNow()">🔇 Remove Audio Track</button>
+
+          <div id="mv-prog-wrap" class="mv-prog-wrap">
+            <div id="mv-prog-text" style="font-size:0.8rem; font-weight:700; color:var(--text-main);">Ready</div>
+            <div class="mv-prog-bar-bg"><div id="mv-prog-bar" class="mv-prog-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="mv-panel">
+          <div class="mv-label">
+            <span>Silent Video Output Preview</span>
+            <span id="mv-out-stat" style="color:var(--primary);">Waiting</span>
+          </div>
+          <div class="mv-stage" id="mv-stage">
+            <div style="color:#94a3b8; font-size:0.88rem; text-align:center; padding:24px;">Drop a clip and click "Remove Audio Track"<br>Your silent, watermark-free video appears here</div>
+          </div>
+          <div style="margin-top:14px;">
+            <a id="mv-dl-btn" class="mv-btn primary" style="display:none; text-decoration:none;" download="muted.mp4">⬇ Download Muted Video</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
+          <h2>📖 Lossless Video Muting Explained</h2>
+          <p>
+            Screen recordings, smartphone clips, and dashcam footage frequently pick up distracting room chatter, mic hum, or wind gusts. Traditional desktop editors force you to render the entire timeline again—wasting minutes and degrading video sharpness.
+          </p>
+          <p>
+            This focused single-purpose utility loads FFmpeg WebAssembly lazily inside your browser only after you choose a file and defaults to stream copy (`-c:v copy -an`), copying compressed video frames byte-for-byte into a fresh file with the audio track completely removed. Zero uploads, zero watermarks, and smaller resulting file sizes.
+          </p>
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Why use Lossless Stream Copy by default?</h3>
+              <p style="margin: 0; font-size: 0.86rem;">Because video pixels are never decoded or re-compressed, a 60 MB clip finishes in 2–3 seconds with 100% original resolution and frame rate intact.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ When should I switch to Compatible MP4?</h3>
+              <p style="margin: 0; font-size: 0.86rem;">Pick Compatible MP4 if your source file uses an uncommon container/codec (like old AVI/MKV or certain camera codecs) that fails direct playback in browsers.</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Expand Video Muting Guide &amp; FAQ</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script type="module">
+    import { probeVideoMeta, formatBytes, safeExt } from '../assets/js/lazy-ffmpeg.mjs';
+
+    const wrap = document.getElementById('guideCollapseWrapper');
+    const btnToggle = document.getElementById('btnToggleGuide');
+    const txtToggle = document.getElementById('guideToggleText');
+    if (btnToggle && wrap) {
+      btnToggle.addEventListener('click', () => {
+        const collapsed = wrap.classList.contains('collapsed');
+        wrap.classList.toggle('collapsed', !collapsed);
+        txtToggle.textContent = collapsed ? '🔼 Collapse Video Muting Guide & FAQ' : '📖 Expand Video Muting Guide & FAQ';
+      });
+    }
+
+    let currentFile = null;
+    let outUrl = '';
+
+    async function handleFile(file) {
+      if (!file) return;
+      currentFile = file;
+      document.getElementById('mv-file-label').textContent = `${file.name} (${formatBytes(file.size)})`;
+      const meta = await probeVideoMeta(file);
+      document.getElementById('mv-src-meta').textContent = meta.duration ? `${meta.width}×${meta.height} · ${meta.duration.toFixed(1)}s` : '';
+    }
+
+    const drop = document.getElementById('mv-drop');
+    const inp = document.getElementById('mv-file');
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault(); drop.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+    inp.addEventListener('change', e => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    window.muteVideoNow = async () => {
+      if (!currentFile) {
+        CleanTools.showToast('Please select a video file first');
+        return;
+      }
+      const mode = document.getElementById('mv-mode').value;
+      const btn = document.getElementById('mv-run-btn');
+      const pWrap = document.getElementById('mv-prog-wrap');
+      const pText = document.getElementById('mv-prog-text');
+      const pBar = document.getElementById('mv-prog-bar');
+      btn.disabled = true;
+      pWrap.style.display = 'block';
+      pBar.style.width = '5%';
+      pText.textContent = 'Lazy-loading local video engine...';
+
+      try {
+        const { getLazyFFmpeg } = await import('../assets/js/lazy-ffmpeg.mjs');
+        const ff = await getLazyFFmpeg({
+          onDownloadProgress: (loaded, total) => {
+            const pct = total ? Math.min(99, Math.round((loaded / total) * 100)) : 50;
+            pBar.style.width = pct + '%';
+            pText.textContent = `Caching FFmpeg core: ${(loaded / 1048576).toFixed(1)} MB${total ? ' / ' + (total / 1048576).toFixed(1) + ' MB' : ''} (${pct}%)`;
+          },
+          onExecProgress: ({ progress }) => {
+            if (typeof progress === 'number' && !Number.isNaN(progress)) {
+              const pct = Math.max(1, Math.min(99, Math.round(progress * 100)));
+              pBar.style.width = pct + '%';
+              pText.textContent = `Stripping audio track: ${pct}%`;
+            }
+          }
+        });
+
+        const ext = safeExt(currentFile.name, 'mp4');
+        const inName = `in.${ext}`;
+        const outExt = (mode === 'copy' && ext === 'webm') ? 'webm' : 'mp4';
+        const outMime = outExt === 'webm' ? 'video/webm' : 'video/mp4';
+        const outName = `muted.${outExt}`;
+
+        pBar.style.width = '12%';
+        pText.textContent = 'Stripping audio stream...';
+        await ff.writeFile(inName, new Uint8Array(await currentFile.arrayBuffer()));
+
+        const args = mode === 'copy'
+          ? (outExt === 'webm' ? ['-i', inName, '-c:v', 'copy', '-an', outName] : ['-i', inName, '-c:v', 'copy', '-an', '-movflags', '+faststart', outName])
+          : ['-i', inName, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', outName];
+
+        const ret = await ff.exec(args);
+        if (ret !== 0) throw new Error('Mute video failed with code ' + ret);
+
+        const data = await ff.readFile(outName);
+        try { await ff.deleteFile(inName); await ff.deleteFile(outName); } catch (_) {}
+
+        const blob = new Blob([data.buffer], { type: outMime });
+        if (outUrl) URL.revokeObjectURL(outUrl);
+        outUrl = URL.createObjectURL(blob);
+
+        const stage = document.getElementById('mv-stage');
+        stage.innerHTML = '';
+        const vid = document.createElement('video');
+        vid.controls = true;
+        vid.src = outUrl;
+        stage.appendChild(vid);
+
+        const dl = document.getElementById('mv-dl-btn');
+        dl.href = outUrl;
+        dl.download = `${currentFile.name.replace(/\.[^.]+$/, '')}_muted.${outExt}`;
+        dl.style.display = 'inline-flex';
+        document.getElementById('mv-out-stat').textContent = `Silent ${outExt.toUpperCase()} · ${formatBytes(blob.size)}`;
+        pBar.style.width = '100%';
+        pText.textContent = `✅ Audio track removed (${formatBytes(blob.size)})`;
+        CleanTools.showToast('Video muted cleanly with zero quality loss!');
+      } catch (err) {
+        console.error(err);
+        pText.textContent = '❌ Direct mute failed; try switching to Compatible MP4 mode';
+        CleanTools.showToast('Failed; try Compatible MP4 mode');
+      } finally {
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
