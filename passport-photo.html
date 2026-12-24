@@ -12,9 +12,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>证件照裁剪、换底色与 6 寸冲印排版神器 — 一寸/二寸/考公签证 | 不烧心免费工具</title>
-  <meta name="description" content="免费纯本地证件照制作工具：内置一寸、二寸、护照、美签、考公教资标准尺寸预设，支持红/蓝/白底一键智能换底、人像头肩对齐辅助线、6寸照片多张冲印排版与考公文件体积压缩。">
-  <meta name="keywords" content="证件照制作,一寸证件照尺寸,二寸证件照,证件照换底色,6寸证件照排版,考公证件照,签证照片裁剪,纯本地证件照">
+  <title>智能证件照换底与 300 DPI 6寸冲印排版 — 一寸/二寸/小二寸/签证 AI 抠图 | 不烧心免费工具</title>
+  <meta name="description" content="免费纯前端智能证件照制作工具：浏览器本地运行 AI 抠图自动去除复杂背景，一键换红/蓝/白底，精确按一寸、二寸、小二寸、护照与签证 300 DPI 标准裁剪，自动排满 6 寸相纸（1800×1200 px 含白色裁剪间隙线）导出，网上/打印店 1 元洗一版。">
+  <meta name="keywords" content="智能证件照,证件照AI抠图换底,一寸证件照,二寸证件照,小二寸证件照,6寸证件照排版,300DPI冲印排版,证件照红蓝白底,纯本地证件照">
   <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#386641">
@@ -39,13 +39,13 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "证件照裁剪、换底与 6 寸冲印排版工具",
-        "alternateName": "ID & Passport Photo Maker",
+        "name": "智能证件照 AI 换底与 6 寸冲印排版工具",
+        "alternateName": "AI ID & Passport Photo Maker",
         "url": "https://tools.ucncn.cn/passport-photo",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All",
         "inLanguage": "zh-CN",
-        "description": "纯本地运行的证件照规格裁剪、背景换色与 6 寸冲印排版生成器。",
+        "description": "浏览器本地运行 AI 人像抠图换红/蓝/白底，支持一寸、二寸、小二寸、护照及签证裁剪，并按严格 300 DPI 写入元数据与白色剪裁间隙线生成 1800×1200 6寸冲印排版图。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
       },
       {
@@ -219,13 +219,13 @@
           返回工具大厅
         </a>
         <h1 class="tool-page-title">
-          <span>🪪 证件照尺寸裁剪、换底与 6 寸冲印排版</span>
+          <span>🪪 智能证件照 AI 换底与 6 寸冲印排版</span>
           <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
-            一寸 / 二寸 / 签证 · 纯前端不传人像
+            一寸 / 二寸 / 小二寸 / 300 DPI · 浏览器本地 AI
           </span>
         </h1>
         <p class="tool-page-desc">
-          拖入纯色墙面拍摄的人像正面照，一键裁剪为一寸、二寸、护照、考公教资或美国签证标准尺寸，支持红/蓝/白底本地快速替换，并自动拼好 6 寸冲印版（含裁切线），几毛钱即可去照相馆冲印一版！
+          自己拍张正面照，浏览器本地运行 AI 智能抠图换红/蓝/白底，按一寸、二寸、小二寸、护照或签证标准裁好，并严格写入 300 DPI 冲印元数据与白色剪裁间隙线，排满 6 寸标准相纸（1800×1200 像素），拿去打印店/网店 1 块钱洗一版！
         </p>
       </div>
 
@@ -250,18 +250,27 @@
           <div class="pp-sec">
             <label class="pp-label" for="pp-spec"><span>1. 证件照规格（300 DPI）</span><span id="pp-px-badge" style="color:var(--primary);">295×413 px</span></label>
             <select id="pp-spec" class="pp-select">
-              <option value="295,413,一寸标准 (25×35mm)" selected>一寸标准 (25×35mm · 295×413 px)</option>
+              <option value="295,413,一寸标准 (25×35mm)" selected>标准一寸 (25×35mm · 295×413 px)</option>
               <option value="260,378,小一寸 (22×32mm)">小一寸 / 驾照 (22×32mm · 260×378 px)</option>
-              <option value="390,567,大一寸 / 护照 (33×48mm)">大一寸 / 护照 / 港澳通行证 (33×48mm · 390×567 px)</option>
+              <option value="390,567,大一寸 / 中国护照 (33×48mm)">大一寸 / 中国护照 (33×48mm · 390×567 px)</option>
+              <option value="413,531,小二寸 / 签证 (35×45mm)">小二寸 / 申根日韩签证 (35×45mm · 413×531 px)</option>
               <option value="413,579,标准二寸 (35×49mm)">标准二寸 (35×49mm · 413×579 px)</option>
-              <option value="413,531,申根签证 (35×45mm)">申根 / 日韩澳签证 (35×45mm · 413×531 px)</option>
-              <option value="600,600,美国签证 (51×51mm)">美国签证 2×2 英寸 (600×600 px)</option>
-              <option value="413,531,教资/四六级报名">教资 / 四六级 / 考公标准 (413×531 px)</option>
+              <option value="600,600,美国签证 (51×51mm)">美国签证 2×2 英寸 (51×51mm · 600×600 px)</option>
+              <option value="413,531,教资/四六级/考公">教资 / 四六级 / 考公 (35×45mm · 413×531 px)</option>
             </select>
           </div>
 
           <div class="pp-sec">
-            <div class="pp-label"><span>2. 一键换底色（边缘连通填充）</span></div>
+            <div class="pp-label"><span>2. 智能抠图与一键换底色</span><span id="pp-matting-badge" style="font-size:0.72rem; color:var(--primary); font-weight:600;">极速纯色 / 本地AI可选</span></div>
+            <button type="button" id="pp-ai-cutout-btn" class="pp-btn primary" style="width:100%; margin-bottom:10px; padding:9px 12px;" onclick="runInPageAiCutout()">
+              🪄 AI 智能抠人像换底（复杂背景一键清）
+            </button>
+            <div id="pp-ai-progress" style="display:none; margin-bottom:10px; padding:8px 10px; border-radius:var(--radius-sm); background:var(--bg-surface-alt); border:1px solid var(--border-light);">
+              <div id="pp-ai-status" style="font-size:0.74rem; color:var(--text-main); margin-bottom:5px;">正在准备浏览器本地 AI 模型...</div>
+              <div style="height:6px; background:var(--border-light); border-radius:99px; overflow:hidden;">
+                <div id="pp-ai-bar" style="height:100%; width:0%; background:var(--primary); transition:width 0.2s;"></div>
+              </div>
+            </div>
             <div class="pp-bg-grid">
               <button type="button" class="pp-bg-btn active" data-bg="orig" onclick="setBgMode('orig', this)">
                 <span class="pp-swatch" style="background:linear-gradient(135deg,#e2e8f0,#94a3b8);"></span><span>原图背景</span>
@@ -332,15 +341,16 @@
 
             <div class="pp-box">
               <div class="pp-box-title">
-                <span>6 寸相纸冲印排版 (1800×1200)</span>
+                <span>6 寸标准相纸排版 (1800×1200 · 300 DPI)</span>
                 <span id="pp-sheet-count" style="color:var(--primary);"></span>
               </div>
               <canvas id="pp-sheet-canvas" width="600" height="400"></canvas>
               <div class="pp-actions">
-                <button type="button" class="pp-btn primary" onclick="downloadPrintSheet()">🖨️ 下载 6 寸冲印排版大图</button>
+                <button type="button" class="pp-btn primary" onclick="downloadPrintSheet('image/jpeg')">🖨️ 下载 6 寸冲印 JPG (300 DPI)</button>
+                <button type="button" class="pp-btn" onclick="downloadPrintSheet('image/png')">⬇ 无损 PNG (300 DPI)</button>
               </div>
               <div style="font-size:0.74rem; color:var(--text-muted); margin-top:8px;">
-                含虚线裁切参考线，线上冲印或线下自助打印选“6 寸相纸满版”即可。
+                已写入 300 DPI 物理冲印头信息，并留好 2mm 白色剪裁间隙线与裁切定位线，洗出来尺寸不跑偏。
               </div>
             </div>
           </div>
@@ -408,7 +418,9 @@
   </footer>
 
   <script src="assets/js/common.js"></script>
-  <script>
+  <script src="assets/js/dpi-metadata.js"></script>
+  <script type="module">
+    import { removeBackground } from './assets/js/imgly-bg.mjs';
     (function () {
       var wrap = document.getElementById('guideCollapseWrapper');
       var btnToggle = document.getElementById('btnToggleGuide');
@@ -433,6 +445,9 @@
       var rotSlider = document.getElementById('pp-rot');
       var brightSlider = document.getElementById('pp-bright');
 
+      var origUploadedImg = null;
+      var aiCutoutImg = null;
+      var sourceBlobForAi = null;
       var sourceImg = null;
       var processedPortrait = null; // Canvas with optional background replaced
       var sourceIsTransparentCutout = false;
@@ -476,10 +491,11 @@
       }
 
       function rebuildProcessedPortrait() {
-        if (!sourceImg) return;
-        var sw = sourceImg.naturalWidth || sourceImg.width;
-        var sh = sourceImg.naturalHeight || sourceImg.height;
-        var maxWork = 960;
+        var activeImg = (bgMode === 'orig' && origUploadedImg) ? origUploadedImg : (aiCutoutImg || sourceImg);
+        if (!activeImg) return;
+        var sw = activeImg.naturalWidth || activeImg.width;
+        var sh = activeImg.naturalHeight || activeImg.height;
+        var maxWork = 1200;
         var s = Math.min(1, maxWork / Math.max(sw, sh));
         var w = Math.max(1, Math.round(sw * s));
         var h = Math.max(1, Math.round(sh * s));
@@ -487,9 +503,9 @@
         var off = document.createElement('canvas');
         off.width = w; off.height = h;
         var octx = off.getContext('2d');
-        octx.drawImage(sourceImg, 0, 0, w, h);
+        octx.drawImage(activeImg, 0, 0, w, h);
 
-        if (bgMode !== 'orig' && !sourceIsTransparentCutout) {
+        if (bgMode !== 'orig' && !aiCutoutImg && !sourceIsTransparentCutout) {
           var imgData = octx.getImageData(0, 0, w, h);
           var d = imgData.data;
           var tol = parseInt(tolSlider.value, 10) || 36;
@@ -611,15 +627,14 @@
           cropCtx.restore();
         }
 
-        // 2. Render 6-inch print sheet (1800 x 1200 px at 300 DPI)
+        // 2. Render 6-inch print sheet (1800 x 1200 px at strict 300 DPI)
         sheetCanvas.width = 1800;
         sheetCanvas.height = 1200;
         sheetCtx.fillStyle = '#ffffff';
         sheetCtx.fillRect(0, 0, 1800, 1200);
 
-        var gap = 22;
-        var margin = 48;
-        // Compare normal vs rotated 90deg grid count to maximize photos per 6-inch sheet
+        var gap = 24; // ~2.03mm white cutting gutter between every photo
+        var margin = 54; // ~4.57mm outer white bleed-safe border
         var colsA = Math.floor((1800 - margin * 2 + gap) / (specW + gap));
         var rowsA = Math.floor((1200 - margin * 2 + gap) / (specH + gap));
         var countA = colsA * rowsA;
@@ -640,7 +655,7 @@
         var startX = Math.round((1800 - gridW) / 2);
         var startY = Math.round((1200 - gridH) / 2);
 
-        document.getElementById('pp-sheet-count').textContent = '共排 ' + total + ' 张';
+        document.getElementById('pp-sheet-count').textContent = '共排 ' + total + ' 张 · 300 DPI';
 
         for (var r = 0; r < rows; r++) {
           for (var c = 0; c < cols; c++) {
@@ -655,26 +670,53 @@
               sheetCtx.drawImage(cleanSingle, x, y);
             }
             sheetCtx.restore();
+            // Subtle inner trim edge for white-bg visibility
             sheetCtx.strokeStyle = '#cbd5e1';
-            sheetCtx.lineWidth = 1.5;
-            sheetCtx.setLineDash([6, 4]);
-            sheetCtx.strokeRect(x, y, cellW, cellH);
+            sheetCtx.lineWidth = 1;
+            sheetCtx.strokeRect(x + 0.5, y + 0.5, cellW - 1, cellH - 1);
           }
         }
+
+        // White-gutter centered dashed cutting guides (so cutting never eats into photo pixels)
+        sheetCtx.save();
+        sheetCtx.strokeStyle = '#94a3b8';
+        sheetCtx.lineWidth = 1.5;
+        sheetCtx.setLineDash([10, 7]);
+        var gLeft = startX - gap / 2, gRight = startX + gridW + gap / 2;
+        var gTop = startY - gap / 2, gBottom = startY + gridH + gap / 2;
+        for (var c2 = 0; c2 <= cols; c2++) {
+          var gx = Math.round(startX - gap / 2 + c2 * (cellW + gap)) + 0.5;
+          sheetCtx.beginPath(); sheetCtx.moveTo(gx, Math.max(12, gTop - 18)); sheetCtx.lineTo(gx, Math.min(1188, gBottom + 18)); sheetCtx.stroke();
+        }
+        for (var r2 = 0; r2 <= rows; r2++) {
+          var gy = Math.round(startY - gap / 2 + r2 * (cellH + gap)) + 0.5;
+          sheetCtx.beginPath(); sheetCtx.moveTo(Math.max(12, gLeft - 18), gy); sheetCtx.lineTo(Math.min(1788, gRight + 18), gy); sheetCtx.stroke();
+        }
+        sheetCtx.restore();
+
+        // Micro print verification footer inside outer safe margin
+        sheetCtx.fillStyle = '#64748b';
+        sheetCtx.font = '600 18px sans-serif';
+        sheetCtx.textAlign = 'center';
+        sheetCtx.fillText('6寸标准相纸 (15.2×10.2cm · 1800×1200px · 300 DPI) · 单张 ' + specW + '×' + specH + 'px · 沿虚线白隙裁剪 · tools.ucncn.cn/passport-photo', 900, 1184);
       }
 
       window.setBgMode = function (mode, btn) {
         bgMode = mode;
         document.querySelectorAll('.pp-bg-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout) ? 'none' : 'block';
+        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout || aiCutoutImg) ? 'none' : 'block';
         rebuildProcessedPortrait();
         render();
       };
 
       window.loadDemoPortrait = function () {
         sourceIsTransparentCutout = false;
+        aiCutoutImg = null;
+        sourceBlobForAi = null;
         sourceImg = createDemoPortrait();
+        origUploadedImg = sourceImg;
         offsetX = 0; offsetY = 0;
+        document.getElementById('pp-matting-badge').textContent = '极速纯色 / 本地AI可选';
         document.getElementById('pp-file-label').textContent = '示例人像（可拖入自拍照替换）';
         rebuildProcessedPortrait();
         render();
@@ -683,12 +725,16 @@
       function handlePhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) { CleanTools.showToast('请选择图片文件'); return; }
         sourceIsTransparentCutout = false;
+        aiCutoutImg = null;
+        sourceBlobForAi = file;
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
           sourceImg = img;
+          origUploadedImg = img;
           offsetX = 0; offsetY = 0;
           zoomSlider.value = 100; rotSlider.value = 0;
+          document.getElementById('pp-matting-badge').textContent = '点击上方按钮可跑本地 AI 抠图';
           document.getElementById('pp-file-label').textContent = file.name;
           URL.revokeObjectURL(url);
           rebuildProcessedPortrait();
@@ -696,6 +742,102 @@
         };
         img.src = url;
       }
+
+      window.runInPageAiCutout = async function () {
+        if (!sourceImg && !sourceBlobForAi) {
+          CleanTools.showToast('请先上传人像照片或载入示例图');
+          return;
+        }
+        var btn = document.getElementById('pp-ai-cutout-btn');
+        var pBox = document.getElementById('pp-ai-progress');
+        var pBar = document.getElementById('pp-ai-bar');
+        var pStat = document.getElementById('pp-ai-status');
+        btn.disabled = true;
+        pBox.style.display = 'block';
+        pBar.style.width = '6%';
+        pStat.textContent = '正在准备本地 AI 分割模型...';
+
+        try {
+          var blobInput = sourceBlobForAi;
+          if (!blobInput) {
+            var tmpC = document.createElement('canvas');
+            tmpC.width = sourceImg.naturalWidth || sourceImg.width;
+            tmpC.height = sourceImg.naturalHeight || sourceImg.height;
+            tmpC.getContext('2d').drawImage(sourceImg, 0, 0);
+            blobInput = await new Promise(function (res) { tmpC.toBlob(res, 'image/png'); });
+          }
+
+          var hasWebGpu = false;
+          try {
+            if (navigator.gpu && await navigator.gpu.requestAdapter()) hasWebGpu = true;
+          } catch (_) {}
+
+          var publicPath = 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/';
+          var makeCfg = function (dev) {
+            return {
+              publicPath: publicPath,
+              model: 'isnet_quint8',
+              device: dev,
+              proxyToWorker: dev === 'gpu',
+              output: { format: 'image/png', quality: 1 },
+              progress: function (key, current, total) {
+                if (total > 0) {
+                  var pct = Math.min(99, Math.round((current / total) * 100));
+                  pBar.style.width = pct + '%';
+                  if (String(key).indexOf('fetch:') === 0) {
+                    pStat.textContent = '首次缓存浏览器本地 AI 模型：' + (current / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB (' + pct + '%)';
+                  } else {
+                    pStat.textContent = '本地 AI 人像发丝分割中 (' + pct + '%)...';
+                  }
+                }
+              }
+            };
+          };
+
+          var outBlob;
+          try {
+            outBlob = await removeBackground(blobInput, makeCfg(hasWebGpu ? 'gpu' : 'cpu'));
+          } catch (gpuErr) {
+            if (hasWebGpu) {
+              pStat.textContent = '切换至 CPU Wasm 安全模式继续推理...';
+              outBlob = await removeBackground(blobInput, makeCfg('cpu'));
+            } else {
+              throw gpuErr;
+            }
+          }
+
+          var outUrl = URL.createObjectURL(outBlob);
+          var cutImg = await new Promise(function (res, rej) {
+            var im = new Image();
+            im.onload = function () { res(im); };
+            im.onerror = rej;
+            im.src = outUrl;
+          });
+          URL.revokeObjectURL(outUrl);
+
+          aiCutoutImg = cutImg;
+          sourceIsTransparentCutout = true;
+          pBar.style.width = '100%';
+          pStat.textContent = '✅ 本地 AI 抠图完成！可任意切换白/蓝/红底';
+          document.getElementById('pp-matting-badge').textContent = '✅ 已开启 AI 发丝抠图';
+
+          if (bgMode === 'orig') {
+            var blueBtn = document.querySelector('.pp-bg-btn[data-bg="#438edb"]');
+            window.setBgMode('#438edb', blueBtn);
+          } else {
+            document.getElementById('pp-chroma-controls').style.display = 'none';
+            rebuildProcessedPortrait();
+            render();
+          }
+          CleanTools.showToast('AI 智能抠图完成，零上传纯本地处理！');
+        } catch (err) {
+          console.error(err);
+          pStat.textContent = '❌ 模型加载或推理失败，请检查网络连接或使用“原图背景/纯色墙容差”模式';
+          CleanTools.showToast('AI 模型加载失败，可改用纯色背景换底');
+        } finally {
+          btn.disabled = false;
+        }
+      };
 
       var ppDrop = document.getElementById('pp-drop');
       var ppFile = document.getElementById('pp-file');
@@ -756,27 +898,31 @@
           }
           blob = best || await toBlobAsync(clean, 'image/jpeg', 0.15);
         } else {
-          blob = await toBlobAsync(clean, mime, 0.94);
+          blob = await toBlobAsync(clean, mime, 0.95);
         }
+        if (window.DpiMetadata) blob = await window.DpiMetadata.setDpi(blob, 300);
         var ext = mime === 'image/png' ? 'png' : 'jpg';
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'passport_' + specW + 'x' + specH + '.' + ext;
+        a.download = 'passport_' + specW + 'x' + specH + '_300dpi.' + ext;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        CleanTools.showToast('已导出单张证件照 (' + Math.round(blob.size / 1024) + ' KB)');
+        CleanTools.showToast('已导出 300 DPI 单张证件照 (' + Math.round(blob.size / 1024) + ' KB)');
       };
 
-      window.downloadPrintSheet = async function () {
-        var blob = await toBlobAsync(sheetCanvas, 'image/jpeg', 0.95);
+      window.downloadPrintSheet = async function (mime) {
+        var fmt = mime === 'image/png' ? 'image/png' : 'image/jpeg';
+        var ext = fmt === 'image/png' ? 'png' : 'jpg';
+        var blob = await toBlobAsync(sheetCanvas, fmt, 0.96);
+        if (window.DpiMetadata) blob = await window.DpiMetadata.setDpi(blob, 300);
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'print_6inch_4x6_' + specW + 'x' + specH + '.jpg';
+        a.download = 'print_6inch_300dpi_1800x1200_' + specW + 'x' + specH + '.' + ext;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        CleanTools.showToast('已导出 6 寸冲印排版大图 (1800×1200 px)');
+        CleanTools.showToast('已导出严格 300 DPI 6寸冲印排版图 (1800×1200 px)');
       };
 
       if (window.location.search.indexOf('from=bg-remover') !== -1 && window.indexedDB) {

@@ -218,13 +218,13 @@
           Back to Tools Hub
         </a>
         <h1 class="tool-page-title">
-          <span>🪪 Passport &amp; ID Photo Cropper + 4×6 Print Sheet</span>
+          <span>🪪 AI Passport &amp; ID Photo Maker + 300 DPI 4×6 Print Sheet</span>
           <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
-            US / EU / Visa Specs · Zero Uploads
+            US / EU / Visa Specs · Browser AI · Strict 300 DPI
           </span>
         </h1>
         <p class="tool-page-desc">
-          Crop portraits locally for US 2×2" passports, Schengen/UK 35×45mm visas, or standard ID sizes. Replace plain backdrops with white, blue, or red, align faces with biometric guides, and generate a ready-to-print 4×6" sheet.
+          Remove messy backgrounds directly in your browser using local AI, swap to crisp white, blue, or red, crop to US 2×2" passports, Schengen/UK 35×45mm visas, or ID sizes, and export a strict 300 DPI 4×6" (1800×1200 px) print sheet with white cut-gap guides.
         </p>
       </div>
 
@@ -259,7 +259,16 @@
           </div>
 
           <div class="pp-sec">
-            <div class="pp-label"><span>2. Backdrop Replacement</span></div>
+            <div class="pp-label"><span>2. AI Cutout &amp; Backdrop Swap</span><span id="pp-matting-badge" style="font-size:0.72rem; color:var(--primary); font-weight:600;">Fast Solid / Local AI</span></div>
+            <button type="button" id="pp-ai-cutout-btn" class="pp-btn primary" style="width:100%; margin-bottom:10px; padding:9px 12px;" onclick="runInPageAiCutout()">
+              🪄 AI Remove Background (Works on Busy Walls)
+            </button>
+            <div id="pp-ai-progress" style="display:none; margin-bottom:10px; padding:8px 10px; border-radius:var(--radius-sm); background:var(--bg-surface-alt); border:1px solid var(--border-light);">
+              <div id="pp-ai-status" style="font-size:0.74rem; color:var(--text-main); margin-bottom:5px;">Preparing browser AI segmentation model...</div>
+              <div style="height:6px; background:var(--border-light); border-radius:99px; overflow:hidden;">
+                <div id="pp-ai-bar" style="height:100%; width:0%; background:var(--primary); transition:width 0.2s;"></div>
+              </div>
+            </div>
             <div class="pp-bg-grid">
               <button type="button" class="pp-bg-btn active" data-bg="orig" onclick="setBgMode('orig', this)">
                 <span class="pp-swatch" style="background:linear-gradient(135deg,#e2e8f0,#94a3b8);"></span><span>Original</span>
@@ -330,15 +339,16 @@
 
             <div class="pp-box">
               <div class="pp-box-title">
-                <span>4×6" Print Sheet (1800×1200)</span>
+                <span>4×6" Print Sheet (1800×1200 · 300 DPI)</span>
                 <span id="pp-sheet-count" style="color:var(--primary);"></span>
               </div>
               <canvas id="pp-sheet-canvas" width="600" height="400"></canvas>
               <div class="pp-actions">
-                <button type="button" class="pp-btn primary" onclick="downloadPrintSheet()">🖨️ Download 4×6" Print Sheet</button>
+                <button type="button" class="pp-btn primary" onclick="downloadPrintSheet('image/jpeg')">🖨️ Download 4×6" JPG (300 DPI)</button>
+                <button type="button" class="pp-btn" onclick="downloadPrintSheet('image/png')">⬇ Lossless PNG (300 DPI)</button>
               </div>
               <div style="font-size:0.74rem; color:var(--text-muted); margin-top:8px;">
-                Sized at 300 DPI for standard 4×6 borderless photo prints with trim lines.
+                Embedded with exact 300 DPI physical print headers plus white trim gutters &amp; cut marks so prints never skew.
               </div>
             </div>
           </div>
@@ -406,7 +416,9 @@
   </footer>
 
   <script src="../assets/js/common.js"></script>
-  <script>
+  <script src="../assets/js/dpi-metadata.js"></script>
+  <script type="module">
+    import { removeBackground } from '../assets/js/imgly-bg.mjs';
     (function () {
       var wrap = document.getElementById('guideCollapseWrapper');
       var btnToggle = document.getElementById('btnToggleGuide');
@@ -431,6 +443,9 @@
       var rotSlider = document.getElementById('pp-rot');
       var brightSlider = document.getElementById('pp-bright');
 
+      var origUploadedImg = null;
+      var aiCutoutImg = null;
+      var sourceBlobForAi = null;
       var sourceImg = null;
       var processedPortrait = null;
       var sourceIsTransparentCutout = false;
@@ -470,10 +485,11 @@
       }
 
       function rebuildProcessedPortrait() {
-        if (!sourceImg) return;
-        var sw = sourceImg.naturalWidth || sourceImg.width;
-        var sh = sourceImg.naturalHeight || sourceImg.height;
-        var maxWork = 960;
+        var activeImg = (bgMode === 'orig' && origUploadedImg) ? origUploadedImg : (aiCutoutImg || sourceImg);
+        if (!activeImg) return;
+        var sw = activeImg.naturalWidth || activeImg.width;
+        var sh = activeImg.naturalHeight || activeImg.height;
+        var maxWork = 1200;
         var s = Math.min(1, maxWork / Math.max(sw, sh));
         var w = Math.max(1, Math.round(sw * s));
         var h = Math.max(1, Math.round(sh * s));
@@ -481,9 +497,9 @@
         var off = document.createElement('canvas');
         off.width = w; off.height = h;
         var octx = off.getContext('2d');
-        octx.drawImage(sourceImg, 0, 0, w, h);
+        octx.drawImage(activeImg, 0, 0, w, h);
 
-        if (bgMode !== 'orig' && !sourceIsTransparentCutout) {
+        if (bgMode !== 'orig' && !aiCutoutImg && !sourceIsTransparentCutout) {
           var imgData = octx.getImageData(0, 0, w, h);
           var d = imgData.data;
           var tol = parseInt(tolSlider.value, 10) || 36;
@@ -606,8 +622,8 @@
         sheetCtx.fillStyle = '#ffffff';
         sheetCtx.fillRect(0, 0, 1800, 1200);
 
-        var gap = 22;
-        var margin = 48;
+        var gap = 24;
+        var margin = 54;
         var colsA = Math.floor((1800 - margin * 2 + gap) / (specW + gap));
         var rowsA = Math.floor((1200 - margin * 2 + gap) / (specH + gap));
         var countA = colsA * rowsA;
@@ -628,7 +644,7 @@
         var startX = Math.round((1800 - gridW) / 2);
         var startY = Math.round((1200 - gridH) / 2);
 
-        document.getElementById('pp-sheet-count').textContent = total + ' photos';
+        document.getElementById('pp-sheet-count').textContent = total + ' photos · 300 DPI';
 
         for (var r = 0; r < rows; r++) {
           for (var c = 0; c < cols; c++) {
@@ -644,25 +660,49 @@
             }
             sheetCtx.restore();
             sheetCtx.strokeStyle = '#cbd5e1';
-            sheetCtx.lineWidth = 1.5;
-            sheetCtx.setLineDash([6, 4]);
-            sheetCtx.strokeRect(x, y, cellW, cellH);
+            sheetCtx.lineWidth = 1;
+            sheetCtx.strokeRect(x + 0.5, y + 0.5, cellW - 1, cellH - 1);
           }
         }
+
+        sheetCtx.save();
+        sheetCtx.strokeStyle = '#94a3b8';
+        sheetCtx.lineWidth = 1.5;
+        sheetCtx.setLineDash([10, 7]);
+        var gLeft = startX - gap / 2, gRight = startX + gridW + gap / 2;
+        var gTop = startY - gap / 2, gBottom = startY + gridH + gap / 2;
+        for (var c2 = 0; c2 <= cols; c2++) {
+          var gx = Math.round(startX - gap / 2 + c2 * (cellW + gap)) + 0.5;
+          sheetCtx.beginPath(); sheetCtx.moveTo(gx, Math.max(12, gTop - 18)); sheetCtx.lineTo(gx, Math.min(1188, gBottom + 18)); sheetCtx.stroke();
+        }
+        for (var r2 = 0; r2 <= rows; r2++) {
+          var gy = Math.round(startY - gap / 2 + r2 * (cellH + gap)) + 0.5;
+          sheetCtx.beginPath(); sheetCtx.moveTo(Math.max(12, gLeft - 18), gy); sheetCtx.lineTo(Math.min(1788, gRight + 18), gy); sheetCtx.stroke();
+        }
+        sheetCtx.restore();
+
+        sheetCtx.fillStyle = '#64748b';
+        sheetCtx.font = '600 18px sans-serif';
+        sheetCtx.textAlign = 'center';
+        sheetCtx.fillText('4x6" Print Sheet (15.2x10.2cm · 1800x1200px · 300 DPI) · Photo ' + specW + 'x' + specH + 'px · Cut along dashed white gutters · tools.ucncn.cn/en/passport-photo', 900, 1184);
       }
 
       window.setBgMode = function (mode, btn) {
         bgMode = mode;
         document.querySelectorAll('.pp-bg-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout) ? 'none' : 'block';
+        document.getElementById('pp-chroma-controls').style.display = (mode === 'orig' || sourceIsTransparentCutout || aiCutoutImg) ? 'none' : 'block';
         rebuildProcessedPortrait();
         render();
       };
 
       window.loadDemoPortrait = function () {
         sourceIsTransparentCutout = false;
+        aiCutoutImg = null;
+        sourceBlobForAi = null;
         sourceImg = createDemoPortrait();
+        origUploadedImg = sourceImg;
         offsetX = 0; offsetY = 0;
+        document.getElementById('pp-matting-badge').textContent = 'Fast Solid / Local AI';
         document.getElementById('pp-file-label').textContent = 'Sample Portrait (drop your photo to replace)';
         rebuildProcessedPortrait();
         render();
@@ -671,12 +711,16 @@
       function handlePhotoFile(file) {
         if (!file || !file.type.startsWith('image/')) { CleanTools.showToast('Please select an image file'); return; }
         sourceIsTransparentCutout = false;
+        aiCutoutImg = null;
+        sourceBlobForAi = file;
         var url = URL.createObjectURL(file);
         var img = new Image();
         img.onload = function () {
           sourceImg = img;
+          origUploadedImg = img;
           offsetX = 0; offsetY = 0;
           zoomSlider.value = 100; rotSlider.value = 0;
+          document.getElementById('pp-matting-badge').textContent = 'Click AI button for busy backgrounds';
           document.getElementById('pp-file-label').textContent = file.name;
           URL.revokeObjectURL(url);
           rebuildProcessedPortrait();
@@ -684,6 +728,102 @@
         };
         img.src = url;
       }
+
+      window.runInPageAiCutout = async function () {
+        if (!sourceImg && !sourceBlobForAi) {
+          CleanTools.showToast('Please upload a portrait or load sample first');
+          return;
+        }
+        var btn = document.getElementById('pp-ai-cutout-btn');
+        var pBox = document.getElementById('pp-ai-progress');
+        var pBar = document.getElementById('pp-ai-bar');
+        var pStat = document.getElementById('pp-ai-status');
+        btn.disabled = true;
+        pBox.style.display = 'block';
+        pBar.style.width = '6%';
+        pStat.textContent = 'Initializing local AI segmentation model...';
+
+        try {
+          var blobInput = sourceBlobForAi;
+          if (!blobInput) {
+            var tmpC = document.createElement('canvas');
+            tmpC.width = sourceImg.naturalWidth || sourceImg.width;
+            tmpC.height = sourceImg.naturalHeight || sourceImg.height;
+            tmpC.getContext('2d').drawImage(sourceImg, 0, 0);
+            blobInput = await new Promise(function (res) { tmpC.toBlob(res, 'image/png'); });
+          }
+
+          var hasWebGpu = false;
+          try {
+            if (navigator.gpu && await navigator.gpu.requestAdapter()) hasWebGpu = true;
+          } catch (_) {}
+
+          var publicPath = 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/';
+          var makeCfg = function (dev) {
+            return {
+              publicPath: publicPath,
+              model: 'isnet_quint8',
+              device: dev,
+              proxyToWorker: dev === 'gpu',
+              output: { format: 'image/png', quality: 1 },
+              progress: function (key, current, total) {
+                if (total > 0) {
+                  var pct = Math.min(99, Math.round((current / total) * 100));
+                  pBar.style.width = pct + '%';
+                  if (String(key).indexOf('fetch:') === 0) {
+                    pStat.textContent = 'Caching local AI model: ' + (current / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB (' + pct + '%)';
+                  } else {
+                    pStat.textContent = 'Segmenting portrait locally (' + pct + '%)...';
+                  }
+                }
+              }
+            };
+          };
+
+          var outBlob;
+          try {
+            outBlob = await removeBackground(blobInput, makeCfg(hasWebGpu ? 'gpu' : 'cpu'));
+          } catch (gpuErr) {
+            if (hasWebGpu) {
+              pStat.textContent = 'Falling back to CPU Wasm local inference...';
+              outBlob = await removeBackground(blobInput, makeCfg('cpu'));
+            } else {
+              throw gpuErr;
+            }
+          }
+
+          var outUrl = URL.createObjectURL(outBlob);
+          var cutImg = await new Promise(function (res, rej) {
+            var im = new Image();
+            im.onload = function () { res(im); };
+            im.onerror = rej;
+            im.src = outUrl;
+          });
+          URL.revokeObjectURL(outUrl);
+
+          aiCutoutImg = cutImg;
+          sourceIsTransparentCutout = true;
+          pBar.style.width = '100%';
+          pStat.textContent = '✅ Local AI cutout ready! Switch White / Blue / Red freely';
+          document.getElementById('pp-matting-badge').textContent = '✅ AI Cutout Active';
+
+          if (bgMode === 'orig') {
+            var whiteBtn = document.querySelector('.pp-bg-btn[data-bg="#ffffff"]');
+            window.setBgMode('#ffffff', whiteBtn);
+          } else {
+            document.getElementById('pp-chroma-controls').style.display = 'none';
+            rebuildProcessedPortrait();
+            render();
+          }
+          CleanTools.showToast('AI portrait cutout complete! Zero server uploads.');
+        } catch (err) {
+          console.error(err);
+          pStat.textContent = '❌ AI model failed to load; please check connection or use tolerance fill';
+          CleanTools.showToast('AI model load failed; try solid backdrop tolerance');
+        } finally {
+          btn.disabled = false;
+        }
+      };
 
       var ppDrop = document.getElementById('pp-drop');
       var ppFile = document.getElementById('pp-file');
@@ -744,27 +884,31 @@
           }
           blob = best || await toBlobAsync(clean, 'image/jpeg', 0.15);
         } else {
-          blob = await toBlobAsync(clean, mime, 0.94);
+          blob = await toBlobAsync(clean, mime, 0.95);
         }
+        if (window.DpiMetadata) blob = await window.DpiMetadata.setDpi(blob, 300);
         var ext = mime === 'image/png' ? 'png' : 'jpg';
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'passport_' + specW + 'x' + specH + '.' + ext;
+        a.download = 'passport_' + specW + 'x' + specH + '_300dpi.' + ext;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        CleanTools.showToast('Downloaded single ID photo (' + Math.round(blob.size / 1024) + ' KB)');
+        CleanTools.showToast('Downloaded 300 DPI single ID photo (' + Math.round(blob.size / 1024) + ' KB)');
       };
 
-      window.downloadPrintSheet = async function () {
-        var blob = await toBlobAsync(sheetCanvas, 'image/jpeg', 0.95);
+      window.downloadPrintSheet = async function (mime) {
+        var fmt = mime === 'image/png' ? 'image/png' : 'image/jpeg';
+        var ext = fmt === 'image/png' ? 'png' : 'jpg';
+        var blob = await toBlobAsync(sheetCanvas, fmt, 0.96);
+        if (window.DpiMetadata) blob = await window.DpiMetadata.setDpi(blob, 300);
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'print_4x6_sheet_' + specW + 'x' + specH + '.jpg';
+        a.download = 'print_4x6_300dpi_1800x1200_' + specW + 'x' + specH + '.' + ext;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        CleanTools.showToast('Downloaded 4×6 print sheet (1800×1200 px)');
+        CleanTools.showToast('Downloaded strict 300 DPI 4×6 print sheet (1800×1200 px)');
       };
 
       if (window.location.search.indexOf('from=bg-remover') !== -1 && window.indexedDB) {
