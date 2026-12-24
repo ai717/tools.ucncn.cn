@@ -450,6 +450,33 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Zalgo 混沌乱码文字生成器",
+        "url": "https://tools.ucncn.cn/zalgo-text",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "生成带有上/中/下 Unicode 组合附标字符的 Zalgo 故障文字，内置 Discord 与社交平台安全模式。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是 Zalgo 文字的 Discord 安全模式？",
+            "acceptedAnswer": { "@type": "Answer", "text": "普通 Zalgo 文字重叠层数过多容易触发聊天软件换行截断或卡顿，安全模式会限制每字附加符号上限以保证跨平台可读且不吞字。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- 统一顶部导航 -->

@@ -306,16 +306,19 @@
         <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
           <h2>📖 How to Optimize Animated GIF Quality &amp; File Size</h2>
           <p>
-            Unlike modern MP4 video, GIF89a uses a 256-color palette per frame with lossless LZW compression. Keeping clips focused (2–6 seconds), picking 8–12 FPS for tutorials, and choosing an appropriate width like 480px gives crisp motion at tiny file sizes.
+            Unlike modern MP4 video that relies on inter-frame compression, GIF89a stores a separate 256-color indexed palette frame with lossless LZW compression. Keeping video slices focused (typically 2 to 6 seconds), picking 8–12 FPS for software demos or reaction clips, and choosing an efficient width such as 480 px produces crisp motion without bloated 20 MB downloads or third-party corner watermarks.
+          </p>
+          <p>
+            Because both frame extraction via HTML5 Canvas and our median-cut GIF89a encoder execute purely inside browser memory, sensitive product walkthroughs, unreleased UI prototypes, and private family clips never leave your machine. You can also switch tabs to stitch multiple PNG/JPG screenshots into a crisp step-by-step slideshow GIF with exact millisecond frame delays and optional Floyd-Steinberg error-diffusion dithering.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
               <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ What FPS works best for product demos vs memes?</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">UI walkthroughs look sharp at <strong>8–10 fps</strong> with small file sizes, while live-action clips feel smoother at <strong>12–15 fps</strong>.</p>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">UI walkthroughs and bug reports look crisp at <strong>8–10 fps</strong> with tiny file sizes, while live-action clips and sports moments feel noticeably smoother at <strong>12–15 fps</strong>.</p>
             </div>
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
-              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Does this work completely offline?</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Yes. Both frame extraction and the median-cut GIF89a encoder execute entirely in browser memory with zero network uploads.</p>
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Does this work completely offline without uploads?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Yes. Both browser video frame capture and the GIF89a LZW encoder execute entirely in client-side memory with zero server uploads, zero queues, and zero watermarks.</p>
             </div>
           </div>
         </article>

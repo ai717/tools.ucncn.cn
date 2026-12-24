@@ -128,6 +128,15 @@
     .tool-workbench .dropzone h2 {font-size: 1.15rem; margin: 0 0 .3rem; font-weight: 700;}
     .tool-workbench .dropzone p {margin: 0; color: var(--sf-muted); font-size: .88rem;}
     .tool-workbench .dz-actions {display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;}
+    .tool-workbench .sf-modal-backdrop {position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px); z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 1rem;}
+    .tool-workbench .sf-modal-backdrop.hidden {display: none;}
+    .tool-workbench .sf-modal {background: var(--sf-surface); color: var(--sf-ink); border: 1px solid var(--sf-line); border-radius: 14px; width: 100%; max-width: 620px; padding: 1.15rem; box-shadow: 0 24px 60px rgba(0,0,0,0.25);}
+    .tool-workbench .sf-modal-head {display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem;}
+    .tool-workbench .sf-modal-head h3 {margin: 0; font-size: 1rem; font-weight: 700;}
+    .tool-workbench .sf-code-ta {width: 100%; min-height: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .84rem; line-height: 1.5; padding: .75rem; border-radius: 10px; border: 1px solid var(--sf-line); background: #0f172a; color: #e2e8f0; resize: vertical; box-sizing: border-box;}
+    .tool-workbench .sf-size-table {width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: .5rem;}
+    .tool-workbench .sf-size-table th, .tool-workbench .sf-size-table td {border: 1px solid var(--sf-line); padding: .5rem .65rem; text-align: left;}
+    .tool-workbench .sf-size-table th {background: var(--sf-bg); font-weight: 700;}
     .tool-workbench .export-bar {display: flex; gap: .5rem; align-items: center; margin-top: .8rem; flex-wrap: wrap;}
     .tool-workbench .export-bar select {border: 1px solid var(--sf-line); border-radius: 10px; padding: 0 .8rem;
         background: var(--sf-surface); color: var(--sf-ink); font-weight: 600; font-size: .88rem; cursor: pointer;}
@@ -286,15 +295,20 @@
           </section>
 
           <section class="panel card" aria-labelledby="h-layout">
-            <h3 id="h-layout">社媒尺寸与样机外壳</h3>
+            <h3 id="h-layout">社媒尺寸、宣传套装与样机外壳</h3>
+            <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">🚀 ShotFast 一键宣传套装（大字卖点 + 设备框）</div>
+            <div class="seg wrap" id="promo-suite-seg" role="group" style="margin-bottom:.7rem">
+              <button type="button" data-suite="xhs">📕 小红书 3:4 封面</button><button type="button" data-suite="wxgame">🎮 微信小游戏 5:4</button><button type="button" data-suite="appstore">📱 App Store 6.9"</button>
+            </div>
+
             <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">常用社媒画幅</div>
             <div class="seg wrap" id="aspect-seg" role="group" style="margin-bottom:.7rem">
-              <button type="button" data-aspect="auto" class="on">自适应</button><button type="button" data-aspect="3:4" class="">📕 小红书 3:4</button><button type="button" data-aspect="2.35:1" class="">💬 公众号 2.35:1</button><button type="button" data-aspect="1:1" class="">🟩 1:1 方形</button><button type="button" data-aspect="16:9" class="">🐦 16:9 横屏</button><button type="button" data-aspect="9:16" class="">📱 9:16 竖屏</button><button type="button" data-aspect="4:3" class="">4:3</button><button type="button" data-aspect="3:2" class="">3:2</button>
+              <button type="button" data-aspect="auto" class="on">自适应</button><button type="button" data-aspect="3:4" class="">📕 小红书 3:4</button><button type="button" data-aspect="2.35:1" class="">💬 公众号 2.35:1</button><button type="button" data-aspect="5:4" class="">🎮 微信 5:4</button><button type="button" data-aspect="1:1" class="">🟩 1:1 方形</button><button type="button" data-aspect="16:9" class="">🐦 16:9 横屏</button><button type="button" data-aspect="9:16" class="">📱 9:16 竖屏</button><button type="button" data-aspect="4:3" class="">4:3</button><button type="button" data-aspect="3:2" class="">3:2</button>
             </div>
 
             <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">样机外壳</div>
             <div class="seg wrap" id="frame-style-seg" role="group" style="margin-bottom:.8rem">
-              <button type="button" data-frame="none" class="on">无外壳</button><button type="button" data-frame="macos" class="">macOS 窗口栏</button><button type="button" data-frame="browser" class="">浏览器地址栏</button><button type="button" data-frame="phone" class="">iPhone 灵动岛</button>
+              <button type="button" data-frame="none" class="on">无外壳</button><button type="button" data-frame="glass" class="">✨ 极简玻璃框</button><button type="button" data-frame="macos" class="">macOS 窗口栏</button><button type="button" data-frame="browser" class="">浏览器地址栏</button><button type="button" data-frame="phone" class="">iPhone 灵动岛</button>
             </div>
 
             <div class="slider-row">
@@ -380,6 +394,7 @@
             <span class="fname" id="file-name"></span>
             <span class="draft-pill hidden" id="draft-status"></span>
             <span class="spacer"></span>
+            <button type="button" class="mini-btn" id="code-btn-head" title="粘贴代码直接生成高亮截图">💻 代码图</button>
             <button type="button" class="mini-btn hidden" id="replace-btn">更换图片</button>
             <button type="button" class="mini-btn hidden" id="remove-btn">清空草稿</button>
           </div>
@@ -392,6 +407,7 @@
             <p>点击选择文件、按 Ctrl / ⌘ + V 粘贴，或用 Chrome 扩展拍照直传</p>
             <div class="dz-actions">
               <button type="button" class="btn primary" id="pick-btn">选择图片</button>
+              <button type="button" class="btn" id="code-btn-dz">💻 代码转高亮图</button>
               <button type="button" class="btn" id="sample-btn">试试示例图</button>
             </div>
           </div>
@@ -437,7 +453,24 @@
             <li><span class="n">3</span><div><b>网页糊码 + 拍照直传</b><span>点击插件图标一键模糊网页邮箱/金额，或点选任意区块糊码，再点「截取当前页 ➔ ShotFrame 美化」自动打开本画布。</span></div></li>
           </ol>
 
-          <h2 id="h-faq">常见问题</h2>
+          <h2 id="h-sizes" style="margin-top:1.2rem;">📐 各平台截图与封面尺寸对照表</h2>
+          <div style="overflow-x:auto;">
+            <table class="sf-size-table">
+              <thead>
+                <tr><th>使用场景 / 平台</th><th>推荐比例</th><th>标准像素尺寸</th><th>ShotFrame 推荐预设</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>📕 小红书笔记封面 / 干货图</td><td>3:4 竖版</td><td>1242 × 1656 px</td><td>小红书 3:4 封面 + 极简玻璃框</td></tr>
+                <tr><td>💬 微信公众号头图（大图）</td><td>2.35:1 横版</td><td>900 × 383 px</td><td>公众号 2.35:1 + 无外壳</td></tr>
+                <tr><td>🎮 微信小程序 / 小游戏分享卡</td><td>5:4 横版</td><td>500 × 400 px</td><td>微信小游戏 5:4 + 极简玻璃框</td></tr>
+                <tr><td>📱 Apple App Store 6.9" 宣传图</td><td>9:19.5 (近似 9:16)</td><td>1290 × 2796 px</td><td>App Store 6.9" + 灵动岛</td></tr>
+                <tr><td>🤖 Google Play 商店手机截图</td><td>9:16 竖版</td><td>1080 × 1920 px</td><td>9:16 竖屏 + 宣传套装</td></tr>
+                <tr><td>🐦 X (Twitter) / 即刻配图</td><td>16:9 横版</td><td>1200 × 675 px</td><td>16:9 横屏 + macOS 窗口栏</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="h-faq" style="margin-top:1.2rem;">常见问题</h2>
           <details class="faq" open>
             <summary>我的截图与草稿会被上传到服务器吗？</summary>
             <p>绝对不会。所有 Canvas 渲染、打码、放大镜计算与 IndexedDB 草稿均 100% 保留在你自己浏览器的本地沙盒中，关掉或点击「清空草稿」即彻底删除。</p>
@@ -453,6 +486,39 @@
         </article>
         <div class="guide-collapse-overlay"></div>
         <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">展开使用教程、Chrome 扩展安装与 FAQ</span><span class="toggle-icon">▾</span></button>
+      </div>
+    </div>
+    <div class="sf-modal-backdrop hidden" id="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+      <div class="sf-modal">
+        <div class="sf-modal-head">
+          <h3 id="code-modal-title">💻 代码转高亮截图（纯本地渲染）</h3>
+          <button type="button" class="mini-btn" id="code-modal-close">关闭</button>
+        </div>
+        <div class="row" style="margin-bottom:.65rem;">
+          <select id="code-lang" style="flex:1">
+            <option value="js">JavaScript / TypeScript</option>
+            <option value="py">Python</option>
+            <option value="html">HTML / CSS</option>
+            <option value="bash">JSON / Shell</option>
+          </select>
+          <select id="code-theme" style="flex:1">
+            <option value="onedark">One Dark（经典深色）</option>
+            <option value="dracula">Dracula（紫韵暗色）</option>
+            <option value="monokai">Monokai（暖色高亮）</option>
+            <option value="github">GitHub Light（清爽浅色）</option>
+          </select>
+          <input type="text" id="code-filename" value="app.ts" placeholder="文件名 (如 app.ts)" style="flex:1">
+        </div>
+        <textarea id="code-input" class="sf-code-ta" spellcheck="false">// 粘贴代码，点击下方生成高亮图并导入 ShotFrame
+export async function processLocally(file: File) {
+  const bitmap = await createImageBitmap(file);
+  console.log("Zero upload, 100% browser:", bitmap.width);
+  return { ok: true, size: file.size };
+}</textarea>
+        <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:.8rem;">
+          <button type="button" class="btn" id="code-modal-cancel">取消</button>
+          <button type="button" class="btn primary" id="code-generate-btn">✨ 生成高亮图并导入画布</button>
+        </div>
       </div>
     </div>
   </main>
@@ -509,6 +575,8 @@
       "toast_copied": "图片已复制到剪贴板，去粘贴吧",
       "toast_copy_fail": "复制失败，请改用下载 PNG",
       "toast_sample": "已载入示例截图",
+      "toast_code_loaded": "代码高亮图已生成，继续添加箭头、打码或宣传标题吧！",
+      "toast_suite_applied": "已应用宣传套装，可随时微调标题与背景",
       "toast_bad_file": "这不是图片文件，换一张试试",
       "toast_removed": "已清空当前画布与本地草稿",
       "toast_auto_color_ok": "已根据截图自动提取并应用配色",
@@ -986,10 +1054,11 @@
         titleH = (S.title ? S.capSize * 1.35 : 0) + (S.subtitle ? S.capSize * 0.62 * 1.5 : 0) + pad * 0.55;
       }
       var availW = W - pad * 2;
-      var sidePad = S.frameStyle === 'phone' ? 14 : 0;
+      var glassPad = S.frameStyle === 'glass' ? 14 : 0;
+      var sidePad = S.frameStyle === 'phone' ? 14 : glassPad;
       var barH = (S.frameStyle === 'macos' || S.frameStyle === 'browser') ? 46 : 0;
-      var topPad = S.frameStyle === 'phone' ? 32 : 0;
-      var botPad = S.frameStyle === 'phone' ? 32 : 0;
+      var topPad = S.frameStyle === 'phone' ? 32 : glassPad;
+      var botPad = S.frameStyle === 'phone' ? 32 : glassPad;
 
       var imgAspect = S.img ? (S.img.naturalHeight / S.img.naturalWidth) : 0.62;
       var imgDispW = (availW - sidePad * 2) * (S.widthRatio / 100);
@@ -1093,8 +1162,17 @@
       ctx.save();
       roundRect(ctx, fx, fy, L.frameW, L.frameH, cornerRad);
       ctx.clip();
-      ctx.fillStyle = S.frameStyle === 'phone' ? '#111215' : '#ffffff';
-      ctx.fillRect(fx, fy, L.frameW, L.frameH);
+      if (S.frameStyle === 'glass') {
+        ctx.fillStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.42)';
+        ctx.fillRect(fx, fy, L.frameW, L.frameH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+        ctx.lineWidth = 2;
+        roundRect(ctx, fx + 1, fy + 1, L.frameW - 2, L.frameH - 2, Math.max(0, cornerRad - 1));
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = S.frameStyle === 'phone' ? '#111215' : '#ffffff';
+        ctx.fillRect(fx, fy, L.frameW, L.frameH);
+      }
 
       if (S.frameStyle === 'macos' || S.frameStyle === 'browser') {
         var darkBar = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1125,7 +1203,15 @@
 
       var imgX = fx + L.sidePad;
       var imgY = fy + L.barH + L.topPad;
-      ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+      if (S.frameStyle === 'glass') {
+        ctx.save();
+        roundRect(ctx, imgX, imgY, L.imgW, L.imgH, Math.max(4, cornerRad - 8));
+        ctx.clip();
+        ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+      }
 
       /* 1. Redactions first (in canvas pixel space, taking care of scaleFactor via transform or direct coords) */
       S.ops.forEach(function (op) {
@@ -1389,6 +1475,117 @@
       }, 'image/png');
     }
 
+    var CODE_THEMES = {
+      onedark: { bg: '#282c34', bar: '#21252b', text: '#abb2bf', gutter: '#5c6370', kw: '#c678dd', str: '#98c379', num: '#d19a66', cmt: '#5c6370', fn: '#61afef' },
+      dracula: { bg: '#282a36', bar: '#21222c', text: '#f8f8f2', gutter: '#6272a4', kw: '#ff79c6', str: '#f1fa8c', num: '#bd93f9', cmt: '#6272a4', fn: '#50fa7b' },
+      monokai: { bg: '#272822', bar: '#1e1f1c', text: '#f8f8f2', gutter: '#75715e', kw: '#f92672', str: '#e6db74', num: '#ae81ff', cmt: '#75715e', fn: '#a6e22e' },
+      github:  { bg: '#ffffff', bar: '#f6f8fa', text: '#24292f', gutter: '#8c959f', kw: '#cf222e', str: '#0a3069', num: '#0550ae', cmt: '#6e7781', fn: '#8250df' }
+    };
+
+    function tokenizeCodeLine(line, lang) {
+      var trimmed = line.trim();
+      if ((lang === 'py' || lang === 'bash') && trimmed.indexOf('#') === 0) return [{ t: line, c: 'cmt' }];
+      if ((lang === 'js' || lang === 'html') && (trimmed.indexOf('//') === 0 || trimmed.indexOf('/*') === 0)) return [{ t: line, c: 'cmt' }];
+      var re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|`(?:\\.|[^`])*`|\/\/.*$|#.*$|\b(?:async|await|const|let|var|function|return|export|import|from|if|else|for|while|def|class|try|catch|true|false|null|None|True|False)\b|\b\d+(?:\.\d+)?\b|[A-Za-z_]\w*(?=\s*\())/g;
+      var out = [], idx = 0, m;
+      while ((m = re.exec(line)) !== null) {
+        if (m.index > idx) out.push({ t: line.slice(idx, m.index), c: 'text' });
+        var tok = m[0], cls = 'text';
+        if (tok[0] === '"' || tok[0] === "'" || tok[0] === '`') cls = 'str';
+        else if (tok.indexOf('//') === 0 || tok[0] === '#') cls = 'cmt';
+        else if (/^\d/.test(tok)) cls = 'num';
+        else if (/^(async|await|const|let|var|function|return|export|import|from|if|else|for|while|def|class|try|catch|true|false|null|None|True|False)$/.test(tok)) cls = 'kw';
+        else cls = 'fn';
+        out.push({ t: tok, c: cls });
+        idx = re.lastIndex;
+      }
+      if (idx < line.length) out.push({ t: line.slice(idx), c: 'text' });
+      return out;
+    }
+
+    function generateCodeScreenshot() {
+      var raw = ($('code-input').value || '').replace(/\r\n/g, '\n');
+      var lines = raw.split('\n').slice(0, 42);
+      if (!lines.length) return;
+      var lang = $('code-lang').value;
+      var th = CODE_THEMES[$('code-theme').value] || CODE_THEMES.onedark;
+      var fname = ($('code-filename').value || 'snippet.ts').trim();
+
+      var font = '500 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+      var probe = document.createElement('canvas').getContext('2d');
+      probe.font = font;
+      var maxLineW = 460;
+      lines.forEach(function (ln) { maxLineW = Math.max(maxLineW, probe.measureText(ln).width); });
+
+      var padX = 36, gutterW = 54, barH = 54, lineH = 34;
+      var W = Math.min(1600, Math.max(760, Math.ceil(gutterW + maxLineW + padX * 2)));
+      var H = barH + lines.length * lineH + 44;
+
+      var c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var ctx = c.getContext('2d');
+
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = th.bar;
+      ctx.fillRect(0, 0, W, barH);
+      ['#ff5f57', '#febc2e', '#28c840'].forEach(function (col, i) {
+        ctx.beginPath(); ctx.arc(28 + i * 24, barH / 2, 7, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill();
+      });
+      ctx.fillStyle = th.gutter;
+      ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fname, W / 2, barH / 2 + 6);
+
+      ctx.font = font;
+      ctx.textAlign = 'left';
+      lines.forEach(function (ln, idx) {
+        var y = barH + 34 + idx * lineH;
+        ctx.fillStyle = th.gutter;
+        ctx.fillText(String(idx + 1), 22, y);
+        var x = padX + gutterW;
+        tokenizeCodeLine(ln, lang).forEach(function (seg) {
+          ctx.fillStyle = th[seg.c] || th.text;
+          ctx.fillText(seg.t, x, y);
+          x += ctx.measureText(seg.t).width;
+        });
+      });
+
+      c.toBlob(function (blob) {
+        $('code-modal').classList.add('hidden');
+        loadImageFromBlobOrUrl(blob, fname.replace(/\.[^.]+$/, '') + '-code.png', t('toast_code_loaded'));
+      }, 'image/png');
+    }
+
+    var PROMO_SUITES = {
+      xhs: { aspect: '3:4', frameStyle: 'glass', padding: 88, widthRatio: 92, gradA: '#ff9966', gradB: '#ff5e62', title: '效率翻倍！这个功能真香', sub: '纯本地处理 · 3 步搞定干货封面' },
+      wxgame: { aspect: '5:4', frameStyle: 'glass', padding: 64, widthRatio: 94, gradA: '#36d1dc', gradB: '#5b86e5', title: '点击即玩 · 解压上头', sub: '5:4 微信小游戏/小程序分享图' },
+      appstore: { aspect: '9:16', frameStyle: 'phone', padding: 84, widthRatio: 88, gradA: '#0f2027', gradB: '#2c5364', title: '极简高效 · 隐私零上传', sub: 'App Store 6.9 英寸商店宣传图' }
+    };
+
+    function applyPromoSuite(key) {
+      var p = PROMO_SUITES[key];
+      if (!p) return;
+      S.aspect = p.aspect;
+      S.frameStyle = p.frameStyle;
+      S.padding = p.padding;
+      S.widthRatio = p.widthRatio;
+      S.bgType = 'gradient';
+      S.gradA = p.gradA;
+      S.gradB = p.gradB;
+      S.tplIndex = -1;
+      if (!S.title) { S.title = p.title; $('cap-title').value = S.title; }
+      if (!S.subtitle) { S.subtitle = p.sub; $('cap-sub').value = S.subtitle; }
+      document.querySelectorAll('#promo-suite-seg button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-suite') === key);
+      });
+      syncControls();
+      scheduleRender();
+      scheduleDraftSave();
+      toast(t('toast_suite_applied'));
+    }
+
     /* ================= Export ================= */
     function exportCanvas() {
       var oc = document.createElement('canvas');
@@ -1440,6 +1637,16 @@
       $('dropzone').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
       fi.addEventListener('change', function () { if (fi.files[0]) loadFile(fi.files[0]); fi.value = ''; });
       $('sample-btn').addEventListener('click', function (e) { e.stopPropagation(); makeSample(); });
+      function openCodeModal(e) { if (e) e.stopPropagation(); $('code-modal').classList.remove('hidden'); }
+      function closeCodeModal() { $('code-modal').classList.add('hidden'); }
+      $('code-btn-dz').addEventListener('click', openCodeModal);
+      $('code-btn-head').addEventListener('click', openCodeModal);
+      $('code-modal-close').addEventListener('click', closeCodeModal);
+      $('code-modal-cancel').addEventListener('click', closeCodeModal);
+      $('code-generate-btn').addEventListener('click', generateCodeScreenshot);
+      document.querySelectorAll('#promo-suite-seg button').forEach(function (b) {
+        b.addEventListener('click', function () { applyPromoSuite(b.getAttribute('data-suite')); });
+      });
       $('remove-btn').addEventListener('click', function () { clearImage(); toast(t('toast_removed')); });
 
       var dragDepth = 0;

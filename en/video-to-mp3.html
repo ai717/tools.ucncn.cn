@@ -193,10 +193,10 @@
         <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
           <h2>📖 Why Extract MP3 Audio Locally Without Uploading Videos</h2>
           <p>
-            Whenever you want to listen to recorded lectures offline, pull background music for a video edit, or transcribe a meeting recording, uploading a 500 MB MP4 file to a web converter just to keep a 15 MB soundtrack wastes bandwidth and puts private recordings on unknown servers.
+            Whenever you want to listen to recorded lectures offline during a commute, pull background music for a video edit, or transcribe a team meeting recording, uploading a 500 MB MP4 file to a cloud converter just to keep a 15 MB soundtrack wastes time, eats bandwidth, and exposes private recordings to external servers. Many free converters also impose 5-minute length caps or queue files behind slow paywalls.
           </p>
           <p>
-            By lazy-loading FFmpeg WebAssembly inside your browser sandbox only after you pick a file, this utility strips out the video frames (`-vn`) and encodes the soundtrack directly with LAME (`libmp3lame`), native AAC, or 16-bit lossless PCM WAV. There are zero login walls, zero duration limits, and zero server uploads.
+            By lazy-loading single-threaded FFmpeg WebAssembly inside your browser sandbox only after you select a file, this utility skips heavy video decoding (`-vn`) and encodes the soundtrack directly using LAME (`libmp3lame`), native AAC (`m4a`), or uncompressed 16-bit PCM WAV. That keeps conversion remarkably fast—even for long lectures—with zero login walls, zero watermarks, and zero uploads leaving your machine.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">

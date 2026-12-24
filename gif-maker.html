@@ -309,16 +309,19 @@
         <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
           <h2>📖 如何在保证清晰度的前提下控制 GIF 文件体积？</h2>
           <p>
-            微信公众号文章配图建议将单张 GIF 控制在 <strong>2MB ~ 5MB 以内</strong>，微信表情包则通常限制在 <strong>500KB ~ 1MB</strong>。由于 GIF 本身采用无损 LZW 索引压缩，决定体积的最关键因素是<strong>分辨率、总帧数（时长 × 帧率）</strong>以及<strong>画面的色彩复杂度</strong>。
+            微信公众号文章配图建议将单张 GIF 控制在 <strong>2MB ~ 5MB 以内</strong>，微信聊天表情包则通常严格限制在 <strong>500KB ~ 1MB</strong> 以下，超出会被自动禁止添加或提示发送失败。由于 GIF 格式采用逐帧 LZW 无损索引压缩（并不像 MP4 那样支持高压缩比帧间预测），决定最终动图体积的核心参数依次是：<strong>导出画面宽度、总帧数（截取秒数 × FPS 帧率）以及每帧色彩复杂度</strong>。
+          </p>
+          <p>
+            本工具使用原生浏览器视频解码配合纯前端 <strong>GIF89a 编码器</strong>，无需将几百兆的原视频上传到远程转码站，也不会在右下角添加半透明广告水印，既能拦截隐私泄露，也适合新媒体运营日常高频截取教程演示图与表情包素材。
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
-              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 视频转 GIF 建议选多少 FPS？</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">操作演示、软件录屏建议 <strong>8~10 fps</strong>（清晰且省体积）；表情包或影视片段建议 <strong>10~12 fps</strong>；截取时长尽量控制在 2~6 秒内。</p>
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 视频转 GIF 建议选多少 FPS 与宽度？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">操作演示、软件录屏建议 <strong>8~10 fps + 宽度 480px~540px</strong>（文字按钮清晰且省体积）；表情包或影视搞笑片段建议 <strong>10~12 fps + 宽度 320px~360px</strong>；截取时长尽量控制在 2~6 秒内最易在手机端秒开播放。</p>
             </div>
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
               <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 如果导出的 GIF 超过 5MB 怎么瘦身？</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">可将导出宽度降一档（例如 640px 改为 480px 或 360px）、缩短起止时间，或适当降低 FPS；对于纯色扁平 UI 界面关闭“色彩抖动”也能大幅缩小体积。</p>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">可将导出宽度降一档（例如 640px 改为 480px 或 360px，体积通常直接减半）、缩短起止时间，或适当降低 FPS；对于纯色扁平 UI 界面关闭“色彩抖动”也能大幅减少噪点与文件体积。</p>
             </div>
           </div>
         </article>

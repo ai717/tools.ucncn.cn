@@ -306,6 +306,33 @@
       @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .spinner{ animation:none; } }
     
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "图片转 SVG 矢量图 (TraceSVG)",
+        "url": "https://tools.ucncn.cn/svg",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "纯本地浏览器将 PNG/JPG/WebP 位图描摹转换为可编辑矢量 SVG，支持黑白单色、多色分层与镂空切割预设。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "哪些图片最适合转换成 SVG 矢量图？",
+            "acceptedAnswer": { "@type": "Answer", "text": "Logo 徽标、文字书法签名、扁平图标、线稿插画与黑白印章最适合转 SVG；写实人像与风景照片包含大量连续渐变色，建议直接保留位图或抠图使用。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
     <header class="site-header">

@@ -611,6 +611,33 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "流媒体音频与 HLS/M3U8 网络电台播放器",
+        "url": "https://tools.ucncn.cn/streaming-music-player",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "浏览器本地播放 HLS (.m3u8)、MP3 与网络电台直播流，支持频谱可视化与沉浸专注模式。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "支持哪些音频与直播流媒体地址格式？",
+            "acceptedAnswer": { "@type": "Answer", "text": "内置 hls.js 解码引擎，支持标准 .m3u8 直播流、.mp3、.aac、.ogg 等在线直链音频在桌面与移动端浏览器中免插件播放。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <button id="btnExitImmersive" class="btn-exit-immersive" title="退出沉浸模式 (Esc)">✕ 退出沉浸</button>

@@ -27,6 +27,39 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "全屏大字报·巨字牌 (GiantSign)",
+        "url": "https://tools.ucncn.cn/dazi",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "纯本地运行的在线电子大字报、接机牌、摆摊价目牌与多页提词器工具，内容仅保存在分享链接锚点中，绝不上传服务器。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "电子大字报的内容会保存到网站服务器吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "不会。所有文字、主题与倒计时设置都编码在链接 # 井号后面的本地锚点中，浏览器不会将锚点发往服务器。" }
+          },
+          {
+            "@type": "Question",
+            "name": "如何在一个链接里切换多个标语画面或加倒计时？",
+            "acceptedAnswer": { "@type": "Answer", "text": "在正文中使用双竖线 || 分隔多页内容，写 {countdown} 可自动插入实时倒计时时钟，配合轮播间隔即可变身店铺电子价目牌或会议议程牌。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     .tool-header { padding: 32px 0 20px; }
     .back-link { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); margin-bottom: 16px; text-decoration: none; }
@@ -324,6 +357,11 @@ section.block .sub{color:var(--ink2);max-width:660px;margin:0 0 20px}
   <section class="block faq" id="faq">
     <h2 data-i18n="faq_h">常见问题</h2>
     <div id="faqList" style="margin-top:16px"></div>
+  </section>
+  <section class="block" style="margin-top:20px; border-top:1px solid var(--border-light); padding-top:18px;">
+    <h2>📖 全屏大字报（GiantSign）实战场景与隐私架构说明</h2>
+    <p>很多临时场景其实根本不需要去打印店喷绘或者购买昂贵的 LED 滚动字幕灯箱——比如机场高铁接人举牌、夜市摆摊临时贴价目表、线下沙龙门口放会议签到引导、或者在嘈杂的酒吧与展会隔空传话。只要打开浏览器全屏大字报，把旧手机、iPad 或连着电视大屏的电脑横过来，三秒就能撑满高对比度巨型字体。</p>
+    <p>与其他把你的内容存进数据库生成短链接的工具不同，巨字牌采用纯客户端 URL Hash 编码技术：你输入的文字、粗斜体 Markdown 标记、黑底/白底/黄底高反差主题以及实时倒计时参数，全部加密压缩在分享链接的 <code>#</code> 井号后面。在 HTTP 协议规范里，<code>#</code> 之后的内容永远不会被发送给任何服务器，哪怕彻底断网，只要扫描生成的本地离线二维码同样可以直接打开展示。</p>
   </section>
         </article>
         <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>

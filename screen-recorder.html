@@ -261,18 +261,21 @@
 
       <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
         <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
-          <h2>📖 桌面浏览器免安装录屏实战技巧</h2>
+          <h2>📖 桌面浏览器免安装录屏实战技巧（无水印不限时长）</h2>
           <p>
-            很多电脑临时需要录制一段产品操作演示、Bug 复现视频或网课片段，如果现下安装第三方录屏软件，常常被强制加右下角水印、限制只能录 3 分钟或者捆绑全家桶。现代桌面浏览器原生内置了 `getDisplayMedia` 与 `MediaRecorder` 硬件加速编码能力，打开网页即可毫秒级高清开录。
+            日常在公司或家里临时需要录制一段产品操作演示、程序 Bug 复现流程、远程会议重点或网课视频片段时，如果临时上网搜索第三方录屏软件，经常踩到两大坑：要么免费版只允许录 3 分钟且在画面中央打上巨大水印，要么安装包捆绑了一堆弹窗推广。其实，现代桌面端浏览器（Chrome、Edge、Brave 等）已经原生内置了基于 W3C 标准的 <code>getDisplayMedia</code> 屏幕捕获接口与 <code>MediaRecorder</code> 硬件加速编码器，打开本页即可秒级高清开录。
+          </p>
+          <p>
+            由于录制与封装全程发生在您当前设备的浏览器沙盒内存中，本工具没有时长上限，不限录制次数，导出零水印，支持同步混录系统内部播放声音与外部麦克风人声解说；录完的片段若需要压缩发给微信好友或转为教程动图，可无缝衔接本站的「视频压到指定大小」或「视频转 GIF 制作器」。
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
               <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 为什么弹窗时我只看到了屏幕选项，没录到声音？</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">在 Chrome/Edge 弹出的共享窗口中，如果选择“Chrome 标签页”或“整个屏幕”，请务必检查弹窗左下角是否勾选了「同时分享标签页音频 / 系统音频」。</p>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">在 Chrome/Edge 弹出的共享窗口中，如果选择“Chrome 标签页”或“整个屏幕”，请务必检查弹窗左下角是否勾选了「同时分享标签页音频 / 系统音频」；若选择单个软件窗口，系统出于隔离限制通常仅支持录麦克风人声。</p>
             </div>
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
-              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 录出的 `.webm` 视频微信发不出去或剪映打不开怎么办？</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">新版桌面 Chrome/Edge 在输出格式选择「优先 MP4」时可直接原生录出 H.264 `.mp4`；若只需要发短操作动图，下载后直接拖进本站的「视频转 GIF 制作器」即可。</p>
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 录出的视频太大微信发不出去怎么办？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">新版桌面 Chrome/Edge 在输出格式选择「优先 MP4」时可直接原生录出 H.264 `.mp4`；若体积超出微信/Discord 限制，可送入本站「视频压到 8MB/20MB 工具」，或短片段直接转成 GIF 动图。</p>
             </div>
           </div>
         </article>

@@ -232,10 +232,10 @@
         <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
           <h2>📖 How Local Target-Size Video Compression Works Without Uploads</h2>
           <p>
-            Hitting strict attachment caps on Discord (10 MB free tier), Gmail (25 MB), Slack, or messaging apps usually forces you to upload private clips to cloud converters that inject watermarks, queue slowly, or demand paid plans. This single-purpose utility eliminates cloud servers entirely.
+            Hitting strict attachment caps on Discord (10 MB free tier), Gmail (25 MB), Slack, or messaging apps usually forces you to upload private clips to cloud converters that inject ugly watermarks, queue slowly behind paywalls, or retain copies on unknown servers. This focused single-purpose utility eliminates cloud servers entirely while keeping controls simple.
           </p>
           <p>
-            As soon as you drop a video, the page probes duration and resolution natively in milliseconds without fetching heavy scripts. Only when you click Compress does it lazily load FFmpeg WebAssembly into your browser sandbox, budget a 6% safety margin for MP4 container headers, and encode constrained H.264 (`libx264`) video so the exported MP4 lands safely below your exact megabyte limit with zero watermarks.
+            As soon as you drop an MP4, MOV, or WebM video, the page inspects exact duration and resolution natively in milliseconds without fetching heavy scripts. Only when you click Compress does it lazily load FFmpeg WebAssembly into your browser sandbox, budget a 6% safety margin for MP4 container headers, allocate clean AAC audio (or mute audio to keep extra video sharpness), and encode constrained H.264 (<code>libx264</code>) video so your exported MP4 lands safely below 8 MB, 20 MB, or 100 MB with zero watermarks.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">

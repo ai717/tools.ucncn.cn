@@ -241,12 +241,19 @@
         <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
           <h2>📖 Preparing Compliant 200KB Pure-White Certification Photos</h2>
           <p>
-            Teaching credential portals routinely reject photos that have non-white backdrops, exceed 200 KB, or fail aspect-ratio checks. By cropping cleanly to 295×413 px or 150×200 px and applying adaptive binary-search JPEG compression locally in your browser, you get crisp approval-ready JPGs without uploading personal IDs.
+            Teaching credential portals, civil exam boards, and university registration forms routinely reject portrait photos that have non-white or shadowed backdrops, exceed strict 200 KB file limits, or fail exact pixel aspect-ratio validation. Many online compressors only let you adjust rough percentage sliders without guaranteeing byte caps, or silently store personal ID portraits on remote servers.
+          </p>
+          <p>
+            With this browser-only utility, everything happens inside local device memory. First, stand in even window light against a plain wall, drag your portrait onto the canvas, and click AI Remove Background if your wall is uneven or textured to produce a clean pure-white <code>#FFFFFF</code> backdrop. Next, drag and zoom inside the green biometric oval so your crown and shoulders sit centered cleanly. When you click Compress &amp; Download JPG, our adaptive 8-step binary-search engine maximizes sharpness while strictly staying under 200 KB (or any custom KB ceiling you enter) and stamps 300 DPI headers automatically. You can also download the 8-photo 4×6" print sheet with dashed white trim gutters for low-cost physical printing.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
               <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Why pure white only?</h3>
-              <p style="margin: 0; font-size: 0.86rem;">Registration review systems check background uniformity automatically; AI cutout removes wall shadows cleanly so your JPG passes on the first upload.</p>
+              <p style="margin: 0; font-size: 0.86rem;">Registration review systems check background uniformity automatically; AI cutout removes wall shadows cleanly so your JPG passes automated verification on the first upload.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
+              <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Can I adjust the KB cap below 200 KB?</h3>
+              <p style="margin: 0; font-size: 0.86rem;">Yes. Type any number such as 100, 50, or 20 into the Target KB Ceiling box and the binary-search compressor will shrink the exported JPG strictly below that limit.</p>
             </div>
           </div>
         </article>

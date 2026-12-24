@@ -381,6 +381,45 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Backwards Text Generator",
+        "url": "https://tools.ucncn.cn/en/backwards-text",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "inLanguage": "en",
+        "description": "Reverse characters, flip word order, or mirror words locally in your browser with Unicode emoji and surrogate pair safety.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between reversing letters and reversing word order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Full character reversal turns 'hello world' into 'dlrow olleh', whereas word-order reversal keeps each word readable while flipping sequence to 'world hello'."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the backwards text generator break emojis or Unicode symbols?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It uses Array.from and segment-safe logic in the browser so multi-byte Unicode characters and emojis remain intact."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   
@@ -587,7 +626,7 @@
       <article class="guide-article">
         <h2>📖 What is a Backwards Text Generator? Reversal Modes &amp; Palindromes</h2>
         <p>
-          A <strong>Backwards Text Generator</strong> inverts the order of characters, words, or paragraphs. Used in creative writing, cipher puzzles, social media posts, and data sanitization, our tool runs 100% locally in your browser with Unicode surrogate pair safety.
+          A <strong>Backwards Text Generator</strong> inverts the order of characters, individual words, lines, or entire paragraphs. Commonly used in creative writing, brain-teaser puzzles, social media bios, mirror typography, and data sanitization workflows, our tool runs 100% locally in your browser with full Unicode emoji and surrogate pair safety.
         </p>
 
         <div class="faq-grid">

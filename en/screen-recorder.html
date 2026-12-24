@@ -262,16 +262,19 @@
         <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
           <h2>📖 Recording Clean Product Demos Without Software Bloat</h2>
           <p>
-            Desktop browsers implement the W3C Screen Capture (`getDisplayMedia`) and `MediaRecorder` APIs natively. That means you can record crisp bug reports, UI tutorials, or software walkthroughs on any machine without installing extensions, signing into accounts, or seeing giant watermarks on your footage.
+            Modern desktop browsers natively implement the W3C Screen Capture (`getDisplayMedia`) and `MediaRecorder` APIs with hardware-accelerated encoding. That means you can record crisp bug reports, SaaS onboarding demos, coding walkthroughs, or lecture clips on Windows, macOS, or Linux without installing bloated desktop software, creating accounts, hitting arbitrary 3-minute caps, or having ugly corner watermarks stamped across your footage.
+          </p>
+          <p>
+            All video frames, microphone audio, and system tab audio stay strictly inside local browser memory from start to finish. You can choose native H.264 MP4 output on supported Chrome/Edge builds for instant sharing, or WebM for long sessions, then preview and download immediately—or pass short UI recordings directly into our <a href="gif-maker">Video to GIF Maker</a> or <a href="video-compress">Target-Size Video Compressor</a> to shrink clips under Discord or email limits.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
               <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Why didn't system audio appear in my recording?</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">When the browser prompts you to choose a tab or screen, make sure to toggle "Share audio" inside that native browser prompt.</p>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">When the browser prompts you to choose a tab or entire screen, make sure to toggle "Also share tab audio" or "Share system audio" inside that native dialog; single-window capture isolates audio on most OS platforms.</p>
             </div>
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
-              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How can I turn a short recording into an animated GIF?</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Download your recorded clip and drop it straight into our local <a href="gif-maker">Video to GIF Maker</a> for instant GIF89a conversion.</p>
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How can I turn a short recording into an animated GIF or smaller MP4?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Download your recorded clip and drop it straight into our local <a href="gif-maker">Video to GIF Maker</a> or <a href="video-compress">Video Compressor</a> with zero uploads.</p>
             </div>
           </div>
         </article>

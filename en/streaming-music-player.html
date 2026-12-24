@@ -610,6 +610,45 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Local Audio & Streaming Music Player",
+        "url": "https://tools.ucncn.cn/en/streaming-music-player",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires Web Audio API.",
+        "inLanguage": "en",
+        "description": "Play local MP3, FLAC, WAV, OGG, and M4A tracks or live stream URLs with Web Audio spectrum visualizer and Zen mode.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What audio formats does this browser music player support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It plays local MP3, WAV, OGG, AAC, M4A, and FLAC files supported by your browser, plus direct CORS-enabled HTTP audio streams and HLS playlists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are local music files uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Selected audio files and folders are read locally via browser Object URLs and processed through the Web Audio API on your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <button id="btnExitImmersive" class="btn-exit-immersive" title="Exit Zen Mode (Esc)">✕ Exit Zen Mode</button>

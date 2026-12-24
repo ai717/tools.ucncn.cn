@@ -25,6 +25,39 @@
   <!-- 公共样式基座 -->
   <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "多功能在线单位转换器",
+        "url": "https://tools.ucncn.cn/unit-converter",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "zh-CN",
+        "description": "覆盖长度、重量、面积、体积、温度、压力、速度、存储、时间、功率与能量 11 大类物理量的一键矩阵换算器。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "1 亩等于多少平方米？",
+            "acceptedAnswer": { "@type": "Answer", "text": "在传统市制与公制换算中，1 亩约等于 666.67 平方米；1 公顷等于 15 亩或 10,000 平方米。" }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么硬盘标称 512GB 在电脑里只显示约 476GB？",
+            "acceptedAnswer": { "@type": "Answer", "text": "硬盘厂商按十进制 1KB=1000Byte 计算容量，而操作系统按二进制 1KiB=1024Byte 显示，两者换算差约 7%。" }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* 工具页面顶部返回与标题 */
     .tool-header {
@@ -513,7 +546,10 @@
 
       <!-- 百科常识与常见问题 -->
       <article class="guide-article">
-        <h2>📖 常用单位换算常识与技术解析</h2>
+        <h2>📖 常用单位换算常识与工程换算精度解析</h2>
+        <p>
+          无论是外贸报价核对英制尺寸（英寸/英尺/磅/盎司）、房产测量换算亩与平方米、汽车保养查看轮胎胎压（bar 与 psi）、还是程序员核对文件大小（KB 与 KiB），传统单一表单换算器往往只能“1 对 1”选单位，来回切换非常耗时。本工具采用“单次输入·全类目矩阵同步输出”模式，您只需在任意单位框里输入数字，同属一个物理维度的所有公制、英制与传统市制单位即刻同步呈现结果并支持一键复制。
+        </p>
         <div class="faq-grid">
           <div class="faq-item">
             <h4>❓ 1 亩等于多少平方米？</h4>

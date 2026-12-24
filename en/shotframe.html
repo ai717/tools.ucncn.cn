@@ -128,6 +128,15 @@
     .tool-workbench .dropzone h2 {font-size: 1.15rem; margin: 0 0 .3rem; font-weight: 700;}
     .tool-workbench .dropzone p {margin: 0; color: var(--sf-muted); font-size: .88rem;}
     .tool-workbench .dz-actions {display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;}
+    .tool-workbench .sf-modal-backdrop {position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px); z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 1rem;}
+    .tool-workbench .sf-modal-backdrop.hidden {display: none;}
+    .tool-workbench .sf-modal {background: var(--sf-surface); color: var(--sf-ink); border: 1px solid var(--sf-line); border-radius: 14px; width: 100%; max-width: 620px; padding: 1.15rem; box-shadow: 0 24px 60px rgba(0,0,0,0.25);}
+    .tool-workbench .sf-modal-head {display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem;}
+    .tool-workbench .sf-modal-head h3 {margin: 0; font-size: 1rem; font-weight: 700;}
+    .tool-workbench .sf-code-ta {width: 100%; min-height: 210px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: .84rem; line-height: 1.5; padding: .75rem; border-radius: 10px; border: 1px solid var(--sf-line); background: #0f172a; color: #e2e8f0; resize: vertical; box-sizing: border-box;}
+    .tool-workbench .sf-size-table {width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: .5rem;}
+    .tool-workbench .sf-size-table th, .tool-workbench .sf-size-table td {border: 1px solid var(--sf-line); padding: .5rem .65rem; text-align: left;}
+    .tool-workbench .sf-size-table th {background: var(--sf-bg); font-weight: 700;}
     .tool-workbench .export-bar {display: flex; gap: .5rem; align-items: center; margin-top: .8rem; flex-wrap: wrap;}
     .tool-workbench .export-bar select {border: 1px solid var(--sf-line); border-radius: 10px; padding: 0 .8rem;
         background: var(--sf-surface); color: var(--sf-ink); font-weight: 600; font-size: .88rem; cursor: pointer;}
@@ -286,15 +295,20 @@
           </section>
 
           <section class="panel card" aria-labelledby="h-layout">
-            <h3 id="h-layout">Social Sizes &amp; Device Mockup</h3>
+            <h3 id="h-layout">Social Sizes, Promo Suites &amp; Device Mockup</h3>
+            <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">🚀 ShotFast Promo Suites (Headline + Frame)</div>
+            <div class="seg wrap" id="promo-suite-seg" role="group" style="margin-bottom:.7rem">
+              <button type="button" data-suite="xhs">📕 RedNote 3:4 Cover</button><button type="button" data-suite="wxgame">🎮 WeChat 5:4 Card</button><button type="button" data-suite="appstore">📱 App Store 6.9"</button>
+            </div>
+
             <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">Aspect &amp; Social Ratios</div>
             <div class="seg wrap" id="aspect-seg" role="group" style="margin-bottom:.7rem">
-              <button type="button" data-aspect="auto" class="on">Auto</button><button type="button" data-aspect="3:4" class="">📕 3:4 Portrait</button><button type="button" data-aspect="2.35:1" class="">💬 2.35:1 Banner</button><button type="button" data-aspect="1:1" class="">🟩 1:1 Square</button><button type="button" data-aspect="16:9" class="">🐦 16:9 Wide</button><button type="button" data-aspect="9:16" class="">📱 9:16 Story</button><button type="button" data-aspect="4:3" class="">4:3</button><button type="button" data-aspect="3:2" class="">3:2</button>
+              <button type="button" data-aspect="auto" class="on">Auto</button><button type="button" data-aspect="3:4" class="">📕 3:4 Portrait</button><button type="button" data-aspect="2.35:1" class="">💬 2.35:1 Banner</button><button type="button" data-aspect="5:4" class="">🎮 5:4 Card</button><button type="button" data-aspect="1:1" class="">🟩 1:1 Square</button><button type="button" data-aspect="16:9" class="">🐦 16:9 Wide</button><button type="button" data-aspect="9:16" class="">📱 9:16 Story</button><button type="button" data-aspect="4:3" class="">4:3</button><button type="button" data-aspect="3:2" class="">3:2</button>
             </div>
 
             <div style="font-size:0.8rem;color:var(--sf-muted);margin-bottom:0.35rem">Device Frame</div>
             <div class="seg wrap" id="frame-style-seg" role="group" style="margin-bottom:.8rem">
-              <button type="button" data-frame="none" class="on">None</button><button type="button" data-frame="macos" class="">macOS Window</button><button type="button" data-frame="browser" class="">Browser Bar</button><button type="button" data-frame="phone" class="">iPhone Island</button>
+              <button type="button" data-frame="none" class="on">None</button><button type="button" data-frame="glass" class="">✨ Glass Frame</button><button type="button" data-frame="macos" class="">macOS Window</button><button type="button" data-frame="browser" class="">Browser Bar</button><button type="button" data-frame="phone" class="">iPhone Island</button>
             </div>
 
             <div class="slider-row">
@@ -380,6 +394,7 @@
             <span class="fname" id="file-name"></span>
             <span class="draft-pill hidden" id="draft-status"></span>
             <span class="spacer"></span>
+            <button type="button" class="mini-btn" id="code-btn-head" title="Paste code to render a syntax-highlighted screenshot">💻 Code</button>
             <button type="button" class="mini-btn hidden" id="replace-btn">Replace</button>
             <button type="button" class="mini-btn hidden" id="remove-btn">Clear Draft</button>
           </div>
@@ -392,6 +407,7 @@
             <p>Click to browse, press Ctrl / ⌘ + V to paste, or capture via Chrome Extension</p>
             <div class="dz-actions">
               <button type="button" class="btn primary" id="pick-btn">Select Image</button>
+              <button type="button" class="btn" id="code-btn-dz">💻 Code to Image</button>
               <button type="button" class="btn" id="sample-btn">Try Sample</button>
             </div>
           </div>
@@ -437,7 +453,24 @@
             <li><span class="n">3</span><div><b>Auto-Blur &amp; Send to Shotframe</b><span>Blur PII with one click or pick elements manually, then click "Capture ➔ Shotframe" to open directly here.</span></div></li>
           </ol>
 
-          <h2 id="h-faq">FAQ</h2>
+          <h2 id="h-sizes" style="margin-top:1.2rem;">📐 Platform Screenshot &amp; Cover Size Reference</h2>
+          <div style="overflow-x:auto;">
+            <table class="sf-size-table">
+              <thead>
+                <tr><th>Platform / Use Case</th><th>Aspect Ratio</th><th>Standard Pixels</th><th>ShotFrame Preset</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>📕 Xiaohongshu / RedNote Cover</td><td>3:4 Portrait</td><td>1242 × 1656 px</td><td>RedNote 3:4 Cover + Glass Frame</td></tr>
+                <tr><td>💬 WeChat Official Account Banner</td><td>2.35:1 Wide</td><td>900 × 383 px</td><td>2.35:1 Banner + None</td></tr>
+                <tr><td>🎮 WeChat Mini Program / Game Card</td><td>5:4 Landscape</td><td>500 × 400 px</td><td>WeChat 5:4 Card + Glass Frame</td></tr>
+                <tr><td>📱 Apple App Store 6.9" Display</td><td>~9:19.5 (9:16)</td><td>1290 × 2796 px</td><td>App Store 6.9" + iPhone Island</td></tr>
+                <tr><td>🤖 Google Play Phone Screenshots</td><td>9:16 Portrait</td><td>1080 × 1920 px</td><td>9:16 Story + Promo Suite</td></tr>
+                <tr><td>🐦 X (Twitter) / Product Hunt Card</td><td>16:9 Wide</td><td>1200 × 675 px</td><td>16:9 Wide + macOS Window</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="h-faq" style="margin-top:1.2rem;">FAQ</h2>
           <details class="faq" open>
             <summary>Is my screenshot or draft uploaded anywhere?</summary>
             <p>Never. All Canvas rendering, annotations, redaction, and IndexedDB draft persistence happen 100% locally inside your browser.</p>
@@ -449,6 +482,39 @@
         </article>
         <div class="guide-collapse-overlay"></div>
         <button type="button" class="btn-guide-toggle" id="guide-toggle" aria-expanded="false" aria-controls="guide-wrap"><span class="gt-label">Expand Guide, Chrome Extension &amp; FAQ</span><span class="toggle-icon">▾</span></button>
+      </div>
+    </div>
+    <div class="sf-modal-backdrop hidden" id="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-modal-title">
+      <div class="sf-modal">
+        <div class="sf-modal-head">
+          <h3 id="code-modal-title">💻 Code to Highlighted Image (100% Local)</h3>
+          <button type="button" class="mini-btn" id="code-modal-close">Close</button>
+        </div>
+        <div class="row" style="margin-bottom:.65rem;">
+          <select id="code-lang" style="flex:1">
+            <option value="js">JavaScript / TypeScript</option>
+            <option value="py">Python</option>
+            <option value="html">HTML / CSS</option>
+            <option value="bash">JSON / Shell</option>
+          </select>
+          <select id="code-theme" style="flex:1">
+            <option value="onedark">One Dark</option>
+            <option value="dracula">Dracula</option>
+            <option value="monokai">Monokai</option>
+            <option value="github">GitHub Light</option>
+          </select>
+          <input type="text" id="code-filename" value="app.ts" placeholder="Filename (e.g. app.ts)" style="flex:1">
+        </div>
+        <textarea id="code-input" class="sf-code-ta" spellcheck="false">// Paste your code and render it straight onto ShotFrame
+export async function processLocally(file: File) {
+  const bitmap = await createImageBitmap(file);
+  console.log("Zero upload, 100% browser:", bitmap.width);
+  return { ok: true, size: file.size };
+}</textarea>
+        <div style="display:flex;justify-content:flex-end;gap:.5rem;margin-top:.8rem;">
+          <button type="button" class="btn" id="code-modal-cancel">Cancel</button>
+          <button type="button" class="btn primary" id="code-generate-btn">✨ Render &amp; Load to Canvas</button>
+        </div>
       </div>
     </div>
   </main>
@@ -505,6 +571,8 @@
       "toast_copied": "Image copied to clipboard!",
       "toast_copy_fail": "Copy failed, please download PNG instead.",
       "toast_sample": "Loaded sample screenshot.",
+      "toast_code_loaded": "Code snippet rendered! Add arrows, redaction, or a headline now.",
+      "toast_suite_applied": "Promo suite applied! Customize headline or background anytime.",
       "toast_bad_file": "Not an image file. Please try another.",
       "toast_removed": "Canvas and local draft cleared.",
       "toast_auto_color_ok": "Auto palette extracted from screenshot!",
@@ -982,10 +1050,11 @@
         titleH = (S.title ? S.capSize * 1.35 : 0) + (S.subtitle ? S.capSize * 0.62 * 1.5 : 0) + pad * 0.55;
       }
       var availW = W - pad * 2;
-      var sidePad = S.frameStyle === 'phone' ? 14 : 0;
+      var glassPad = S.frameStyle === 'glass' ? 14 : 0;
+      var sidePad = S.frameStyle === 'phone' ? 14 : glassPad;
       var barH = (S.frameStyle === 'macos' || S.frameStyle === 'browser') ? 46 : 0;
-      var topPad = S.frameStyle === 'phone' ? 32 : 0;
-      var botPad = S.frameStyle === 'phone' ? 32 : 0;
+      var topPad = S.frameStyle === 'phone' ? 32 : glassPad;
+      var botPad = S.frameStyle === 'phone' ? 32 : glassPad;
 
       var imgAspect = S.img ? (S.img.naturalHeight / S.img.naturalWidth) : 0.62;
       var imgDispW = (availW - sidePad * 2) * (S.widthRatio / 100);
@@ -1089,8 +1158,17 @@
       ctx.save();
       roundRect(ctx, fx, fy, L.frameW, L.frameH, cornerRad);
       ctx.clip();
-      ctx.fillStyle = S.frameStyle === 'phone' ? '#111215' : '#ffffff';
-      ctx.fillRect(fx, fy, L.frameW, L.frameH);
+      if (S.frameStyle === 'glass') {
+        ctx.fillStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.42)';
+        ctx.fillRect(fx, fy, L.frameW, L.frameH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+        ctx.lineWidth = 2;
+        roundRect(ctx, fx + 1, fy + 1, L.frameW - 2, L.frameH - 2, Math.max(0, cornerRad - 1));
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = S.frameStyle === 'phone' ? '#111215' : '#ffffff';
+        ctx.fillRect(fx, fy, L.frameW, L.frameH);
+      }
 
       if (S.frameStyle === 'macos' || S.frameStyle === 'browser') {
         var darkBar = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1121,7 +1199,15 @@
 
       var imgX = fx + L.sidePad;
       var imgY = fy + L.barH + L.topPad;
-      ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+      if (S.frameStyle === 'glass') {
+        ctx.save();
+        roundRect(ctx, imgX, imgY, L.imgW, L.imgH, Math.max(4, cornerRad - 8));
+        ctx.clip();
+        ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+        ctx.restore();
+      } else {
+        ctx.drawImage(S.img, imgX, imgY, L.imgW, L.imgH);
+      }
 
       /* 1. Redactions first (in canvas pixel space, taking care of scaleFactor via transform or direct coords) */
       S.ops.forEach(function (op) {
@@ -1385,6 +1471,117 @@
       }, 'image/png');
     }
 
+    var CODE_THEMES = {
+      onedark: { bg: '#282c34', bar: '#21252b', text: '#abb2bf', gutter: '#5c6370', kw: '#c678dd', str: '#98c379', num: '#d19a66', cmt: '#5c6370', fn: '#61afef' },
+      dracula: { bg: '#282a36', bar: '#21222c', text: '#f8f8f2', gutter: '#6272a4', kw: '#ff79c6', str: '#f1fa8c', num: '#bd93f9', cmt: '#6272a4', fn: '#50fa7b' },
+      monokai: { bg: '#272822', bar: '#1e1f1c', text: '#f8f8f2', gutter: '#75715e', kw: '#f92672', str: '#e6db74', num: '#ae81ff', cmt: '#75715e', fn: '#a6e22e' },
+      github:  { bg: '#ffffff', bar: '#f6f8fa', text: '#24292f', gutter: '#8c959f', kw: '#cf222e', str: '#0a3069', num: '#0550ae', cmt: '#6e7781', fn: '#8250df' }
+    };
+
+    function tokenizeCodeLine(line, lang) {
+      var trimmed = line.trim();
+      if ((lang === 'py' || lang === 'bash') && trimmed.indexOf('#') === 0) return [{ t: line, c: 'cmt' }];
+      if ((lang === 'js' || lang === 'html') && (trimmed.indexOf('//') === 0 || trimmed.indexOf('/*') === 0)) return [{ t: line, c: 'cmt' }];
+      var re = /("(?:\\.|[^"])*"|'(?:\\.|[^'])*'|`(?:\\.|[^`])*`|\/\/.*$|#.*$|\b(?:async|await|const|let|var|function|return|export|import|from|if|else|for|while|def|class|try|catch|true|false|null|None|True|False)\b|\b\d+(?:\.\d+)?\b|[A-Za-z_]\w*(?=\s*\())/g;
+      var out = [], idx = 0, m;
+      while ((m = re.exec(line)) !== null) {
+        if (m.index > idx) out.push({ t: line.slice(idx, m.index), c: 'text' });
+        var tok = m[0], cls = 'text';
+        if (tok[0] === '"' || tok[0] === "'" || tok[0] === '`') cls = 'str';
+        else if (tok.indexOf('//') === 0 || tok[0] === '#') cls = 'cmt';
+        else if (/^\d/.test(tok)) cls = 'num';
+        else if (/^(async|await|const|let|var|function|return|export|import|from|if|else|for|while|def|class|try|catch|true|false|null|None|True|False)$/.test(tok)) cls = 'kw';
+        else cls = 'fn';
+        out.push({ t: tok, c: cls });
+        idx = re.lastIndex;
+      }
+      if (idx < line.length) out.push({ t: line.slice(idx), c: 'text' });
+      return out;
+    }
+
+    function generateCodeScreenshot() {
+      var raw = ($('code-input').value || '').replace(/\r\n/g, '\n');
+      var lines = raw.split('\n').slice(0, 42);
+      if (!lines.length) return;
+      var lang = $('code-lang').value;
+      var th = CODE_THEMES[$('code-theme').value] || CODE_THEMES.onedark;
+      var fname = ($('code-filename').value || 'snippet.ts').trim();
+
+      var font = '500 22px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+      var probe = document.createElement('canvas').getContext('2d');
+      probe.font = font;
+      var maxLineW = 460;
+      lines.forEach(function (ln) { maxLineW = Math.max(maxLineW, probe.measureText(ln).width); });
+
+      var padX = 36, gutterW = 54, barH = 54, lineH = 34;
+      var W = Math.min(1600, Math.max(760, Math.ceil(gutterW + maxLineW + padX * 2)));
+      var H = barH + lines.length * lineH + 44;
+
+      var c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var ctx = c.getContext('2d');
+
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = th.bar;
+      ctx.fillRect(0, 0, W, barH);
+      ['#ff5f57', '#febc2e', '#28c840'].forEach(function (col, i) {
+        ctx.beginPath(); ctx.arc(28 + i * 24, barH / 2, 7, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill();
+      });
+      ctx.fillStyle = th.gutter;
+      ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fname, W / 2, barH / 2 + 6);
+
+      ctx.font = font;
+      ctx.textAlign = 'left';
+      lines.forEach(function (ln, idx) {
+        var y = barH + 34 + idx * lineH;
+        ctx.fillStyle = th.gutter;
+        ctx.fillText(String(idx + 1), 22, y);
+        var x = padX + gutterW;
+        tokenizeCodeLine(ln, lang).forEach(function (seg) {
+          ctx.fillStyle = th[seg.c] || th.text;
+          ctx.fillText(seg.t, x, y);
+          x += ctx.measureText(seg.t).width;
+        });
+      });
+
+      c.toBlob(function (blob) {
+        $('code-modal').classList.add('hidden');
+        loadImageFromBlobOrUrl(blob, fname.replace(/\.[^.]+$/, '') + '-code.png', t('toast_code_loaded'));
+      }, 'image/png');
+    }
+
+    var PROMO_SUITES = {
+      xhs: { aspect: '3:4', frameStyle: 'glass', padding: 88, widthRatio: 92, gradA: '#ff9966', gradB: '#ff5e62', title: 'Ship Faster with Zero Friction', sub: '100% Local · Ready for 3:4 Portrait Feed' },
+      wxgame: { aspect: '5:4', frameStyle: 'glass', padding: 64, widthRatio: 94, gradA: '#36d1dc', gradB: '#5b86e5', title: 'Tap & Play Instantly', sub: '5:4 WeChat Mini Game Share Card' },
+      appstore: { aspect: '9:16', frameStyle: 'phone', padding: 84, widthRatio: 88, gradA: '#0f2027', gradB: '#2c5364', title: 'Fast. Private. Offline.', sub: 'App Store 6.9" Promo Screenshot' }
+    };
+
+    function applyPromoSuite(key) {
+      var p = PROMO_SUITES[key];
+      if (!p) return;
+      S.aspect = p.aspect;
+      S.frameStyle = p.frameStyle;
+      S.padding = p.padding;
+      S.widthRatio = p.widthRatio;
+      S.bgType = 'gradient';
+      S.gradA = p.gradA;
+      S.gradB = p.gradB;
+      S.tplIndex = -1;
+      if (!S.title) { S.title = p.title; $('cap-title').value = S.title; }
+      if (!S.subtitle) { S.subtitle = p.sub; $('cap-sub').value = S.subtitle; }
+      document.querySelectorAll('#promo-suite-seg button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-suite') === key);
+      });
+      syncControls();
+      scheduleRender();
+      scheduleDraftSave();
+      toast(t('toast_suite_applied'));
+    }
+
     /* ================= Export ================= */
     function exportCanvas() {
       var oc = document.createElement('canvas');
@@ -1436,6 +1633,16 @@
       $('dropzone').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
       fi.addEventListener('change', function () { if (fi.files[0]) loadFile(fi.files[0]); fi.value = ''; });
       $('sample-btn').addEventListener('click', function (e) { e.stopPropagation(); makeSample(); });
+      function openCodeModal(e) { if (e) e.stopPropagation(); $('code-modal').classList.remove('hidden'); }
+      function closeCodeModal() { $('code-modal').classList.add('hidden'); }
+      $('code-btn-dz').addEventListener('click', openCodeModal);
+      $('code-btn-head').addEventListener('click', openCodeModal);
+      $('code-modal-close').addEventListener('click', closeCodeModal);
+      $('code-modal-cancel').addEventListener('click', closeCodeModal);
+      $('code-generate-btn').addEventListener('click', generateCodeScreenshot);
+      document.querySelectorAll('#promo-suite-seg button').forEach(function (b) {
+        b.addEventListener('click', function () { applyPromoSuite(b.getAttribute('data-suite')); });
+      });
       $('remove-btn').addEventListener('click', function () { clearImage(); toast(t('toast_removed')); });
 
       var dragDepth = 0;

@@ -306,6 +306,45 @@
       @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .spinner{ animation:none; } }
     
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "TraceSVG - Image to SVG Vectorizer",
+        "url": "https://tools.ucncn.cn/en/svg",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
+        "inLanguage": "en",
+        "description": "Free client-side PNG, JPG, and WebP to clean multi-color SVG vectorizer for web icons, logos, Cricut, and Silhouette.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does TraceSVG convert raster images to SVG without uploading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your image is decoded onto a local HTML5 Canvas, quantized by color palette, traced along contour edges, and serialized into editable SVG <path> elements directly on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the exported SVG files in Figma, Illustrator, and Cricut?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each traced file uses standard vector paths grouped by color layers with clean viewBox dimensions suitable for Figma, Illustrator, Inkscape, and cutting machines."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
     <header class="site-header">
@@ -491,7 +530,7 @@
           <!-- ================= INTRO PROSE ================= -->
 <section class="wrap narrow prose" style="padding-top:64px;padding-bottom:56px">
 <h2 class="sec" data-i18n="intro_h2">Convert an image to SVG, without uploading it</h2>
-<p data-i18n="intro_p1">TraceSVG works simply: it fits pixel edges into paths right in your browser, groups them by colour, and exports a file you can keep editing. Because the work happens on your machine, there is no queue and no hard file-size limit.</p>
+<p data-i18n="intro_p1">TraceSVG works simply: it inspects raster pixels, fits smooth contour edges into scalable Bezier paths right in your browser, groups shapes cleanly by color layer, and exports a crisp SVG file you can keep editing in Figma or Illustrator. Because all tracing happens locally on your machine, there is zero server queue, complete privacy, and no arbitrary file-size paywall.</p>
 <p data-i18n="intro_p2">It suits artwork with clear boundaries — marks, lettering, handwriting, icons and flat illustration. The presets cover those cases, and the sliders are there for pictures in between.</p>
 <p><span data-i18n="intro_p3a">By format:</span> <a href="#/guide/png-to-svg">PNG to SVG</a>, <a href="#/guide/jpg-to-svg">JPG to SVG</a>, <a href="#/guide/webp-to-svg">WebP to SVG</a>. <span data-i18n="intro_p3b">By job:</span> <a data-i18n="intro_link_cricut" href="#/guide/svg-for-cricut">SVG for Cricut &amp; Silhouette</a>、<a data-i18n="intro_link_center" href="#/guide/centerline-trace">centreline that follows the middle of each stroke</a>、<a data-i18n="intro_link_stencil" href="#/guide/stencil-svg">stencil-ready SVG that keeps its islands</a>、<a data-i18n="intro_link_laser" href="#/guide/laser-cutting">laser cutting &amp; engraving</a>。</p>
 <p data-i18n="intro_p4">One reminder: photographs do not trace well. A photo is built from gradients, tracing is built from edges — they are different jobs. For a photo, crop or cut out the subject instead.</p>

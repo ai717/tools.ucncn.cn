@@ -207,11 +207,36 @@
     });
   }
 
+  // 8. 补充页脚隐私与关于声明链接（确保 AdSense 信任页面全站可达）
+  function initComplianceFooter() {
+    const desc = document.querySelector('.site-footer .footer-desc');
+    if (!desc || desc.querySelector('[data-policy-link]')) return;
+    const isEn = document.documentElement.lang === 'en';
+    const prefix = isEn ? '' : '';
+    const sep = document.createTextNode(' · ');
+    const aAbout = document.createElement('a');
+    aAbout.href = 'about';
+    aAbout.className = 'footer-link';
+    aAbout.setAttribute('data-policy-link', '1');
+    aAbout.textContent = isEn ? 'About' : '关于本站';
+    const sep2 = document.createTextNode(' · ');
+    const aPrivacy = document.createElement('a');
+    aPrivacy.href = 'privacy';
+    aPrivacy.className = 'footer-link';
+    aPrivacy.setAttribute('data-policy-link', '1');
+    aPrivacy.textContent = isEn ? 'Privacy Policy' : '隐私政策';
+    desc.appendChild(sep);
+    desc.appendChild(aAbout);
+    desc.appendChild(sep2);
+    desc.appendChild(aPrivacy);
+  }
+
   // 页面加载完成后统一初始化
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderScroll();
     initLobbySearch();
     initModalListeners();
+    initComplianceFooter();
   });
 
   // 导出到全局

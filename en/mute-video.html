@@ -191,10 +191,10 @@
         <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
           <h2>📖 Lossless Video Muting Explained</h2>
           <p>
-            Screen recordings, smartphone clips, and dashcam footage frequently pick up distracting room chatter, mic hum, or wind gusts. Traditional desktop editors force you to render the entire timeline again—wasting minutes and degrading video sharpness.
+            Screen recordings, smartphone clips, and dashcam footage frequently pick up distracting room chatter, mic hum, or wind gusts. Traditional desktop editors force you to render the entire timeline again—wasting minutes, eating battery, and degrading video sharpness with a second generation of lossy compression. Cloud video muters require waiting to upload large MP4 files and often stamp watermarks onto free downloads.
           </p>
           <p>
-            This focused single-purpose utility loads FFmpeg WebAssembly lazily inside your browser only after you choose a file and defaults to stream copy (`-c:v copy -an`), copying compressed video frames byte-for-byte into a fresh file with the audio track completely removed. Zero uploads, zero watermarks, and smaller resulting file sizes.
+            This focused single-purpose utility loads single-threaded FFmpeg WebAssembly lazily inside your browser sandbox only after you select a file and defaults to stream copy (<code>-c:v copy -an</code>), copying compressed H.264/HEVC/VP9 video frames byte-for-byte into a fresh MP4 or WebM container while physically stripping out the audio track. Because no pixels are re-encoded, 4K and 60fps clarity remain 100% intact, file size shrinks slightly, and zero uploads ever leave your device.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">

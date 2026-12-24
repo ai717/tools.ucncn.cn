@@ -1,0 +1,36 @@
+# 不烧心免费工具 (NoHeartburn Tools)
+
+> 100% 客户端纯本地运行的免费在线工具箱（免登录、零上传、无水印、无恶意弹窗广告）。涵盖 PDF 处理、证件照精确 KB 压缩、视频无水印压缩/抽音频、图片压缩/AI抠图、SEO/GEO 套件及效率排版工具，同时提供简体中文（根路径）与英文（/en/）双语独立页面。
+
+Homepage (ZH): https://tools.ucncn.cn/
+Homepage (EN): https://tools.ucncn.cn/en/
+Sitemap: https://tools.ucncn.cn/sitemap.xml
+Privacy Policy: https://tools.ucncn.cn/privacy
+
+## Core Search-First Free Tools (Zero Upload, No Watermark)
+
+- [全能 PDF 处理中心 (PDF Merge, Split, Watermark & Strip Metadata)](https://tools.ucncn.cn/pdf-tool): 合并、拆分、图片转 PDF、PDF 转长图、电子签章、中文斜向防盗水印及隐私元数据清理
+- [图片本地极速压缩 (Image Compressor - Exact 20KB/50KB/200KB/2MB)](https://tools.ucncn.cn/image-compress): Canvas 自适应二分法精确压到指定 KB/MB，支持批量 ZIP 导出
+- [二维码生成、扫码与门店立牌/A4贴纸 (QR Code & Print Sign)](https://tools.ucncn.cn/qrcode): 无跳转直连二维码，带 Logo 防遮挡、SVG 导出、门店立牌及 A4 12/24 贴纸排版
+- [纯本地 AI 一键抠图 (Local AI Background Remover)](https://tools.ucncn.cn/bg-remover): 量化 IS-Net 模型本地 WebGPU/Wasm 推理，全分辨率原图无限次免费导出
+- [智能证件照 AI 换底与 300 DPI 6寸排版 (AI Passport Photo & 4x6 Sheet)](https://tools.ucncn.cn/passport-photo): 一寸/二寸/小二寸/签证裁剪，AI 换红蓝白底，严格 300 DPI 1800x1200 带白隙裁剪线输出
+- [考试报名证件照与精确 KB 压缩 (Exam Photo KB Compressor)](https://tools.ucncn.cn/exam-photo): 国考 20KB、省考、教资 200KB、四六级、考研预设规格与二分压缩 + 6寸 8 张排版
+- [教资照片压缩 200KB 与白底一寸裁剪 (Teacher Exam 200KB Photo)](https://tools.ucncn.cn/jiaozhi-photo): 教师资格证报名专用纯白底 AI 换底与 ≤200KB 二分压缩
+- [各国签证与护照照片 6 寸排版 (Visa & Passport 4x6 Sheet)](https://tools.ucncn.cn/visa-photo): 美签 600x600 (≤240KB)、申根 35x45mm、日签 45x45mm、中国护照 33x48mm 300 DPI 排版
+- [视频压到指定大小 (Compress Video to 8MB / 20MB / 100MB)](https://tools.ucncn.cn/video-compress): 懒加载单线程 FFmpeg WASM，适配微信/Discord/邮箱附件大小限制
+- [MP4 一键提取 MP3 音频 (MP4 to MP3 Extractor)](https://tools.ucncn.cn/video-to-mp3): 跳过视频重编码瞬间抽取 MP3 (128/192/320k)、WAV 与 M4A
+- [视频一键消音 (Mute Video Losslessly)](https://tools.ucncn.cn/mute-video): `-c:v copy -an` 无损保留原画质彻底移除音轨
+- [视频与多图转 GIF 动图 (Video & Images to GIF Maker)](https://tools.ucncn.cn/gif-maker): 本地 GIF89a 编码，无水印调帧率与抖动
+- [网页免费屏幕录像机 (Free Screen Recorder)](https://tools.ucncn.cn/screen-recorder): 不限时长、无水印、系统音与麦克风混录
+- [截图美化与标注 Shotframe (Screenshot Beautifier)](https://tools.ucncn.cn/shotframe): macOS 窗口框、渐变阴影、红色箭头/放大镜与一键打码
+- [身份证/证件防盗斜向水印 (ID Anti-Theft Watermark)](https://tools.ucncn.cn/id-watermark): 证件正反面拼接、斜向水印平铺与去 EXIF
+- [图片转 SVG 矢量图 (Image to SVG Vectorizer)](https://tools.ucncn.cn/svg): 黑白与彩色分层本地矢量化描摹
+- [SEO & AI GEO 合规套件 (SEO & AI GEO Kit)](https://tools.ucncn.cn/seo-kit): 生成 llms.txt、JSON-LD Schema、Google SERP 像素预览与 AI 爬虫 robots.txt
+- [摄影黄金时刻与太阳方位罗盘 (Golden Hour & Sun Compass)](https://tools.ucncn.cn/golden-hour): NOAA 太阳算法测算日出日落、黄金/蓝调时刻、晚霞出片评分与 .ics 导出
+
+## Finance, Daily & Typography Tools
+
+- [人民币金额转大写](https://tools.ucncn.cn/rmb-capital) | [这b班上得值不值计算器](https://tools.ucncn.cn/job-worth) | [咖啡因代谢曲线与睡前余量](https://tools.ucncn.cn/caffeine) | [多功能单位转换器](https://tools.ucncn.cn/unit-converter)
+- [中文文本差异对比与去重](https://tools.ucncn.cn/text-diff) | [Markdown 微信公众号排版](https://tools.ucncn.cn/markdown-wechat) | [中文字数统计与朗读时长](https://tools.ucncn.cn/word-counter) | [安全随机密码生成器](https://tools.ucncn.cn/password)
+- [JSON 转表格 / Excel](https://tools.ucncn.cn/json-to-table) | [HTML 转 Markdown](https://tools.ucncn.cn/html-to-markdown) | [打印机测试页 CMYK 校准](https://tools.ucncn.cn/print-test-page) | [全屏大字报 GiantSign](https://tools.ucncn.cn/dazi)
+- [社交花体字](https://tools.ucncn.cn/fancy-text) | [摩斯密码翻译器](https://tools.ucncn.cn/morse-code) | [倒立与镜像字](https://tools.ucncn.cn/upside-down-text) | [倒序文本](https://tools.ucncn.cn/backwards-text) | [诅咒文本](https://tools.ucncn.cn/cursed-text) | [Zalgo 文本](https://tools.ucncn.cn/zalgo-text) | [流媒体电台播放器](https://tools.ucncn.cn/streaming-music-player)

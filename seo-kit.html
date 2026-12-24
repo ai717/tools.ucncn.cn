@@ -419,22 +419,22 @@
     <!-- 使用指南（默认折叠） -->
     <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper" style="margin-bottom: 40px;">
       <article class="guide-article" style="background: transparent; border: none; box-shadow: none; margin-bottom: 0;">
-        <h2>📘 SEO 与 AI GEO 优化速查指南</h2>
+        <h2>📘 SEO 与 AI GEO 优化速查指南（独立站收录实战清单）</h2>
         <p>
-          随着越来越多用户通过 ChatGPT、Claude、Perplexity 和 Google AI Overviews 获取信息，站点不仅需要传统搜索引擎优化（SEO），还需要针对大模型索引与实时引用的生成式引擎优化（GEO）。以下三条为站长高频核心配置：
+          随着越来越多用户直接通过 ChatGPT、Claude、Perplexity 和 Google AI Overviews 获取答案，独立站与工具站仅做传统关键词堆砌已经远远不够——必须同时做好搜索引擎基础优化（SEO）与面向大模型检索的生成式引擎优化（GEO）。一套合格的新站上线基建包含四块：放在根目录的 <code>/llms.txt</code>、页面内嵌的 <code>JSON-LD</code> 结构化标记、不被截断的 SERP 标题描述，以及分流搜索与训练爬虫的 <code>/robots.txt</code>。
         </p>
         <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px;">
           <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
-            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">1. llms.txt：AI 时代的新标准</h3>
-            <p style="margin: 0; font-size: 0.86rem;">将结构清晰的 Markdown 摘要文件放在 <code>https://你的域名/llms.txt</code>，去掉冗余 HTML 导航干扰，让大模型快速抓住产品核心卖点与关键文档链接。</p>
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">1. llms.txt：AI 时代的站点摘要索引</h3>
+            <p style="margin: 0; font-size: 0.86rem;">将结构清晰的 Markdown 摘要文件放在 <code>https://你的域名/llms.txt</code>，去掉冗余 HTML 导航与脚本干扰，让 AI 助手能在数毫秒内准确理解产品定位与核心文档入口。</p>
           </div>
           <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
-            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">2. 区分 AI 搜索与训练爬虫</h3>
-            <p style="margin: 0; font-size: 0.86rem;">OpenAI 的 <code>OAI-SearchBot</code> 与 <code>ChatGPT-User</code> 负责带回实时引用流量，而 <code>GPTBot</code> 主要用于预训练。精细化配置可实现“拦截白嫖训练，同时欢迎搜索引用”。</p>
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">2. 精细化区分 AI 搜索与训练爬虫</h3>
+            <p style="margin: 0; font-size: 0.86rem;">OpenAI 的 <code>OAI-SearchBot</code> 与 <code>ChatGPT-User</code>、Perplexity 的 <code>PerplexityBot</code> 负责带回实时问答引用流量，而 <code>GPTBot</code> 与 <code>CCBot</code> 主要用于语料训练。分别授权即可实现“欢迎引用曝光、拒绝白嫖训练”。</p>
           </div>
           <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-surface-alt);">
-            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">3. JSON-LD 富媒体与像素预览</h3>
-            <p style="margin: 0; font-size: 0.86rem;">为网页嵌入标准 <code>application/ld+json</code> 声明价格、评分与 FAQ，并结合 Canvas 像素测算控制 Title（≤580 px）与描述（≤920 px），防止搜索摘要被截断。</p>
+            <h3 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">3. JSON-LD 富媒体与 SERP 像素测算</h3>
+            <p style="margin: 0; font-size: 0.86rem;">为网页嵌入标准 <code>application/ld+json</code> 声明价格、软件类别与 FAQ，并结合 Canvas 真实字体像素测算严格控制桌面端 Title（≤580 px）与描述（≤920 px），防止核心长尾词被省略号裁断。</p>
           </div>
         </div>
       </article>

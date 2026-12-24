@@ -449,6 +449,45 @@
       }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Zalgo Glitch Text Generator",
+        "url": "https://tools.ucncn.cn/en/zalgo-text",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "inLanguage": "en",
+        "description": "Generate creepy corrupted Zalgo text using Unicode combining diacritical marks with intensity sliders and chat preview.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Zalgo text generator create overlapping glitch marks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It stacks Unicode combining diacritical characters (U+0300-U+036F) above, across, and below each base character according to your chosen intensity and direction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Zalgo text be copied into Discord, Reddit, and social apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Moderate levels paste cleanly into Discord, X, and Reddit, though extreme stacking may be clipped by platforms with strict line-height limits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   

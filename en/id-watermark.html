@@ -429,7 +429,10 @@
         <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
           <h2>📖 Why Watermark Sensitive IDs Locally in Your Browser?</h2>
           <p>
-            Uploading a passport, driver license, or tax document to a remote watermark website exposes high-value identity assets to third-party logging. Running directly in browser Canvas guarantees zero network transfer while allowing you to clearly state the recipient, purpose, and expiration date across the document.
+            Whenever you apply for an apartment lease, verify KYC at a brokerage, open a bank account, or complete HR onboarding, you are frequently asked to email or chat photos of your passport, national ID, or driver license. Sending unwatermarked scans creates permanent risk: if a recipient's mailbox or device is compromised later, clean ID images can be reused for fraudulent loan applications or account impersonation. Uploading those same identity documents to an unknown online watermark server introduces the exact same risk.
+          </p>
+          <p>
+            This utility processes everything locally inside HTML5 Canvas memory with zero network uploads. You can stitch front and back sides cleanly onto one vertical image, overlay diagonal purpose-and-date watermarks (such as "For Lease Verification Only - Valid Dec 2026"), toggle high-contrast inverse text outlines so automated watermark removers fail, and export a fresh PNG/JPG that automatically strips camera GPS coordinates and EXIF metadata.
           </p>
           <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
@@ -438,7 +441,7 @@
             </div>
             <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
               <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How does Contrast Outline help?</h4>
-              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Adding a thin inverse-color stroke keeps tiled text legible over both dark photos and bright backgrounds and makes automated watermark removal much harder.</p>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Adding a thin inverse-color stroke keeps tiled text legible over both dark portraits and bright backgrounds and makes automated AI watermark removal dramatically harder.</p>
             </div>
           </div>
         </article>
