@@ -26,6 +26,7 @@ Privacy Policy: https://tools.ucncn.cn/privacy
 - [身份证/证件防盗斜向水印 (ID Anti-Theft Watermark)](https://tools.ucncn.cn/id-watermark): 证件正反面拼接、斜向水印平铺与去 EXIF
 - [图片转 SVG 矢量图 (Image to SVG Vectorizer)](https://tools.ucncn.cn/svg): 黑白与彩色分层本地矢量化描摹
 - [照片转复古工程蓝图与专利图纸 (Photo to Vintage Blueprint)](https://tools.ucncn.cn/blueprint): 本地高斯降噪 + Sobel 轮廓提取，秒变 #0B3D91 深蓝蓝图、白底专利纸与羊皮纸稿，带标尺网格与 FIG.1 落款
+- [非官方应用图标编辑器 (Unofficial App Icon Studio)](https://tools.ucncn.cn/icon-studio): 纯本地上传 SVG/PNG 预览 Default/Dark/Clear/Tinted 六种外观，一键打包 Favicon、Chrome 扩展 (16/48/128) 与微信小程序 (144×144) 图标
 - [SEO & AI GEO 合规套件 (SEO & AI GEO Kit)](https://tools.ucncn.cn/seo-kit): 生成 llms.txt、JSON-LD Schema、Google SERP 像素预览与 AI 爬虫 robots.txt
 - [摄影黄金时刻与太阳方位罗盘 (Golden Hour & Sun Compass)](https://tools.ucncn.cn/golden-hour): NOAA 太阳算法测算日出日落、黄金/蓝调时刻、晚霞出片评分与 .ics 导出
 
