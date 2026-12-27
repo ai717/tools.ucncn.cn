@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>照片转复古工程蓝图 / 专利发明图纸生成器 — 纯本地0上传 | 不烧心免费工具</title>
+  <meta name="description" content="免AI模型、100%浏览器本地图像算法将任意照片转为复古深蓝工程蓝图（#0B3D91）、极简白底黑线专利图纸与复古羊皮纸手稿。支持高斯降噪防糊点、线条精细度滑块、FIG.1标注、标尺网格与自定义专利落款。">
+  <meta name="keywords" content="照片转蓝图,照片转工程线稿,复古蓝图生成器,专利图纸生成器,图片转手绘线稿,sobel边缘检测,建筑蓝图滤镜,纯前端图片工具">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/blueprint">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/blueprint">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/blueprint">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/blueprint">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="照片转复古工程蓝图 / 专利图纸生成器 — 纯本地0上传 | 不烧心免费工具">
+  <meta property="og:description" content="无需大模型、绝不上传照片。本地降噪 Sobel 算法一秒生成深蓝工程蓝图、极简专利图纸与复古羊皮纸手稿。">
+  <meta property="og:url" content="https://tools.ucncn.cn/blueprint">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "照片转复古工程蓝图与专利图纸生成器",
+        "alternateName": "Photo to Vintage Blueprint & Patent Drawing Generator",
+        "url": "https://tools.ucncn.cn/blueprint",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "支持现代 JavaScript 与 HTML5 Canvas 的浏览器",
+        "inLanguage": "zh-CN",
+        "description": "纯前端本地高斯降噪与 Sobel 边缘轮廓提取，将猫狗、球鞋、咖啡机、爱车与建筑照片秒变 #0B3D91 经典蓝图、极简白底专利纸与复古羊皮纸稿，带标尺网格、FIG.1 与专利签章栏。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么普通线稿滤镜容易糊成一团白点，这个工具却很干净？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本工具在运行经典 Sobel 梯度边缘检测前，会先在本地 Canvas 像素缓冲区执行可调节半径的二维可分离高斯降噪平滑（Gaussian Smoothing），先过滤掉毛发噪点、织物纹路与 JPEG 压缩块，再配合“线条精细度”阈值滑块与平滑过渡映射，从而提取出清晰连贯的工程轮廓线。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我的照片会被上传到云端服务器或喂给 AI 大模型吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "绝对不会。本工具不调用任何云端大模型 API，所有高斯平滑、边缘提取、坐标系与工程框绘制全部在您浏览器本地 HTML5 Canvas 内存中即时完成，完全离线可用、零上传、零水印。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些工程风格模板与导出比例？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "标配 3 套专业图纸模板：#0B3D91 经典深蓝晒图蓝图、极简白底黑线专利图纸、复古泛黄羊皮纸工程稿；并支持按原图比例、16:9 电脑壁纸、3:4 小红书海报或 1:1 头像方图无水印导出高清 PNG/JPG。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .tool-page-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 920px;
+      margin: 0;
+    }
+
+    .bp-workbench {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 980px) {
+      .bp-workbench { grid-template-columns: 1fr; }
+    }
+
+    .bp-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bp-section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bp-dropzone {
+      border: 2px dashed var(--border-regular);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg-subtle);
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .bp-dropzone:hover, .bp-dropzone.dragover {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+    .bp-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .bp-drop-main {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+    .bp-drop-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .bp-samples {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .bp-sample-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-regular);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bp-sample-btn:hover, .bp-sample-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    .bp-templates {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .bp-tpl-btn {
+      border: 2px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .bp-tpl-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 102, 65, 0.14);
+    }
+    .bp-tpl-swatch {
+      height: 26px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .bp-tpl-name {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .bp-group {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .bp-range-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      color: var(--text-regular);
+    }
+    .bp-range-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .bp-range-val {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .bp-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-regular);
+    }
+    .bp-toggle-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .bp-toggle-lbl input { accent-color: var(--primary); }
+
+    .bp-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .bp-field-full { grid-column: 1 / -1; }
+    .bp-mini-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .bp-input, .bp-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-family: inherit;
+    }
+    .bp-input:focus, .bp-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .bp-pat-row {
+      display: flex;
+      gap: 5px;
+    }
+    .bp-rand-btn {
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .bp-rand-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    .bp-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bp-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .bp-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .bp-btn.primary:hover {
+      background: var(--primary-hover, #2d5335);
+      color: #ffffff;
+    }
+
+    .bp-canvas-wrap {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+    .bp-canvas-wrap canvas {
+      max-width: 100%;
+      max-height: 74vh;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    .guide-collapse-wrapper {
+      position: relative;
+      margin-top: 32px;
+      border-radius: var(--radius-lg, 16px);
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 92%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-subtle, #f9fafb);
+      border: none;
+      border-top: 1px solid var(--border-color, #e5e7eb);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary, #386641);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+    .btn-guide-toggle:hover { background: #f0fdf4; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/blueprint" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：照片绝不上传服务器">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 工具大厅</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>📐 照片转复古工程蓝图 / 专利图纸</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            免AI大模型 · 纯本地降噪Sobel算法 · 无水印高清导出
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          把日常拍的猫狗萌宠、球鞋、桌面搭配、咖啡机、爱车或建筑，一秒变成 #0B3D91 复古工程蓝图或黑白专利发明图纸！自带高斯降噪防糊点处理、工程坐标网格、四周边框标尺、`FIG. 1` 标注与自定义发明人签章栏。
+        </p>
+      </div>
+
+      <section class="bp-workbench">
+        <div class="bp-panel">
+          <div class="bp-section-title">
+            <span>1. 载入照片（支持拖拽或 Ctrl+V 粘贴）</span>
+            <span id="bp-file-status" style="font-weight:500; color:var(--text-muted); font-size:0.74rem;">内置示例图</span>
+          </div>
+
+          <div class="bp-dropzone" id="bp-dropzone">
+            <input type="file" id="bp-file-input" accept="image/*">
+            <div class="bp-drop-main">📷 点击选择或拖入任意照片</div>
+            <div class="bp-drop-sub">支持 JPG / PNG / WebP · 全程仅在本地内存运算</div>
+          </div>
+
+          <div class="bp-samples">
+            <button type="button" class="bp-sample-btn active" data-sample="espresso">☕ 咖啡机</button>
+            <button type="button" class="bp-sample-btn" data-sample="sneaker">👟 球鞋</button>
+            <button type="button" class="bp-sample-btn" data-sample="cat">🐱 猫咪</button>
+            <button type="button" class="bp-sample-btn" data-sample="arch">🏛️ 建筑</button>
+          </div>
+
+          <div class="bp-section-title">
+            <span>2. 工程图纸模板（3 套标配美学）</span>
+          </div>
+          <div class="bp-templates">
+            <button type="button" class="bp-tpl-btn active" data-tpl="cyanotype">
+              <div class="bp-tpl-swatch" style="background:#0B3D91; color:#E0F2FE;">FIG.1</div>
+              <div class="bp-tpl-name">经典深蓝蓝图</div>
+            </button>
+            <button type="button" class="bp-tpl-btn" data-tpl="patent">
+              <div class="bp-tpl-swatch" style="background:#FCFBF7; color:#111827;">PAT.</div>
+              <div class="bp-tpl-name">极简白底专利</div>
+            </button>
+            <button type="button" class="bp-tpl-swatch-wrap bp-tpl-btn" data-tpl="parchment">
+              <div class="bp-tpl-swatch" style="background:#EBDCB9; color:#2C1E12;">DRAFT</div>
+              <div class="bp-tpl-name">复古羊皮纸稿</div>
+            </button>
+          </div>
+
+          <div class="bp-group">
+            <div class="bp-section-title">
+              <span>3. 线条提取与抗噪精细度</span>
+              <button type="button" id="bp-reset-alg" style="border:none; background:none; color:var(--primary); font-size:0.74rem; font-weight:600; cursor:pointer; padding:0;">恢复默认参数</button>
+            </div>
+
+            <div class="bp-range-row">
+              <span>线条精细度</span>
+              <input type="range" id="rng-detail" min="15" max="100" value="58">
+              <span class="bp-range-val" id="val-detail">58%</span>
+            </div>
+            <div class="bp-range-row">
+              <span>前置降噪平滑</span>
+              <input type="range" id="rng-smooth" min="0" max="3" step="0.5" value="1.5">
+              <span class="bp-range-val" id="val-smooth">1.5px</span>
+            </div>
+            <div class="bp-range-row">
+              <span>线条粗细权重</span>
+              <input type="range" id="rng-weight" min="1.0" max="2.4" step="0.2" value="1.2">
+              <span class="bp-range-val" id="val-weight">1.2x</span>
+            </div>
+            <div class="bp-range-row">
+              <span>立体底纹层次</span>
+              <input type="range" id="rng-relief" min="0" max="35" value="12">
+              <span class="bp-range-val" id="val-relief">12%</span>
+            </div>
+
+            <div class="bp-toggles">
+              <label class="bp-toggle-lbl"><input type="checkbox" id="opt-grid" checked> 工程坐标网格</label>
+              <label class="bp-toggle-lbl"><input type="checkbox" id="opt-ruler" checked> 四周标尺刻度</label>
+              <label class="bp-toggle-lbl"><input type="checkbox" id="opt-fig" checked> FIG.1 标注</label>
+              <label class="bp-toggle-lbl"><input type="checkbox" id="opt-stamp" checked> 右下角签章栏</label>
+            </div>
+          </div>
+
+          <div class="bp-group">
+            <div class="bp-section-title">
+              <span>4. 专利落款与画幅比例</span>
+            </div>
+            <div class="bp-form-grid">
+              <div class="bp-field-full">
+                <label class="bp-mini-label" for="inp-title">专利 / 图纸名称</label>
+                <input type="text" id="inp-title" class="bp-input" value="DUAL-BOILER ESPRESSO SYSTEM" maxlength="44">
+              </div>
+              <div>
+                <label class="bp-mini-label" for="inp-inventor">发明人 / 作者</label>
+                <input type="text" id="inp-inventor" class="bp-input" value="NOHEARTBURN LAB" maxlength="26">
+              </div>
+              <div>
+                <label class="bp-mini-label" for="inp-fig">图号角标</label>
+                <input type="text" id="inp-fig" class="bp-input" value="FIG. 1" maxlength="16">
+              </div>
+              <div>
+                <label class="bp-mini-label" for="inp-patno">发明 / 专利编号</label>
+                <div class="bp-pat-row">
+                  <input type="text" id="inp-patno" class="bp-input" value="PAT. CN-2026-8841" maxlength="24">
+                  <button type="button" class="bp-rand-btn" id="btn-rand-pat" title="随机生成专利号">🎲</button>
+                </div>
+              </div>
+              <div>
+                <label class="bp-mini-label" for="inp-date">签章日期</label>
+                <input type="text" id="inp-date" class="bp-input" value="" maxlength="16">
+              </div>
+              <div class="bp-field-full">
+                <label class="bp-mini-label" for="sel-aspect">导出画幅比例</label>
+                <select id="sel-aspect" class="bp-select">
+                  <option value="auto">跟随原图比例（工程框自动留边）</option>
+                  <option value="4:3">4:3 经典横版工程制图</option>
+                  <option value="3:4">3:4 竖版海报 / 小红书尺寸</option>
+                  <option value="16:9">16:9 宽屏桌面壁纸</option>
+                  <option value="1:1">1:1 正方形社交配图</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bp-panel bp-stage">
+          <div class="bp-stage-bar">
+            <div>
+              <strong style="font-size:0.96rem;">实时工程蓝图预览</strong>
+              <span id="bp-dim" style="font-size:0.8rem; color:var(--text-muted); margin-left:8px;"></span>
+            </div>
+            <div class="bp-actions">
+              <button type="button" class="bp-btn primary" onclick="exportBlueprint('image/png')">⬇ 下载高清 PNG</button>
+              <button type="button" class="bp-btn" onclick="exportBlueprint('image/jpeg')">⬇ 导出 JPG</button>
+              <button type="button" class="bp-btn" onclick="copyBlueprint()">📋 复制图纸</button>
+            </div>
+          </div>
+
+          <div class="bp-canvas-wrap">
+            <canvas id="bp-canvas"></canvas>
+          </div>
+
+          <div style="font-size:0.78rem; color:var(--text-muted);">
+            💡 调图秘诀：毛发较多的猫狗或杂乱桌面照片，建议把<strong>「前置降噪平滑」调至 1.5px ~ 2.5px</strong>，再微调<strong>「线条精细度」</strong>至边缘干净不碎；建筑、球鞋、数码设备则适合保留较高精细度展现内部机械结构。
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 照片转复古蓝图与专利图纸算法说明：为什么不用大模型也能画出干净线稿？</h2>
+          <p>
+            传统的摄影晒图蓝图（Cyanotype Blueprint）诞生于 19 世纪工程制图时代，以标志性的 <strong>#0B3D91 普鲁士深蓝底色</strong> 搭配纯净细腻的白线线条、比例标尺和机械投影符号著称；而专利发明图纸（Patent Drawing）则采用白底高反差炭黑墨线与 <code>FIG. 1</code>、<code>FIG. 2</code> 图号标注来清晰传达产品结构。过去想把日常随手拍的爱车、机械键盘、咖啡机、潮流球鞋或自家宠物变成一张有仪式感的工程蓝图纸，往往要打开 Photoshop 反复做高反差保留与滤镜叠加，或者等待在线 AI 图生图排队甚至被迫上传原图隐私。
+          </p>
+          <p>
+            本工具完全摒弃黑盒 AI 生图与云端上传，直接在您当前浏览器的 HTML5 Canvas 中运行三段式经典数字图像处理管线：① <strong>亮度感知灰度转换</strong>（按人眼 Rec.709 权重合并 RGB 通道）；② <strong>可分离二维高斯降噪平滑（Gaussian Smoothing）</strong>，在计算边缘梯度前先把猫狗细碎毛发、织物纹理与暗部噪点温和抹匀，彻底解决普通 Sobel 算法一做边缘检测就“满屏白点糊成一团”的顽疾；③ <strong>双方向 Sobel 梯度卷积 + 可调线条精细度与软阈值映射</strong>，配合可选的微弱明暗体积浮雕、自动生成的多级毫米标尺边框与可编辑工程标题栏，导出最高 2400px 级无水印超清 PNG / JPG，非常适合做成桌面壁纸、DIY 装裱海报、小红书晒图卡片与产品概念展示图。
+          </p>
+
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 拍猫狗、织物背景很杂乱时，怎么调出最干净的图纸？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">建议将「前置降噪平滑」拉到 2.0px 或 2.5px，先把背景毛躁纹路滤掉，然后慢慢向左/右拖动「线条精细度」滑块（通常 45%~65% 最佳），直到主轮廓完整连贯而背景噪点完全消失。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 3 套图纸模板分别适合什么使用场景？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">「经典深蓝蓝图 (#0B3D91)」极富工业建筑与极客气质，适合桌搭、汽车、相机、壁纸；「极简白底黑线专利纸」适合模拟 USPTO/国知局专利说明书插图或极简装裱画；「复古泛黄羊皮纸稿」带有达芬奇手稿般的怀旧质感，特别适合咖啡器具、旧物件与复古建筑。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 导出的蓝图会带平台水印或被压缩画质吗？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">完全无水印、零付费门槛。导出时程序会基于高分辨率离屏画布重新渲染，保证标尺刻度、坐标文字与斜向线条在印刷与 4K 显示器上依然锐利。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开算法科普、调图技巧与常见问答</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 收起算法科普与常见问答' : '📖 展开算法科普、调图技巧与常见问答';
+        });
+      }
+
+      var THEMES = {
+        cyanotype: {
+          bgTop: '#0A357F',
+          bgMid: '#0B3D91',
+          bgBot: '#072761',
+          lineRGB: [240, 248, 255],
+          lineHex: '#F0F8FF',
+          gridMinor: 'rgba(147, 197, 253, 0.11)',
+          gridMajor: 'rgba(186, 230, 253, 0.25)',
+          borderHex: 'rgba(224, 242, 254, 0.86)',
+          mutedHex: 'rgba(191, 219, 254, 0.80)',
+          stampBg: 'rgba(7, 34, 84, 0.72)',
+          grainAlpha: 0.045,
+          grainLight: true
+        },
+        patent: {
+          bgTop: '#FFFFFF',
+          bgMid: '#FCFBF7',
+          bgBot: '#F5F4EE',
+          lineRGB: [17, 24, 39],
+          lineHex: '#111827',
+          gridMinor: 'rgba(15, 23, 42, 0.045)',
+          gridMajor: 'rgba(15, 23, 42, 0.10)',
+          borderHex: 'rgba(17, 24, 39, 0.88)',
+          mutedHex: 'rgba(55, 65, 81, 0.78)',
+          stampBg: 'rgba(255, 255, 255, 0.86)',
+          grainAlpha: 0.018,
+          grainLight: false
+        },
+        parchment: {
+          bgTop: '#F3E7CB',
+          bgMid: '#EBDCB9',
+          bgBot: '#DEC99D',
+          lineRGB: [44, 30, 18],
+          lineHex: '#2C1E12',
+          gridMinor: 'rgba(92, 61, 30, 0.085)',
+          gridMajor: 'rgba(92, 61, 30, 0.20)',
+          borderHex: 'rgba(58, 39, 22, 0.86)',
+          mutedHex: 'rgba(84, 57, 32, 0.80)',
+          stampBg: 'rgba(241, 227, 195, 0.80)',
+          grainAlpha: 0.05,
+          grainLight: false
+        }
+      };
+
+      var SAMPLE_META = {
+        espresso: { title: 'DUAL-BOILER ESPRESSO SYSTEM', pat: 'PAT. CN-2026-8841' },
+        sneaker: { title: 'AIR-CUSHION RUNNING FOOTWEAR', pat: 'PAT. US-2026-4109' },
+        cat: { title: 'FELINE ACOUSTIC RADAR UNIT', pat: 'PAT. MEOW-2026-07' },
+        arch: { title: 'CLASSICAL COLONNADE FACADE', pat: 'DWG. ARC-1924-B' }
+      };
+
+      var state = {
+        tpl: 'cyanotype',
+        sample: 'espresso',
+        userImg: null,
+        isSample: true
+      };
+
+      var canvas = document.getElementById('bp-canvas');
+      var ctx = canvas.getContext('2d');
+      var rngDetail = document.getElementById('rng-detail');
+      var rngSmooth = document.getElementById('rng-smooth');
+      var rngWeight = document.getElementById('rng-weight');
+      var rngRelief = document.getElementById('rng-relief');
+      var optGrid = document.getElementById('opt-grid');
+      var optRuler = document.getElementById('opt-ruler');
+      var optFig = document.getElementById('opt-fig');
+      var optStamp = document.getElementById('opt-stamp');
+      var inpTitle = document.getElementById('inp-title');
+      var inpInventor = document.getElementById('inp-inventor');
+      var inpFig = document.getElementById('inp-fig');
+      var inpPatno = document.getElementById('inp-patno');
+      var inpDate = document.getElementById('inp-date');
+      var selAspect = document.getElementById('sel-aspect');
+
+      inpDate.value = new Date().toISOString().slice(0, 10);
+
+      function buildSampleCanvas(kind) {
+        var c = document.createElement('canvas');
+        c.width = 1000;
+        c.height = 750;
+        var g = c.getContext('2d');
+        var bg = g.createLinearGradient(0, 0, 0, 750);
+        bg.addColorStop(0, '#eef2f6');
+        bg.addColorStop(1, '#d8e0ea');
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 1000, 750);
+
+        g.fillStyle = '#c4cdd9';
+        g.fillRect(0, 620, 1000, 130);
+        g.strokeStyle = '#64748b';
+        g.lineWidth = 3;
+
+        if (kind === 'espresso') {
+          g.fillStyle = '#475569';
+          g.fillRect(270, 130, 460, 490);
+          g.fillStyle = '#cbd5e1';
+          g.fillRect(295, 155, 410, 110);
+          g.fillStyle = '#1e293b';
+          g.fillRect(310, 290, 380, 250);
+          g.fillStyle = '#e2e8f0';
+          g.beginPath(); g.arc(500, 210, 42, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.beginPath(); g.moveTo(500, 210); g.lineTo(525, 190); g.stroke();
+          g.fillStyle = '#94a3b8';
+          g.fillRect(435, 295, 130, 56);
+          g.fillRect(465, 351, 70, 26);
+          g.fillStyle = '#334155';
+          g.fillRect(535, 356, 175, 18);
+          g.fillStyle = '#f8fafc';
+          g.beginPath();
+          g.moveTo(445, 470); g.lineTo(555, 470); g.lineTo(540, 535); g.lineTo(460, 535); g.closePath();
+          g.fill(); g.stroke();
+          g.strokeStyle = '#475569';
+          g.lineWidth = 10;
+          g.beginPath(); g.arc(562, 502, 22, -Math.PI * 0.45, Math.PI * 0.45); g.stroke();
+          g.fillStyle = '#94a3b8';
+          g.fillRect(270, 540, 460, 42);
+          for (var i = 0; i < 12; i++) {
+            g.fillStyle = '#1e293b';
+            g.fillRect(310 + i * 32, 552, 18, 18);
+          }
+          g.strokeStyle = '#334155';
+          g.lineWidth = 8;
+          g.beginPath(); g.moveTo(350, 285); g.lineTo(315, 430); g.lineTo(328, 455); g.stroke();
+        } else if (kind === 'sneaker') {
+          g.fillStyle = '#334155';
+          g.beginPath();
+          g.moveTo(180, 470);
+          g.quadraticCurveTo(210, 310, 360, 290);
+          g.lineTo(460, 220);
+          g.quadraticCurveTo(510, 290, 620, 330);
+          g.quadraticCurveTo(790, 360, 825, 465);
+          g.lineTo(825, 520);
+          g.lineTo(180, 520);
+          g.closePath();
+          g.fill();
+          g.fillStyle = '#f8fafc';
+          g.fillRect(175, 472, 658, 62);
+          g.strokeRect(175, 472, 658, 62);
+          g.fillStyle = '#cbd5e1';
+          g.fillRect(620, 484, 100, 28);
+          g.fillStyle = '#94a3b8';
+          g.beginPath(); g.moveTo(220, 472); g.quadraticCurveTo(280, 355, 440, 345); g.lineTo(480, 472); g.closePath(); g.fill();
+          g.fillStyle = '#e2e8f0';
+          g.beginPath();
+          g.moveTo(370, 415); g.quadraticCurveTo(470, 445, 650, 365); g.quadraticCurveTo(495, 475, 345, 435); g.closePath();
+          g.fill();
+          g.strokeStyle = '#f8fafc'; g.lineWidth = 6;
+          for (var l = 0; l < 5; l++) {
+            g.beginPath();
+            g.moveTo(490 + l * 26, 260 + l * 18);
+            g.lineTo(540 + l * 26, 275 + l * 18);
+            g.stroke();
+          }
+        } else if (kind === 'cat') {
+          g.fillStyle = '#64748b';
+          g.beginPath(); g.moveTo(340, 280); g.lineTo(310, 125); g.lineTo(445, 220); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(660, 280); g.lineTo(690, 125); g.lineTo(555, 220); g.closePath(); g.fill();
+          g.fillStyle = '#cbd5e1';
+          g.beginPath(); g.moveTo(355, 255); g.lineTo(332, 162); g.lineTo(420, 225); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(645, 255); g.lineTo(668, 162); g.lineTo(580, 225); g.closePath(); g.fill();
+          g.fillStyle = '#475569';
+          g.beginPath(); g.ellipse(500, 375, 195, 165, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#334155';
+          g.beginPath(); g.ellipse(500, 620, 210, 145, 0, Math.PI, Math.PI * 2); g.fill();
+          g.fillStyle = '#f8fafc';
+          g.beginPath(); g.ellipse(425, 350, 38, 28, -0.1, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(575, 350, 38, 28, 0.1, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#0f172a';
+          g.beginPath(); g.ellipse(425, 350, 14, 24, 0, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(575, 350, 14, 24, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#f1f5f9';
+          g.beginPath(); g.moveTo(482, 405); g.lineTo(518, 405); g.lineTo(500, 428); g.closePath(); g.fill();
+          g.strokeStyle = '#e2e8f0'; g.lineWidth = 4;
+          for (var w = -1; w <= 1; w++) {
+            g.beginPath(); g.moveTo(400, 425 + w * 16); g.lineTo(250, 405 + w * 28); g.stroke();
+            g.beginPath(); g.moveTo(600, 425 + w * 16); g.lineTo(750, 405 + w * 28); g.stroke();
+          }
+          g.fillStyle = '#94a3b8';
+          g.beginPath(); g.arc(500, 545, 24, 0, Math.PI * 2); g.fill();
+        } else {
+          g.fillStyle = '#64748b';
+          g.beginPath(); g.moveTo(160, 260); g.lineTo(500, 120); g.lineTo(840, 260); g.closePath(); g.fill();
+          g.fillStyle = '#cbd5e1';
+          g.beginPath(); g.moveTo(220, 246); g.lineTo(500, 146); g.lineTo(780, 246); g.closePath(); g.fill();
+          g.fillStyle = '#475569';
+          g.fillRect(180, 260, 640, 38);
+          for (var col = 0; col < 6; col++) {
+            var cx = 215 + col * 108;
+            g.fillStyle = '#e2e8f0';
+            g.fillRect(cx, 298, 46, 262);
+            g.fillStyle = '#94a3b8';
+            g.fillRect(cx - 8, 298, 62, 16);
+            g.fillRect(cx - 8, 546, 62, 14);
+          }
+          g.fillStyle = '#334155';
+          g.fillRect(140, 560, 720, 22);
+          g.fillRect(120, 582, 760, 22);
+          g.fillRect(100, 604, 800, 22);
+        }
+        return c;
+      }
+
+      function boxBlurH(src, dst, w, h, r) {
+        var iarr = 1 / (r + r + 1);
+        for (var i = 0; i < h; i++) {
+          var rowStart = i * w, rowEnd = rowStart + w - 1;
+          var ti = rowStart, li = rowStart, ri = rowStart + r;
+          var fv = src[rowStart], lv = src[rowEnd], val = (r + 1) * fv;
+          for (var j = 0; j < r; j++) val += src[Math.min(rowStart + j, rowEnd)];
+          for (var j2 = 0; j2 <= r; j2++) {
+            val += src[Math.min(ri++, rowEnd)] - fv;
+            dst[ti++] = val * iarr;
+          }
+          for (var j3 = r + 1; j3 < w - r; j3++) {
+            val += src[ri++] - src[li++];
+            dst[ti++] = val * iarr;
+          }
+          for (var j4 = w - r; j4 < w; j4++) {
+            val += lv - src[Math.min(li++, rowEnd)];
+            dst[ti++] = val * iarr;
+          }
+        }
+      }
+
+      function boxBlurT(src, dst, w, h, r) {
+        var iarr = 1 / (r + r + 1);
+        for (var i = 0; i < w; i++) {
+          var colStart = i, colEnd = (h - 1) * w + i;
+          var ti = colStart, li = colStart, ri = colStart + r * w;
+          var fv = src[colStart], lv = src[colEnd], val = (r + 1) * fv;
+          for (var j = 0; j < r; j++) val += src[Math.min(colStart + j * w, colEnd)];
+          for (var j2 = 0; j2 <= r; j2++) {
+            val += src[Math.min(ri, colEnd)] - fv;
+            dst[ti] = val * iarr;
+            ri += w; ti += w;
+          }
+          for (var j3 = r + 1; j3 < h - r; j3++) {
+            val += src[ri] - src[li];
+            dst[ti] = val * iarr;
+            li += w; ri += w; ti += w;
+          }
+          for (var j4 = h - r; j4 < h; j4++) {
+            val += lv - src[Math.min(li, colEnd)];
+            dst[ti] = val * iarr;
+            li += w; ti += w;
+          }
+        }
+      }
+
+      function smoothGray(gray, w, h, sigma) {
+        if (sigma <= 0.1) return gray;
+        var r = Math.max(1, Math.round(sigma));
+        var a = new Float32Array(gray);
+        var b = new Float32Array(w * h);
+        for (var pass = 0; pass < 2; pass++) {
+          boxBlurH(a, b, w, h, r);
+          boxBlurT(b, a, w, h, r);
+        }
+        return a;
+      }
+
+      function dilateEdges(edges, w, h, radius) {
+        if (radius <= 1.05) return edges;
+        var out = new Float32Array(edges);
+        var r = radius >= 1.9 ? 2 : 1;
+        var mix = radius >= 1.9 ? 0.65 : (radius - 1.0);
+        for (var y = r; y < h - r; y++) {
+          var row = y * w;
+          for (var x = r; x < w - r; x++) {
+            var idx = row + x;
+            var m = edges[idx];
+            var nb = Math.max(
+              edges[idx - 1], edges[idx + 1],
+              edges[idx - w], edges[idx + w]
+            );
+            if (r === 2) {
+              nb = Math.max(nb, edges[idx - w - 1], edges[idx + w + 1], edges[idx - w + 1], edges[idx + w - 1]);
+            }
+            out[idx] = Math.min(1, Math.max(m, nb * mix));
+          }
+        }
+        return out;
+      }
+
+      function processSubjectToLayer(srcCanvasOrImg, targetW, targetH, theme) {
+        var off = document.createElement('canvas');
+        off.width = targetW;
+        off.height = targetH;
+        var octx = off.getContext('2d');
+        octx.drawImage(srcCanvasOrImg, 0, 0, targetW, targetH);
+
+        var imgData = octx.getImageData(0, 0, targetW, targetH);
+        var px = imgData.data;
+        var n = targetW * targetH;
+        var gray = new Float32Array(n);
+        for (var i = 0, p = 0; i < n; i++, p += 4) {
+          gray[i] = 0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2];
+        }
+
+        var sigma = parseFloat(rngSmooth.value) || 0;
+        var blurred = smoothGray(gray, targetW, targetH, sigma);
+
+        var mag = new Float32Array(n);
+        var maxMag = 1;
+        for (var y = 1; y < targetH - 1; y++) {
+          var r0 = (y - 1) * targetW;
+          var r1 = y * targetW;
+          var r2 = (y + 1) * targetW;
+          for (var x = 1; x < targetW - 1; x++) {
+            var gx =
+              -blurred[r0 + x - 1] + blurred[r0 + x + 1]
+              - 2 * blurred[r1 + x - 1] + 2 * blurred[r1 + x + 1]
+              - blurred[r2 + x - 1] + blurred[r2 + x + 1];
+            var gy =
+              -blurred[r0 + x - 1] - 2 * blurred[r0 + x] - blurred[r0 + x + 1]
+              + blurred[r2 + x - 1] + 2 * blurred[r2 + x] + blurred[r2 + x + 1];
+            var m = Math.sqrt(gx * gx + gy * gy);
+            mag[r1 + x] = m;
+            if (m > maxMag) maxMag = m;
+          }
+        }
+
+        var detail = (parseInt(rngDetail.value, 10) || 58) / 100;
+        var normRef = Math.max(95, maxMag * 0.56);
+        var lowThresh = (1 - detail) * 0.34 + 0.025;
+        var span = 0.20 + (1 - detail) * 0.14;
+
+        var edges = new Float32Array(n);
+        for (var k = 0; k < n; k++) {
+          var v = mag[k] / normRef;
+          if (v <= lowThresh) {
+            edges[k] = 0;
+          } else {
+            var t = Math.min(1, (v - lowThresh) / span);
+            edges[k] = t * t * (3 - 2 * t);
+          }
+        }
+
+        var weight = parseFloat(rngWeight.value) || 1.2;
+        edges = dilateEdges(edges, targetW, targetH, weight);
+
+        var reliefRatio = (parseInt(rngRelief.value, 10) || 0) / 100;
+        var lr = theme.lineRGB[0], lg = theme.lineRGB[1], lb = theme.lineRGB[2];
+
+        for (var q = 0, pp = 0; q < n; q++, pp += 4) {
+          var lumNorm = gray[q] / 255;
+          var shadeAlpha = reliefRatio > 0 ? (1 - lumNorm) * reliefRatio * 0.42 : 0;
+          var alpha = Math.min(1, Math.max(edges[q], shadeAlpha));
+          px[pp] = lr;
+          px[pp + 1] = lg;
+          px[pp + 2] = lb;
+          px[pp + 3] = Math.round(alpha * 255);
+        }
+
+        octx.putImageData(imgData, 0, 0);
+        return off;
+      }
+
+      function computeSheetSize(imgW, imgH, aspectKey, maxLongSide) {
+        var ratio = imgW / Math.max(1, imgH);
+        if (aspectKey === '4:3') ratio = 4 / 3;
+        else if (aspectKey === '3:4') ratio = 3 / 4;
+        else if (aspectKey === '16:9') ratio = 16 / 9;
+        else if (aspectKey === '1:1') ratio = 1;
+
+        var w, h;
+        if (ratio >= 1) {
+          w = maxLongSide;
+          h = Math.round(maxLongSide / ratio);
+        } else {
+          h = maxLongSide;
+          w = Math.round(maxLongSide * ratio);
+        }
+        return { w: w, h: h };
+      }
+
+      function renderToTargetCanvas(targetCanvas, maxLongSide) {
+        var src = state.userImg || buildSampleCanvas(state.sample);
+        var srcW = src.naturalWidth || src.width;
+        var srcH = src.naturalHeight || src.height;
+        var theme = THEMES[state.tpl] || THEMES.cyanotype;
+
+        var sheet = computeSheetSize(srcW, srcH, selAspect.value, maxLongSide);
+        var W = sheet.w, H = sheet.h;
+        targetCanvas.width = W;
+        targetCanvas.height = H;
+        var g = targetCanvas.getContext('2d');
+
+        // 1. Background gradient
+        var grad = g.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, theme.bgTop);
+        grad.addColorStop(0.55, theme.bgMid);
+        grad.addColorStop(1, theme.bgBot);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, W, H);
+
+        // Subtle vintage vignette on parchment / cyanotype
+        var rad = g.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+        rad.addColorStop(0, 'rgba(0,0,0,0)');
+        rad.addColorStop(1, state.tpl === 'patent' ? 'rgba(0,0,0,0.03)' : 'rgba(0,0,0,0.22)');
+        g.fillStyle = rad;
+        g.fillRect(0, 0, W, H);
+
+        // Deterministic fine paper grain
+        if (theme.grainAlpha > 0) {
+          g.save();
+          var grainSize = 2;
+          g.fillStyle = theme.grainLight ? 'rgba(255,255,255,' + theme.grainAlpha + ')' : 'rgba(30,20,10,' + theme.grainAlpha + ')';
+          for (var i = 0; i < 650; i++) {
+            var gx = ((i * 7919) % 997) / 997 * W;
+            var gy = ((i * 6271) % 991) / 991 * H;
+            g.fillRect(gx, gy, grainSize, grainSize);
+          }
+          g.restore();
+        }
+
+        var unit = Math.min(W, H);
+        var pad = Math.round(unit * 0.055);
+        var innerX = pad, innerY = pad, innerW = W - pad * 2, innerH = H - pad * 2;
+
+        // 2. Coordinate grid inside inner frame
+        if (optGrid.checked) {
+          g.save();
+          g.beginPath();
+          g.rect(innerX, innerY, innerW, innerH);
+          g.clip();
+
+          var minorStep = Math.max(18, Math.round(unit * 0.032));
+          var majorStep = minorStep * 4;
+
+          g.strokeStyle = theme.gridMinor;
+          g.lineWidth = 1;
+          g.beginPath();
+          for (var x = innerX; x <= innerX + innerW; x += minorStep) {
+            g.moveTo(x + 0.5, innerY);
+            g.lineTo(x + 0.5, innerY + innerH);
+          }
+          for (var y = innerY; y <= innerY + innerH; y += minorStep) {
+            g.moveTo(innerX, y + 0.5);
+            g.lineTo(innerX + innerW, y + 0.5);
+          }
+          g.stroke();
+
+          g.strokeStyle = theme.gridMajor;
+          g.lineWidth = 1.25;
+          g.beginPath();
+          for (var x2 = innerX; x2 <= innerX + innerW; x2 += majorStep) {
+            g.moveTo(x2 + 0.5, innerY);
+            g.lineTo(x2 + 0.5, innerY + innerH);
+          }
+          for (var y2 = innerY; y2 <= innerY + innerH; y2 += majorStep) {
+            g.moveTo(innerX, y2 + 0.5);
+            g.lineTo(innerX + innerW, y2 + 0.5);
+          }
+          g.stroke();
+          g.restore();
+        }
+
+        // 3. Fit and render Sobel edge drawing inside inner working area
+        var stampReserve = optStamp.checked ? Math.round(unit * 0.08) : 0;
+        var drawPad = Math.round(unit * 0.045);
+        var availW = Math.max(80, innerW - drawPad * 2);
+        var availH = Math.max(80, innerH - drawPad * 2 - stampReserve * 0.5);
+        var fitScale = Math.min(availW / srcW, availH / srcH);
+        var targetSubW = Math.max(32, Math.round(srcW * fitScale));
+        var targetSubH = Math.max(32, Math.round(srcH * fitScale));
+        var subX = Math.round(innerX + (innerW - targetSubW) / 2);
+        var subY = Math.round(innerY + (innerH - stampReserve * 0.4 - targetSubH) / 2);
+
+        var layer = processSubjectToLayer(src, targetSubW, targetSubH, theme);
+        g.drawImage(layer, subX, subY);
+
+        // Subtle engineering crosshair registration marks near subject corners
+        g.save();
+        g.strokeStyle = theme.mutedHex;
+        g.lineWidth = Math.max(1, unit * 0.0014);
+        var ch = Math.round(unit * 0.016);
+        [[subX, subY], [subX + targetSubW, subY], [subX, subY + targetSubH], [subX + targetSubW, subY + targetSubH]].forEach(function (pt) {
+          g.beginPath();
+          g.moveTo(pt[0] - ch, pt[1]); g.lineTo(pt[0] + ch, pt[1]);
+          g.moveTo(pt[0], pt[1] - ch); g.lineTo(pt[0], pt[1] + ch);
+          g.stroke();
+        });
+        g.restore();
+
+        // 4. Outer drafting frame & perimeter ruler ticks
+        g.save();
+        g.strokeStyle = theme.borderHex;
+        g.lineWidth = Math.max(1.5, unit * 0.0024);
+        g.strokeRect(innerX, innerY, innerW, innerH);
+        g.lineWidth = Math.max(1, unit * 0.0012);
+        var outerGap = Math.max(6, Math.round(pad * 0.28));
+        g.strokeRect(innerX - outerGap, innerY - outerGap, innerW + outerGap * 2, innerH + outerGap * 2);
+
+        if (optRuler.checked) {
+          var tickDivs = 40;
+          var shortTick = Math.max(5, Math.round(pad * 0.16));
+          var longTick = Math.max(9, Math.round(pad * 0.28));
+          g.strokeStyle = theme.mutedHex;
+          g.fillStyle = theme.mutedHex;
+          var tickFont = Math.max(9, Math.round(unit * 0.013));
+          g.font = '600 ' + tickFont + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+
+          g.beginPath();
+          for (var tx = 0; tx <= tickDivs; tx++) {
+            var px = innerX + (innerW * tx) / tickDivs;
+            var lenX = (tx % 5 === 0) ? longTick : shortTick;
+            g.moveTo(px, innerY); g.lineTo(px, innerY - lenX);
+            g.moveTo(px, innerY + innerH); g.lineTo(px, innerY + innerH + lenX);
+            if (tx > 0 && tx < tickDivs && tx % 10 === 0) {
+              var lblTop = String.fromCharCode(64 + tx / 10);
+              g.fillText(lblTop, px, innerY - outerGap - tickFont * 0.65);
+            }
+          }
+          var tickDivsY = 30;
+          for (var ty = 0; ty <= tickDivsY; ty++) {
+            var py = innerY + (innerH * ty) / tickDivsY;
+            var lenY = (ty % 5 === 0) ? longTick : shortTick;
+            g.moveTo(innerX, py); g.lineTo(innerX - lenY, py);
+            g.moveTo(innerX + innerW, py); g.lineTo(innerX + innerW + lenY, py);
+            if (ty > 0 && ty < tickDivsY && ty % 10 === 0) {
+              g.fillText('0' + (ty / 10), innerX - outerGap - tickFont * 0.85, py);
+            }
+          }
+          g.stroke();
+        }
+        g.restore();
+
+        // 5. FIG. 1 callout badge
+        if (optFig.checked && (inpFig.value || '').trim()) {
+          g.save();
+          var figTxt = inpFig.value.trim();
+          var figSize = Math.max(15, Math.round(unit * 0.028));
+          g.font = '800 ' + figSize + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+          var fx = innerX + Math.round(unit * 0.024);
+          var fy = innerY + Math.round(unit * 0.028) + figSize * 0.6;
+          g.fillStyle = theme.lineHex;
+          g.textAlign = 'left';
+          g.textBaseline = 'middle';
+          g.fillText(figTxt, fx, fy);
+          var mw = g.measureText(figTxt).width;
+          g.strokeStyle = theme.mutedHex;
+          g.lineWidth = Math.max(1.2, unit * 0.0018);
+          g.beginPath();
+          g.moveTo(fx, fy + figSize * 0.52);
+          g.lineTo(fx + mw + 6, fy + figSize * 0.52);
+          g.stroke();
+          g.restore();
+        }
+
+        // 6. Engineering Title / Patent Stamp Block
+        if (optStamp.checked) {
+          g.save();
+          var boxW = Math.min(Math.round(innerW * 0.48), Math.max(230, Math.round(unit * 0.46)));
+          var boxH = Math.max(58, Math.round(unit * 0.105));
+          var bx = innerX + innerW - boxW;
+          var by = innerY + innerH - boxH;
+
+          g.fillStyle = theme.stampBg;
+          g.fillRect(bx, by, boxW, boxH);
+          g.strokeStyle = theme.borderHex;
+          g.lineWidth = Math.max(1.4, unit * 0.002);
+          g.strokeRect(bx, by, boxW, boxH);
+
+          var row1H = Math.round(boxH * 0.48);
+          g.lineWidth = Math.max(1, unit * 0.0012);
+          g.beginPath();
+          g.moveTo(bx, by + row1H); g.lineTo(bx + boxW, by + row1H);
+          g.moveTo(bx + boxW * 0.54, by + row1H); g.lineTo(bx + boxW * 0.54, by + boxH);
+          g.stroke();
+
+          var titleText = (inpTitle.value || 'UNTITLED PROTOTYPE').trim().toUpperCase();
+          var invText = (inpInventor.value || 'NOHEARTBURN LAB').trim().toUpperCase();
+          var patText = (inpPatno.value || 'PAT. 2026-0001').trim().toUpperCase();
+          var dateText = (inpDate.value || new Date().toISOString().slice(0, 10)).trim();
+
+          var fTitle = Math.max(10, Math.round(boxH * 0.18));
+          var fSub = Math.max(8, Math.round(boxH * 0.135));
+          var fMeta = Math.max(8, Math.round(boxH * 0.125));
+
+          g.fillStyle = theme.lineHex;
+          g.textAlign = 'left';
+          g.textBaseline = 'middle';
+          g.font = '700 ' + fTitle + 'px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", sans-serif';
+          g.fillText(titleText.slice(0, 32), bx + 10, by + row1H * 0.52);
+
+          g.fillStyle = theme.mutedHex;
+          g.font = '600 ' + fSub + 'px ui-monospace, SFMono-Regular, Menlo, "PingFang SC", sans-serif';
+          g.fillText('INV: ' + invText.slice(0, 20), bx + 10, by + row1H + (boxH - row1H) * 0.34);
+          g.fillText('SCALE 1:1  ·  ' + dateText, bx + 10, by + row1H + (boxH - row1H) * 0.72);
+
+          g.fillStyle = theme.lineHex;
+          g.font = '700 ' + fMeta + 'px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+          g.fillText(patText.slice(0, 20), bx + boxW * 0.54 + 8, by + row1H + (boxH - row1H) * 0.36);
+          g.fillStyle = theme.mutedHex;
+          g.font = '600 ' + fMeta + 'px ui-monospace, SFMono-Regular, Menlo, sans-serif';
+          g.fillText('UNIT: MM  [PROJ-A]', bx + boxW * 0.54 + 8, by + row1H + (boxH - row1H) * 0.72);
+          g.restore();
+        }
+      }
+
+      var rafPending = false;
+      function scheduleRender() {
+        document.getElementById('val-detail').textContent = rngDetail.value + '%';
+        document.getElementById('val-smooth').textContent = rngSmooth.value + 'px';
+        document.getElementById('val-weight').textContent = rngWeight.value + 'x';
+        document.getElementById('val-relief').textContent = rngRelief.value + '%';
+
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(function () {
+          rafPending = false;
+          renderToTargetCanvas(canvas, 1120);
+          var src = state.userImg || buildSampleCanvas(state.sample);
+          var sw = src.naturalWidth || src.width;
+          var sh = src.naturalHeight || src.height;
+          var fullDim = computeSheetSize(sw, sh, selAspect.value, Math.min(2400, Math.max(1600, Math.max(sw, sh))));
+          document.getElementById('bp-dim').textContent = '高清导出规格: ' + fullDim.w + ' × ' + fullDim.h + ' px';
+        });
+      }
+
+      function loadPhotoFile(file) {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          CleanTools.showToast('请选择有效的图片文件');
+          return;
+        }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          state.userImg = img;
+          state.isSample = false;
+          document.querySelectorAll('.bp-sample-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.getElementById('bp-file-status').textContent = file.name.slice(0, 22);
+          var base = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').toUpperCase();
+          if (base && base.length <= 36) inpTitle.value = base;
+          URL.revokeObjectURL(url);
+          scheduleRender();
+          CleanTools.showToast('已生成本地工程蓝图预览');
+        };
+        img.src = url;
+      }
+
+      var drop = document.getElementById('bp-dropzone');
+      var fileInp = document.getElementById('bp-file-input');
+      drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('dragover'); });
+      drop.addEventListener('dragleave', function () { drop.classList.remove('dragover'); });
+      drop.addEventListener('drop', function (e) {
+        e.preventDefault();
+        drop.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) loadPhotoFile(e.dataTransfer.files[0]);
+      });
+      fileInp.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) loadPhotoFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      window.addEventListener('paste', function (e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') !== -1) {
+            var file = items[i].getAsFile();
+            if (file) loadPhotoFile(file);
+            break;
+          }
+        }
+      });
+
+      document.querySelectorAll('.bp-sample-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.bp-sample-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.userImg = null;
+          state.isSample = true;
+          state.sample = btn.getAttribute('data-sample');
+          document.getElementById('bp-file-status').textContent = '内置示例图';
+          var meta = SAMPLE_META[state.sample];
+          if (meta) {
+            inpTitle.value = meta.title;
+            inpPatno.value = meta.pat;
+          }
+          scheduleRender();
+        });
+      });
+
+      document.querySelectorAll('.bp-tpl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.bp-tpl-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.tpl = btn.getAttribute('data-tpl');
+          scheduleRender();
+        });
+      });
+
+      document.getElementById('btn-rand-pat').addEventListener('click', function () {
+        var prefix = ['CN', 'US', 'EP', 'JP'][Math.floor(Math.random() * 4)];
+        var num = 1000 + Math.floor(Math.random() * 8999);
+        inpPatno.value = 'PAT. ' + prefix + '-2026-' + num;
+        scheduleRender();
+      });
+
+      document.getElementById('bp-reset-alg').addEventListener('click', function () {
+        rngDetail.value = 58;
+        rngSmooth.value = 1.5;
+        rngWeight.value = 1.2;
+        rngRelief.value = 12;
+        scheduleRender();
+        CleanTools.showToast('已恢复标准工程参数');
+      });
+
+      [rngDetail, rngSmooth, rngWeight, rngRelief, optGrid, optRuler, optFig, optStamp, inpTitle, inpInventor, inpFig, inpPatno, inpDate, selAspect].forEach(function (el) {
+        el.addEventListener((el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input', scheduleRender);
+      });
+
+      function buildHiResCanvas() {
+        var src = state.userImg || buildSampleCanvas(state.sample);
+        var sw = src.naturalWidth || src.width;
+        var sh = src.naturalHeight || src.height;
+        var maxSide = Math.min(2400, Math.max(1600, Math.max(sw, sh)));
+        var hi = document.createElement('canvas');
+        renderToTargetCanvas(hi, maxSide);
+        return hi;
+      }
+
+      window.exportBlueprint = function (mime) {
+        var ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+        var hi = buildHiResCanvas();
+        hi.toBlob(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'blueprint_' + state.tpl + '_' + Date.now() + '.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          CleanTools.showToast('已导出超清复古蓝图纸 (' + hi.width + '×' + hi.height + ')');
+        }, mime, 0.94);
+      };
+
+      window.copyBlueprint = function () {
+        var hi = buildHiResCanvas();
+        hi.toBlob(async function (blob) {
+          try {
+            if (navigator.clipboard && window.ClipboardItem) {
+              await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+              CleanTools.showToast('已复制高清工程蓝图到剪贴板！');
+            } else {
+              exportBlueprint('image/png');
+            }
+          } catch (err) {
+            exportBlueprint('image/png');
+          }
+        }, 'image/png');
+      };
+
+      scheduleRender();
+    })();
+  </script>
+</body>
+</html>
