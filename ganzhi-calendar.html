@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24节气与真太阳时干支历查询器 — 2027立春精确时刻·经度校正 | 不烧心免费工具</title>
+  <meta name="description" content="纯前端天文历法与传统文化干支历查询器。精确计算城市经度时差与均时差（True Solar Time 真太阳时），按2027年立春交节精确秒数（2027-02-04 09:46:18）区分节气年柱与农历春节生肖切换，附2027全年24节气精确到秒时刻表与 .ics 日历订阅导出。">
+  <meta name="keywords" content="2027立春几点,真太阳时计算器,干支历查询,2027二十四节气时刻表,立春和春节区别,早晚子时日柱,均时差经度校正,纯前端万年历">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/ganzhi-calendar">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/ganzhi-calendar">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/ganzhi-calendar">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/ganzhi-calendar">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="24节气与真太阳时干支历查询器 — 2027立春精确时刻表 | 不烧心免费工具">
+  <meta property="og:description" content="精确到秒计算真太阳时（经度差 + NOAA 均时差）、立春交节干支切换与 2027 全年 24 节气时刻表，仅作天文历法与文化科普参考。">
+  <meta property="og:url" content="https://tools.ucncn.cn/ganzhi-calendar">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "24节气与真太阳时干支历查询器",
+        "alternateName": "True Solar Time & 24 Solar Terms GanZhi Calendar Calculator",
+        "url": "https://tools.ucncn.cn/ganzhi-calendar",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "支持现代 JavaScript 的浏览器",
+        "inLanguage": "zh-CN",
+        "description": "纯本地天文历法与干支历查询工具，结合城市经度、NOAA 均时差计算真太阳时，精确到秒呈现立春交节与全年 24 节气时刻表。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027 年立春具体在几月几日几点几分？为什么说立春与春节不是同一天？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "根据天文太阳黄经 315° 测算，2027 年立春精确时刻为北京时间 2027-02-04 09:46:18，而 2027 年农历春节（正月初一）为 2027-02-06。传统干支历以二十四节气中的立春作为岁首分界点，因此 2027 年 2 月 4 日 09:46:18 起节气年柱已从丙午切换为丁未、月柱切换为壬寅，早于春节两天。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么要做“真太阳时”经度校正和均时差修正？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "我国统一使用东经 120° 的北京时间作为标准时区时间，但例如成都（东经 104.07°）比北京经度偏西约 16°，太阳真正到达正南中天要晚约 64 分钟；再加上地球公转椭圆轨道引起的均时差（全年约 -14 分至 +16 分波动），钟表显示 09:30 时，成都当地真太阳时可能仍处于卯时（07:00-09:00）而非辰时。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本工具是否涉及收费或任何运势预测？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全免费、零上传、零账号登录。本工具严格定位为天文历法计算、真太阳时物理修正公式演示与传统节气干支知识科普工具，仅作参考学习，不涉及任何运势预测或迷信内容。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .tool-page-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 940px;
+      margin: 0;
+    }
+    .gz-notice {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .gz-grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 980px) {
+      .gz-grid { grid-template-columns: 1fr; }
+    }
+
+    .gz-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gz-sec-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gz-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .gz-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .gz-input, .gz-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .gz-input:focus, .gz-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .gz-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .gz-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-subtle);
+      color: var(--text-regular);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gz-chip:hover, .gz-chip.active {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      color: var(--primary);
+    }
+
+    .gz-group {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .gz-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-regular);
+    }
+    .gz-radio-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+    .gz-radio-lbl input { accent-color: var(--primary); }
+
+    .gz-solar-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .gz-solar-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gz-metric-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .gz-metric-k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .gz-metric-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .gz-metric-v.highlight { color: var(--primary); }
+    .gz-metric-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .gz-alert-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .gz-alert-banner.show { display: block; }
+
+    .gz-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .gz-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gz-pillar-card {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .gz-pillar-head {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .gz-pillar-chars {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .gz-pillar-meta {
+      font-size: 0.73rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .gz-diff-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .gz-diff-box { grid-template-columns: 1fr; }
+    }
+
+    .gz-terms-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .gz-terms-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .gz-terms-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gz-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gz-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .gz-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .gz-terms-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+    .gz-terms-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .gz-terms-table th, .gz-terms-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .gz-terms-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .gz-terms-table tr.row-lichun {
+      background: #ecfdf5;
+      font-weight: 700;
+    }
+    .gz-badge-jie {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .gz-badge-qi {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .guide-collapse-wrapper {
+      position: relative;
+      margin-top: 32px;
+      border-radius: var(--radius-lg, 16px);
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 92%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-subtle, #f9fafb);
+      border: none;
+      border-top: 1px solid var(--border-color, #e5e7eb);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary, #386641);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+    .btn-guide-toggle:hover { background: #f0fdf4; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/ganzhi-calendar" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：纯浏览器本地天文历法计算">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 工具大厅</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🧭 24 节气与真太阳时干支历查询器</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            2027 立春秒级交节 · NOAA 均时差 · 经度校正
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          精确区分<strong>「立春交节」与「正月初一春节」</strong>两大岁首边界，结合所在城市经度差与地球公转<strong>均时差（Equation of Time）</strong>换算天文真太阳时，准确推算干支历年、月、日、时四柱并呈现 2027 全年 24 节气精确到秒时刻表。
+        </p>
+        <div class="gz-notice">
+          🔭 <strong>天文历法科普说明：</strong>本工具仅用于天文真太阳时物理校对、24 节气科学时刻查询及传统干支历法常识学习参考，不提供任何吉凶断语或封建迷信预测。
+        </div>
+      </div>
+
+      <section class="gz-grid">
+        <div class="gz-panel">
+          <div class="gz-sec-title">
+            <span>1. 输入公历时间与城市经度</span>
+            <button type="button" id="btn-set-now" style="border:none; background:none; color:var(--primary); font-size:0.75rem; font-weight:700; cursor:pointer; padding:0;">设为当前时刻</button>
+          </div>
+
+          <div class="gz-presets" title="点击快速验证跨立春/跨春节/跨时辰边界案例">
+            <button type="button" class="gz-chip active" data-preset="before-lichun">🔥 2027立春前 (02-04 09:30)</button>
+            <button type="button" class="gz-chip" data-preset="after-lichun">🌱 立春后春节前 (02-04 10:00)</button>
+            <button type="button" class="gz-chip" data-preset="spring-fest">🏮 2027春节初一 (02-06 12:00)</button>
+            <button type="button" class="gz-chip" data-preset="late-zi">🌓 夜晚子时跨界 (02-03 23:30)</button>
+          </div>
+
+          <div class="gz-form-row">
+            <div class="gz-field">
+              <label for="inp-date">公历日期</label>
+              <input type="date" id="inp-date" class="gz-input" value="2027-02-04">
+            </div>
+            <div class="gz-field">
+              <label for="inp-time">钟表时间（标准时）</label>
+              <input type="time" id="inp-time" step="1" class="gz-input" value="09:30:00">
+            </div>
+          </div>
+
+          <div class="gz-form-row">
+            <div class="gz-field">
+              <label for="sel-city">选择参考城市</label>
+              <select id="sel-city" class="gz-select"></select>
+            </div>
+            <div class="gz-field">
+              <label for="inp-lng">当地经度 (°E为正 / °W为负)</label>
+              <input type="number" id="inp-lng" step="0.0001" min="-180" max="180" class="gz-input" value="104.0668">
+            </div>
+          </div>
+
+          <div class="gz-group">
+            <div class="gz-sec-title">
+              <span>2. 历法边界口径设置</span>
+            </div>
+            <div class="gz-radio-group">
+              <label class="gz-radio-lbl">
+                <input type="radio" name="zi-sect" value="1" checked>
+                <span>23:00 子初换日柱（传统天文历法口径）</span>
+              </label>
+              <label class="gz-radio-lbl">
+                <input type="radio" name="zi-sect" value="2">
+                <span>00:00 零点换日柱（23:00~23:59 夜子时保留当日）</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gz-panel">
+          <div class="gz-sec-title">
+            <span>真太阳时物理校正过程与实时太阳参数</span>
+            <span id="gz-city-tag" style="font-size:0.75rem; font-weight:600; color:var(--primary);"></span>
+          </div>
+
+          <div class="gz-solar-box">
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">真太阳时 (TST)</div>
+              <div class="gz-metric-v highlight" id="val-tst">--:--:--</div>
+              <div class="gz-metric-sub" id="val-tst-date">--</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">经度时差</div>
+              <div class="gz-metric-v" id="val-lng-diff">--</div>
+              <div class="gz-metric-sub" id="val-meridian">基准 120.00°E</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">NOAA 均时差</div>
+              <div class="gz-metric-v" id="val-eot">--</div>
+              <div class="gz-metric-sub">地球公转轨道修正</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">总时间修正量</div>
+              <div class="gz-metric-v" id="val-total-diff">--</div>
+              <div class="gz-metric-sub" id="val-hour-compare">--</div>
+            </div>
+          </div>
+
+          <div class="gz-alert-banner" id="gz-boundary-alert"></div>
+
+          <div class="gz-sec-title">
+            <span>干支历四柱结果（按立春精确交节 + 真太阳时）</span>
+            <span id="gz-lunar-date" style="font-size:0.76rem; color:var(--text-muted); font-weight:600;"></span>
+          </div>
+
+          <div class="gz-pillars">
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">年柱（立春界）</div>
+              <div class="gz-pillar-chars" id="gz-y">--</div>
+              <div class="gz-pillar-meta" id="gz-y-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">月柱（交节界）</div>
+              <div class="gz-pillar-chars" id="gz-m">--</div>
+              <div class="gz-pillar-meta" id="gz-m-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">日柱（真太阳日）</div>
+              <div class="gz-pillar-chars" id="gz-d">--</div>
+              <div class="gz-pillar-meta" id="gz-d-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">时柱（真太阳时）</div>
+              <div class="gz-pillar-chars" id="gz-t">--</div>
+              <div class="gz-pillar-meta" id="gz-t-meta">--</div>
+            </div>
+          </div>
+
+          <div class="gz-diff-box">
+            <div>
+              <span style="color:var(--text-muted);">立春历法年 vs 春节生肖年：</span>
+              <strong id="gz-year-compare">--</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted);">当前所处节气：</span>
+              <strong id="gz-term-window">--</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted);">当地正午/太阳高度：</span>
+              <strong id="gz-sun-elev">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gz-terms-panel">
+        <div class="gz-terms-head">
+          <div>
+            <strong style="font-size:1.05rem;">📅 <span id="terms-year-title">2027</span> 全年 24 节气精确到秒时刻表</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+              基于紫金山天文历算口径精准计算 · 黄色/绿底高亮「立春」全年干支岁首交接瞬间
+            </div>
+          </div>
+          <div class="gz-terms-actions">
+            <select id="sel-term-year" class="gz-select" style="width:110px;">
+              <option value="2025">2025 年</option>
+              <option value="2026">2026 年</option>
+              <option value="2027" selected>2027 年</option>
+              <option value="2028">2028 年</option>
+              <option value="2029">2029 年</option>
+              <option value="2030">2030 年</option>
+            </select>
+            <button type="button" class="gz-btn" onclick="copySolarTermsTable()">📋 复制节气 Markdown 表</button>
+            <button type="button" class="gz-btn primary" onclick="downloadSolarTermsIcs()">📆 导出全年 .ics 日历提醒</button>
+          </div>
+        </div>
+
+        <div class="gz-terms-table-wrap">
+          <table class="gz-terms-table">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>节气名称</th>
+                <th>历法分类</th>
+                <th>太阳黄经</th>
+                <th>交节精确时刻 (北京时间 UTC+8)</th>
+                <th>所选城市地方真太阳时参考</th>
+                <th>干支月令说明</th>
+              </tr>
+            </thead>
+            <tbody id="gz-terms-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 为什么干支历看「立春」不看「春节」？真太阳时怎么算？</h2>
+          <p>
+            很多市面上粗糙的万年历直接用农历正月初一（春节）作为生肖与天干地支年份的分界点，这在<strong>阴阳历民俗</strong>上是成立的，但在严谨的<strong>中国传统太阳历（干支历）</strong>体系中并不准确。太阳历以地球公转轨道黄经为基准，每移动 15° 定为一个节气：当太阳到达黄经 <strong>315° 的精确瞬间即「立春」</strong>（例如 2027 年立春精确发生在 <code>2027-02-04 09:46:18</code>，而 2027 年春节在 <code>2027-02-06</code>）。凡是在 2027-02-04 09:46:18 之后出生或记事，干支纪年就已经正式进入<strong>丁未年</strong>与<strong>壬寅月</strong>，与两天后才到的民俗春节相差足足两日。
+          </p>
+          <p>
+            同理，决定「时柱」的 12 时辰源于太阳相对于当地子午线的真实方位角，而非统一度量衡的机械手表时间。全球采用标准时区制（如中国全国统一使用东经 120° 北京时间），导致经度偏移巨大的城市出现明显平太阳时差——例如拉萨（91.12°E）比北京偏西近 29°，太阳晚走约 <strong>115 分钟</strong>；成都（104.07°E）则慢约 <strong>64 分钟</strong>。再叠加地球椭圆公转速度不均造成的 <strong>均时差（Equation of Time，全年在 -14 分钟到 +16 分钟之间波动）</strong>，二者相加才是真正用于日晷和太阳时辰判定的<strong>天文真太阳时（True Solar Time）</strong>。
+          </p>
+
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 真太阳时在 23:00 左右引起日期变化怎么处理？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">工具内置「23:00 子初换日柱」与「00:00 零点换日柱」两种主流历法口径切换；且经度修正与均时差跨过午夜时会自动顺推或回退对应的农历日柱，确保边界日期准确无误。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 节气交节时刻表的精度来源是什么？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">历法引擎采用开源高精度 <code>lunar-javascript</code> 寿星天文算法结合 NOAA 太阳星历均时差公式全部在本地运算，并逐年验证跨年、跨立春秒级切换与当年全部 24 节气（含 12 月冬至）。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 可以输入境外出生城市计算真太阳时吗？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">支持。城市列表已内置东京、首尔、新加坡、伦敦、纽约、悉尼等全球城市及对应 IANA 历史时区；您也可以直接在经度输入框填写任意 -180° 至 +180° 坐标。注意历史夏令时年份如 1986-1991 中国夏令时请对照当时实际标准时调整。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开立春/春节科普与真太阳时算法问答</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/solar-engine.js"></script>
+  <script src="assets/js/lunar.min.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 收起立春/春节科普与算法问答' : '📖 展开立春/春节科普与真太阳时算法问答';
+        });
+      }
+
+      var TERM_INFO = [
+        { name: '小寒', type: '节', lon: '285°', desc: '入丑月（十二月节）' },
+        { name: '大寒', type: '中气', lon: '300°', desc: '岁末大寒' },
+        { name: '立春', type: '节', lon: '315°', desc: '岁首立春 · 干支切新年并入寅月' },
+        { name: '雨水', type: '中气', lon: '330°', desc: '寅月中气' },
+        { name: '惊蛰', type: '节', lon: '345°', desc: '入卯月（二月节）' },
+        { name: '春分', type: '中气', lon: '0°', desc: '昼夜平分' },
+        { name: '清明', type: '节', lon: '15°', desc: '入辰月（三月节）' },
+        { name: '谷雨', type: '中气', lon: '30°', desc: '辰月中气' },
+        { name: '立夏', type: '节', lon: '45°', desc: '入巳月（四月节）' },
+        { name: '小满', type: '中气', lon: '60°', desc: '巳月中气' },
+        { name: '芒种', type: '节', lon: '75°', desc: '入午月（五月节）' },
+        { name: '夏至', type: '中气', lon: '90°', desc: '太阳直射北回归线' },
+        { name: '小暑', type: '节', lon: '105°', desc: '入未月（六月节）' },
+        { name: '大暑', type: '中气', lon: '120°', desc: '未月中气' },
+        { name: '立秋', type: '节', lon: '135°', desc: '入申月（七月节）' },
+        { name: '处暑', type: '中气', lon: '150°', desc: '申月中气' },
+        { name: '白露', type: '节', lon: '165°', desc: '入酉月（八月节）' },
+        { name: '秋分', type: '中气', lon: '180°', desc: '昼夜平分' },
+        { name: '寒露', type: '节', lon: '195°', desc: '入戌月（九月节）' },
+        { name: '霜降', type: '中气', lon: '210°', desc: '戌月中气' },
+        { name: '立冬', type: '节', lon: '225°', desc: '入亥月（十月节）' },
+        { name: '小雪', type: '中气', lon: '240°', desc: '亥月中气' },
+        { name: '大雪', type: '节', lon: '255°', desc: '入子月（十一月节）' },
+        { name: '冬至', type: '中气', lon: '270°', desc: '太阳直射南回归线' }
+      ];
+
+      var selCity = document.getElementById('sel-city');
+      var inpLng = document.getElementById('inp-lng');
+      var inpDate = document.getElementById('inp-date');
+      var inpTime = document.getElementById('inp-time');
+      var selTermYear = document.getElementById('sel-term-year');
+
+      var curCity = SolarEngine.CITIES.find(function (c) { return c.id === 'chengdu'; }) || SolarEngine.CITIES[0];
+
+      SolarEngine.CITIES.forEach(function (c) {
+        var opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.zh + ' (' + c.lng.toFixed(2) + '°E)';
+        if (c.id === 'chengdu') opt.selected = true;
+        selCity.appendChild(opt);
+      });
+
+      function formatOffsetMin(minVal) {
+        var sign = minVal >= 0 ? '+' : '-';
+        var absSec = Math.round(Math.abs(minVal) * 60);
+        var m = Math.floor(absSec / 60);
+        var s = absSec % 60;
+        return sign + m + '分' + String(s).padStart(2, '0') + '秒';
+      }
+
+      function getZhiHourName(h) {
+        var map = ['子', '丑', '丑', '寅', '寅', '卯', '卯', '辰', '辰', '巳', '巳', '午', '午', '未', '未', '申', '申', '酉', '酉', '戌', '戌', '亥', '亥', '子'];
+        return map[h] + '时';
+      }
+
+      function parseYmdHms(dateStr, timeStr) {
+        var dParts = (dateStr || '2027-02-04').split('-').map(Number);
+        var tParts = (timeStr || '09:30:00').split(':').map(Number);
+        return {
+          y: dParts[0] || 2027,
+          m: dParts[1] || 2,
+          d: dParts[2] || 4,
+          hh: tParts[0] || 0,
+          mm: tParts[1] || 0,
+          ss: tParts[2] || 0
+        };
+      }
+
+      function getYearSolarTerms(year) {
+        var map = {};
+        [year, year + 1].forEach(function (yy) {
+          var jq = Solar.fromYmdHms(yy, 6, 15, 12, 0, 0).getLunar().getJieQiTable();
+          Object.keys(jq).forEach(function (k) {
+            var s = jq[k];
+            if (s && s.getYear() === year && !map[k]) {
+              map[k] = s;
+            }
+          });
+        });
+        return TERM_INFO.map(function (info, idx) {
+          var s = map[info.name] || map[info.name.toUpperCase()];
+          return {
+            idx: idx + 1,
+            name: info.name,
+            type: info.type,
+            lon: info.lon,
+            desc: info.desc,
+            solar: s
+          };
+        });
+      }
+
+      function calculateAll() {
+        var dt = parseYmdHms(inpDate.value, inpTime.value);
+        var lng = parseFloat(inpLng.value);
+        if (isNaN(lng)) lng = curCity.lng;
+
+        var tzOffsetMin = SolarEngine.getTimeZoneOffsetMinutes(curCity.tz, dt.y, dt.m, dt.d);
+        var stdMeridian = (tzOffsetMin / 60) * 15;
+        var stdTotalMin = dt.hh * 60 + dt.mm + dt.ss / 60;
+        var utcTotalMin = stdTotalMin - tzOffsetMin;
+
+        var sunPos = SolarEngine.getSolarPosition(dt.y, dt.m, dt.d, utcTotalMin, curCity.lat, lng);
+        var lngDiffMin = (lng - stdMeridian) * 4;
+        var eotMin = sunPos.eqTimeMin;
+        var totalCorrMin = lngDiffMin + eotMin;
+
+        // Physical CST UTC+8 instant for exact astronomical solar-term comparison
+        var inputUtcMs = Date.UTC(dt.y, dt.m - 1, dt.d, dt.hh, dt.mm, dt.ss) - tzOffsetMin * 60000;
+        var cstMs = inputUtcMs + 480 * 60000;
+        var cstD = new Date(cstMs);
+
+        // True solar time instant
+        var tstMs = Date.UTC(dt.y, dt.m - 1, dt.d, dt.hh, dt.mm, dt.ss) + Math.round(totalCorrMin * 60) * 1000;
+        var tstD = new Date(tstMs);
+
+        var tstY = tstD.getUTCFullYear();
+        var tstM = tstD.getUTCMonth() + 1;
+        var tstDay = tstD.getUTCDate();
+        var tstHH = tstD.getUTCHours();
+        var tstMM = tstD.getUTCMinutes();
+        var tstSS = tstD.getUTCSeconds();
+
+        var sect = parseInt((document.querySelector('input[name="zi-sect"]:checked') || { value: '1' }).value, 10) || 1;
+
+        var cstSolar = Solar.fromYmdHms(cstD.getUTCFullYear(), cstD.getUTCMonth() + 1, cstD.getUTCDate(), cstD.getUTCHours(), cstD.getUTCMinutes(), cstD.getUTCSeconds());
+        var cstLunar = cstSolar.getLunar();
+        var cstEc = cstLunar.getEightChar();
+        cstEc.setSect(sect);
+
+        var tstSolar = Solar.fromYmdHms(tstY, tstM, tstDay, tstHH, tstMM, tstSS);
+        var tstLunar = tstSolar.getLunar();
+        var tstEc = tstLunar.getEightChar();
+        tstEc.setSect(sect);
+
+        document.getElementById('gz-city-tag').textContent = curCity.zh + ' (' + lng.toFixed(2) + '°E · 基准经线 ' + stdMeridian.toFixed(0) + '°E)';
+        document.getElementById('val-tst').textContent = String(tstHH).padStart(2, '0') + ':' + String(tstMM).padStart(2, '0') + ':' + String(tstSS).padStart(2, '0');
+        document.getElementById('val-tst-date').textContent = tstY + '-' + String(tstM).padStart(2, '0') + '-' + String(tstDay).padStart(2, '0') + ' (' + getZhiHourName(tstHH) + ')';
+        document.getElementById('val-lng-diff').textContent = formatOffsetMin(lngDiffMin);
+        document.getElementById('val-meridian').textContent = '基准 ' + stdMeridian.toFixed(1) + '°E';
+        document.getElementById('val-eot').textContent = formatOffsetMin(eotMin);
+        document.getElementById('val-total-diff').textContent = formatOffsetMin(totalCorrMin);
+
+        var clockZhi = getZhiHourName(dt.hh);
+        var tstZhi = getZhiHourName(tstHH);
+        document.getElementById('val-hour-compare').textContent = (clockZhi !== tstZhi)
+          ? ('时辰纠偏：' + clockZhi + ' → ' + tstZhi)
+          : ('时辰一致 (' + tstZhi + ')');
+
+        var lichunY = cstLunar.getYearInGanZhiExact();
+        var folkY = cstLunar.getYearInGanZhi();
+        var alertEl = document.getElementById('gz-boundary-alert');
+        var msgs = [];
+        if (lichunY !== folkY) {
+          msgs.push('⚡ <strong>立春与春节分界期提示：</strong>当前时刻已过立春交节但未到农历正月初一（或反之），节气太阳历年份为 <strong>' + lichunY + '年（属' + cstLunar.getYearShengXiaoExact() + '）</strong>，而民俗春节农历年份仍为 <strong>' + folkY + '年（属' + cstLunar.getYearShengXiao() + '）</strong>。');
+        }
+        if (clockZhi !== tstZhi) {
+          msgs.push('🧭 <strong>真太阳时跨时辰纠偏：</strong>当地钟表时间处于 <strong>' + clockZhi + '</strong>，经 ' + lng.toFixed(2) + '° 经度与均时差修正后，太阳实际位于 <strong>' + tstZhi + '</strong>。');
+        }
+        if (msgs.length) {
+          alertEl.innerHTML = msgs.join('<br>');
+          alertEl.classList.add('show');
+        } else {
+          alertEl.classList.remove('show');
+        }
+
+        document.getElementById('gz-lunar-date').textContent = '农历 ' + cstLunar.getMonthInChinese() + '月' + cstLunar.getDayInChinese() + ' · 生肖' + cstLunar.getYearShengXiaoExact();
+
+        document.getElementById('gz-y').textContent = lichunY;
+        document.getElementById('gz-y-meta').textContent = '纳音：' + cstEc.getYearNaYin() + ' · 生肖' + cstLunar.getYearShengXiaoExact();
+        document.getElementById('gz-m').textContent = cstLunar.getMonthInGanZhiExact();
+        document.getElementById('gz-m-meta').textContent = '纳音：' + cstEc.getMonthNaYin();
+        document.getElementById('gz-d').textContent = tstEc.getDay();
+        document.getElementById('gz-d-meta').textContent = '纳音：' + tstEc.getDayNaYin();
+        document.getElementById('gz-t').textContent = tstEc.getTime();
+        document.getElementById('gz-t-meta').textContent = '纳音：' + tstEc.getTimeNaYin() + ' · ' + tstZhi;
+
+        document.getElementById('gz-year-compare').textContent = lichunY + '(' + cstLunar.getYearShengXiaoExact() + ') vs ' + folkY + '(' + cstLunar.getYearShengXiao() + ')';
+        var prevJieQi = cstLunar.getPrevJieQi(true);
+        var nextJieQi = cstLunar.getNextJieQi(true);
+        document.getElementById('gz-term-window').textContent = (prevJieQi ? prevJieQi.getName() : '-') + ' → ' + (nextJieQi ? nextJieQi.getName() : '-');
+        document.getElementById('gz-sun-elev').textContent = sunPos.elevationDeg.toFixed(1) + '° (方位 ' + sunPos.azimuthDeg.toFixed(0) + '°)';
+
+        return { lng: lng, stdMeridian: stdMeridian, tzOffsetMin: tzOffsetMin };
+      }
+
+      function renderSolarTermsTable() {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        document.getElementById('terms-year-title').textContent = yr;
+        var terms = getYearSolarTerms(yr);
+        var tbody = document.getElementById('gz-terms-tbody');
+        tbody.innerHTML = '';
+
+        var lng = parseFloat(inpLng.value);
+        if (isNaN(lng)) lng = curCity.lng;
+
+        terms.forEach(function (t) {
+          var tr = document.createElement('tr');
+          if (t.name === '立春') tr.className = 'row-lichun';
+          var s = t.solar;
+          var cstStr = s ? s.toYmdHms() : '-';
+          var localTstStr = '-';
+          if (s) {
+            var tzOff = SolarEngine.getTimeZoneOffsetMinutes(curCity.tz, s.getYear(), s.getMonth(), s.getDay());
+            var cstMs = Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(), s.getSecond());
+            var utcMin = (s.getHour() * 60 + s.getMinute() + s.getSecond() / 60) - 480;
+            var pos = SolarEngine.getSolarPosition(s.getYear(), s.getMonth(), s.getDay(), utcMin, curCity.lat, lng);
+            var localClockMs = cstMs + (tzOff - 480) * 60000;
+            var mer = (tzOff / 60) * 15;
+            var corrMs = Math.round(((lng - mer) * 4 + pos.eqTimeMin) * 60) * 1000;
+            var ld = new Date(localClockMs + corrMs);
+            localTstStr = ld.getUTCFullYear() + '-' + String(ld.getUTCMonth() + 1).padStart(2, '0') + '-' + String(ld.getUTCDate()).padStart(2, '0')
+              + ' ' + String(ld.getUTCHours()).padStart(2, '0') + ':' + String(ld.getUTCMinutes()).padStart(2, '0') + ':' + String(ld.getUTCSeconds()).padStart(2, '0');
+          }
+
+          tr.innerHTML = '<td>' + String(t.idx).padStart(2, '0') + '</td>'
+            + '<td><strong>' + t.name + '</strong></td>'
+            + '<td><span class="' + (t.type === '节' ? 'gz-badge-jie' : 'gz-badge-qi') + '">' + t.type + '</span></td>'
+            + '<td><code>' + t.lon + '</code></td>'
+            + '<td><code>' + cstStr + '</code></td>'
+            + '<td><code>' + localTstStr + '</code></td>'
+            + '<td style="color:var(--text-muted);">' + t.desc + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      selCity.addEventListener('change', function () {
+        var found = SolarEngine.CITIES.find(function (c) { return c.id === selCity.value; });
+        if (found) {
+          curCity = found;
+          inpLng.value = found.lng;
+          calculateAll();
+          renderSolarTermsTable();
+        }
+      });
+
+      [inpDate, inpTime, inpLng].forEach(function (el) {
+        el.addEventListener('input', function () {
+          document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+          calculateAll();
+          if (el === inpLng) renderSolarTermsTable();
+        });
+      });
+
+      document.querySelectorAll('input[name="zi-sect"]').forEach(function (el) {
+        el.addEventListener('change', calculateAll);
+      });
+
+      selTermYear.addEventListener('change', renderSolarTermsTable);
+
+      document.getElementById('btn-set-now').addEventListener('click', function () {
+        var now = new Date();
+        inpDate.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        inpTime.value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+        calculateAll();
+      });
+
+      var PRESET_VALS = {
+        'before-lichun': ['2027-02-04', '09:30:00'],
+        'after-lichun': ['2027-02-04', '10:00:00'],
+        'spring-fest': ['2027-02-06', '12:00:00'],
+        'late-zi': ['2027-02-03', '23:30:00']
+      };
+      document.querySelectorAll('.gz-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          var pair = PRESET_VALS[chip.getAttribute('data-preset')];
+          if (pair) {
+            inpDate.value = pair[0];
+            inpTime.value = pair[1];
+            calculateAll();
+          }
+        });
+      });
+
+      window.copySolarTermsTable = async function () {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        var terms = getYearSolarTerms(yr);
+        var lines = ['| 序号 | 节气 | 分类 | 黄经 | 北京时间 (UTC+8) | 说明 |', '| --- | --- | --- | --- | --- | --- |'];
+        terms.forEach(function (t) {
+          lines.push('| ' + t.idx + ' | ' + t.name + ' | ' + t.type + ' | ' + t.lon + ' | ' + (t.solar ? t.solar.toYmdHms() : '-') + ' | ' + t.desc + ' |');
+        });
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          CleanTools.showToast('已复制 ' + yr + ' 年 24 节气 Markdown 表');
+        } catch (err) {}
+      };
+
+      window.downloadSolarTermsIcs = function () {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        var terms = getYearSolarTerms(yr);
+        var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NoHeartburn Tools//Solar Terms Calendar//ZH'];
+        terms.forEach(function (t) {
+          if (!t.solar) return;
+          var s = t.solar;
+          var utcMs = Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(), s.getSecond()) - 480 * 60000;
+          var dStart = new Date(utcMs).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          var dEnd = new Date(utcMs + 1800000).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:solarterm-' + yr + '-' + t.idx + '@tools.ucncn.cn');
+          lines.push('DTSTAMP:' + dStart);
+          lines.push('DTSTART:' + dStart);
+          lines.push('DTEND:' + dEnd);
+          lines.push('SUMMARY:' + t.name + ' (' + t.lon + ')');
+          lines.push('DESCRIPTION:' + t.desc + ' - 北京时间 ' + s.toYmdHms());
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'solar-terms-' + yr + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        CleanTools.showToast('已导出 ' + yr + ' 年 24 节气 .ics 日历文件');
+      };
+
+      calculateAll();
+      renderSolarTermsTable();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24 Solar Terms &amp; True Solar Time GanZhi Calendar Calculator (2027) | NoHeartburn Tools</title>
+  <meta name="description" content="Pure client-side astronomical Chinese GanZhi sexagenary calendar & True Solar Time calculator. Corrects clock time for city longitude and NOAA Equation of Time, tracks exact second-level Lichun (Start of Spring: 2027-02-04 09:46:18 CST) vs Lunar New Year transitions, and lists all 24 Solar Terms of 2027 with .ics export.">
+  <meta name="keywords" content="true solar time calculator,2027 solar terms table,chinese sexagenary calendar,ganzhi calculator,lichun vs chinese new year 2027,equation of time longitude offset,24 solar terms ics">
+  <meta name="author" content="NoHeartburn Tools (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/en/ganzhi-calendar">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/ganzhi-calendar">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/ganzhi-calendar">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/ganzhi-calendar">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="24 Solar Terms &amp; True Solar Time GanZhi Calendar (2027) | NoHeartburn Tools">
+  <meta property="og:description" content="Compute astronomical True Solar Time (longitude + Equation of Time), compare Lichun vs Lunar New Year transitions, and export all 24 Solar Terms of 2027 as .ics.">
+  <meta property="og:url" content="https://tools.ucncn.cn/en/ganzhi-calendar">
+  <meta property="og:site_name" content="NoHeartburn Tools">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "24 Solar Terms & True Solar Time GanZhi Calendar Calculator",
+        "url": "https://tools.ucncn.cn/en/ganzhi-calendar",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript.",
+        "inLanguage": "en",
+        "description": "Astronomical True Solar Time calculator and 24 Solar Terms reference table computing city longitude offsets, NOAA Equation of Time, exact Lichun transitions, and GanZhi sexagenary pillars in the browser.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the solar GanZhi year change at Lichun instead of Lunar New Year?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditional solar calendars mark the new year at Lichun (Start of Spring, 315 degrees solar ecliptic longitude), which occurs at 2027-02-04 09:46:18 UTC+8, two days before Lunar New Year on 2027-02-06. Between those timestamps, the astronomical GanZhi calendar advances to Ding-Wei (Fire Goat) while the civil lunar calendar remains in Bing-Wu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is True Solar Time calculated from standard clock time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "True Solar Time adds two physical corrections to local civil clock time: (1) longitude offset relative to your timezone's standard meridian at 4 minutes per degree, and (2) the NOAA Equation of Time (-14 to +16 minutes) caused by Earth's orbital eccentricity and axial tilt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this tool intended for astronomy and calendar study only?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It is an educational astronomical and cultural calendar reference tool with zero fortune-telling claims, zero signups, and 100% local browser computation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .tool-page-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 940px;
+      margin: 0;
+    }
+    .gz-notice {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .gz-grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 980px) {
+      .gz-grid { grid-template-columns: 1fr; }
+    }
+
+    .gz-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gz-sec-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gz-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .gz-field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .gz-input, .gz-select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .gz-input:focus, .gz-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .gz-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .gz-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-subtle);
+      color: var(--text-regular);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gz-chip:hover, .gz-chip.active {
+      border-color: var(--primary);
+      background: #f0fdf4;
+      color: var(--primary);
+    }
+
+    .gz-group {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .gz-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-regular);
+    }
+    .gz-radio-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+    .gz-radio-lbl input { accent-color: var(--primary); }
+
+    .gz-solar-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .gz-solar-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gz-metric-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .gz-metric-k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .gz-metric-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .gz-metric-v.highlight { color: var(--primary); }
+    .gz-metric-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .gz-alert-banner {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .gz-alert-banner.show { display: block; }
+
+    .gz-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .gz-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gz-pillar-card {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+    .gz-pillar-head {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .gz-pillar-chars {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .gz-pillar-meta {
+      font-size: 0.73rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .gz-diff-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+    }
+    @media (max-width: 680px) {
+      .gz-diff-box { grid-template-columns: 1fr; }
+    }
+
+    .gz-terms-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .gz-terms-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .gz-terms-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gz-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gz-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .gz-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .gz-terms-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+    .gz-terms-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .gz-terms-table th, .gz-terms-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .gz-terms-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .gz-terms-table tr.row-lichun {
+      background: #ecfdf5;
+      font-weight: 700;
+    }
+    .gz-badge-jie {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .gz-badge-qi {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .guide-collapse-wrapper {
+      position: relative;
+      margin-top: 32px;
+      border-radius: var(--radius-lg, 16px);
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 92%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-subtle, #f9fafb);
+      border: none;
+      border-top: 1px solid var(--border-color, #e5e7eb);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary, #386641);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+    .btn-guide-toggle:hover { background: #f0fdf4; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="Back to NoHeartburn Tools Hub">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NoHeartburn Tools</span>
+          <span class="brand-subtitle">tools.ucncn.cn · Free, No Login, No Uploads, No Ads</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="../ganzhi-calendar" class="lang-switch-btn" title="Switch to Chinese">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>🇨🇳 中文</span>
+        </a>
+        <div class="header-badge" title="Local sandbox active: Astronomical computations stay on device">
+          <span class="pulse-dot"></span>
+          <span>100% Local Sandbox</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 All Tools</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Tools Hub
+        </a>
+        <h1 class="tool-page-title">
+          <span>🧭 24 Solar Terms &amp; True Solar Time GanZhi Calendar</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            2027 Exact Lichun Seconds · Longitude + NOAA EoT
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          Distinguish exact astronomical <strong>Lichun (Start of Spring: 2027-02-04 09:46:18 CST)</strong> from Lunar New Year (2027-02-06), apply city longitude &amp; NOAA <strong>Equation of Time</strong> corrections to obtain physical True Solar Time, inspect accurate sexagenary Year/Month/Day/Hour pillars, and export the full 2027 24 Solar Terms schedule as <code>.ics</code>.
+        </p>
+        <div class="gz-notice">
+          🔭 <strong>Astronomical Reference Notice:</strong> Built strictly for astronomical solar-time education, calendar conversion, and solar-term chronology—zero fortune-telling claims.
+        </div>
+      </div>
+
+      <section class="gz-grid">
+        <div class="gz-panel">
+          <div class="gz-sec-title">
+            <span>1. Civil Clock Time &amp; City Longitude</span>
+            <button type="button" id="btn-set-now" style="border:none; background:none; color:var(--primary); font-size:0.75rem; font-weight:700; cursor:pointer; padding:0;">Set to Now</button>
+          </div>
+
+          <div class="gz-presets" title="Test boundary transitions across Lichun, Lunar New Year, and Midnight Zi hour">
+            <button type="button" class="gz-chip active" data-preset="before-lichun">🔥 Pre-Lichun (02-04 09:30)</button>
+            <button type="button" class="gz-chip" data-preset="after-lichun">🌱 Post-Lichun / Pre-CNY (10:00)</button>
+            <button type="button" class="gz-chip" data-preset="spring-fest">🏮 Lunar New Year (02-06)</button>
+            <button type="button" class="gz-chip" data-preset="late-zi">🌓 Late Zi Hour (02-03 23:30)</button>
+          </div>
+
+          <div class="gz-form-row">
+            <div class="gz-field">
+              <label for="inp-date">Gregorian Date</label>
+              <input type="date" id="inp-date" class="gz-input" value="2027-02-04">
+            </div>
+            <div class="gz-field">
+              <label for="inp-time">Civil Clock Time</label>
+              <input type="time" id="inp-time" step="1" class="gz-input" value="09:30:00">
+            </div>
+          </div>
+
+          <div class="gz-form-row">
+            <div class="gz-field">
+              <label for="sel-city">Reference City</label>
+              <select id="sel-city" class="gz-select"></select>
+            </div>
+            <div class="gz-field">
+              <label for="inp-lng">Longitude (+E / -W deg)</label>
+              <input type="number" id="inp-lng" step="0.0001" min="-180" max="180" class="gz-input" value="104.0668">
+            </div>
+          </div>
+
+          <div class="gz-group">
+            <div class="gz-sec-title">
+              <span>2. Day Rollover Convention (Zi Hour)</span>
+            </div>
+            <div class="gz-radio-group">
+              <label class="gz-radio-lbl">
+                <input type="radio" name="zi-sect" value="1" checked>
+                <span>Roll over Day Pillar at 23:00 (Early Zi traditional)</span>
+              </label>
+              <label class="gz-radio-lbl">
+                <input type="radio" name="zi-sect" value="2">
+                <span>Roll over Day Pillar at 00:00 (Keep late Zi 23:00-23:59)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gz-panel">
+          <div class="gz-sec-title">
+            <span>True Solar Time Physics Breakdown</span>
+            <span id="gz-city-tag" style="font-size:0.75rem; font-weight:600; color:var(--primary);"></span>
+          </div>
+
+          <div class="gz-solar-box">
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">True Solar Time</div>
+              <div class="gz-metric-v highlight" id="val-tst">--:--:--</div>
+              <div class="gz-metric-sub" id="val-tst-date">--</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">Longitude Offset</div>
+              <div class="gz-metric-v" id="val-lng-diff">--</div>
+              <div class="gz-metric-sub" id="val-meridian">Std 120.0E</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">NOAA Eq. of Time</div>
+              <div class="gz-metric-v" id="val-eot">--</div>
+              <div class="gz-metric-sub">Orbital correction</div>
+            </div>
+            <div class="gz-metric-card">
+              <div class="gz-metric-k">Net Correction</div>
+              <div class="gz-metric-v" id="val-total-diff">--</div>
+              <div class="gz-metric-sub" id="val-hour-compare">--</div>
+            </div>
+          </div>
+
+          <div class="gz-alert-banner" id="gz-boundary-alert"></div>
+
+          <div class="gz-sec-title">
+            <span>Sexagenary GanZhi Pillars (Exact Lichun + True Solar Time)</span>
+            <span id="gz-lunar-date" style="font-size:0.76rem; color:var(--text-muted); font-weight:600;"></span>
+          </div>
+
+          <div class="gz-pillars">
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">Year (Lichun)</div>
+              <div class="gz-pillar-chars" id="gz-y">--</div>
+              <div class="gz-pillar-meta" id="gz-y-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">Month (Solar Term)</div>
+              <div class="gz-pillar-chars" id="gz-m">--</div>
+              <div class="gz-pillar-meta" id="gz-m-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">Day (Solar Day)</div>
+              <div class="gz-pillar-chars" id="gz-d">--</div>
+              <div class="gz-pillar-meta" id="gz-d-meta">--</div>
+            </div>
+            <div class="gz-pillar-card">
+              <div class="gz-pillar-head">Hour (True Solar)</div>
+              <div class="gz-pillar-chars" id="gz-t">--</div>
+              <div class="gz-pillar-meta" id="gz-t-meta">--</div>
+            </div>
+          </div>
+
+          <div class="gz-diff-box">
+            <div>
+              <span style="color:var(--text-muted);">Solar vs Lunar Year:</span>
+              <strong id="gz-year-compare">--</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted);">Active Solar Term Window:</span>
+              <strong id="gz-term-window">--</strong>
+            </div>
+            <div>
+              <span style="color:var(--text-muted);">Solar Elevation / Azimuth:</span>
+              <strong id="gz-sun-elev">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gz-terms-panel">
+        <div class="gz-terms-head">
+          <div>
+            <strong style="font-size:1.05rem;">📅 <span id="terms-year-title">2027</span> Full 24 Solar Terms Exact Schedule</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">
+              Computed to exact second (UTC+8 Beijing Standard Time) &amp; compared against local city True Solar Time · Lichun highlighted
+            </div>
+          </div>
+          <div class="gz-terms-actions">
+            <select id="sel-term-year" class="gz-select" style="width:105px;">
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+            <button type="button" class="gz-btn" onclick="copySolarTermsTable()">📋 Copy Markdown Table</button>
+            <button type="button" class="gz-btn primary" onclick="downloadSolarTermsIcs()">📆 Export .ics Calendar</button>
+          </div>
+        </div>
+
+        <div class="gz-terms-table-wrap">
+          <table class="gz-terms-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Solar Term</th>
+                <th>Type</th>
+                <th>Ecliptic Lon.</th>
+                <th>Exact Instant (UTC+8 CST)</th>
+                <th>Local City True Solar Time</th>
+                <th>Astronomical / Calendar Note</th>
+              </tr>
+            </thead>
+            <tbody id="gz-terms-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 Astronomical Science Behind True Solar Time &amp; Lichun Transitions</h2>
+          <p>
+            Many simplified calendar widgets switch the Chinese zodiac and sexagenary stem-branch year on Lunar New Year's Day (the second New Moon after Winter Solstice). However, the classical agricultural and solar <strong>GanZhi calendar</strong> is anchored strictly to the Sun's ecliptic longitude: whenever the Sun reaches <strong>315 degrees ecliptic longitude</strong>—known as <strong>Lichun (Start of Spring)</strong>—the solar year advances immediately. In 2027, Lichun arrives at exactly <code>2027-02-04 09:46:18 UTC+8</code>, whereas Lunar New Year falls two days later on <code>2027-02-06</code>.
+          </p>
+          <p>
+            Likewise, standard civil clock time uses fixed timezone meridians rather than the Sun's real local hour angle. For example, Chengdu (104.07E) sits nearly 16 degrees west of China's 120E reference meridian, meaning local solar noon occurs roughly 64 minutes later than clock noon. Adding the <strong>NOAA Equation of Time</strong> (-14 to +16 minutes across Earth's elliptical orbit and axial tilt) yields exact <strong>True Solar Time</strong>, preventing boundary misclassifications near two-hour Shichen intervals and midnight rollovers.
+          </p>
+
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ How does midnight rollover work around 23:00 vs 00:00?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Switch between Early/Late Zi (23:00 day transition) and Midnight rollover (00:00 transition) directly on the left panel. Day pillars automatically adjust when True Solar Time crosses midnight.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Which engines power the solar term &amp; Equation of Time math?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">All solar terms run locally using the open-source <code>lunar-javascript</code> ephemeris library paired with NOAA's Meeus-derived solar position and Equation of Time algorithm.</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ Can I subscribe to all 24 Solar Terms in my calendar app?</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">Yes. Click "Export .ics Calendar" to download a standard iCalendar file with exact second timestamps for Apple Calendar, Google Calendar, or Outlook.</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 Read Astronomical Methodology &amp; FAQ</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">Friendly Links:</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">Moyu News</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">itis Free</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Money Lab</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">Mini Games</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Navigation</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">Deals Daily</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot Case</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Focus Clock</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">Space Peep Bureau</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI Micro-Product Radar</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · NoHeartburn Tools. Free, no login, no uploads, no ads.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/solar-engine.js"></script>
+  <script src="../assets/js/lunar.min.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 Hide Methodology & FAQ' : '📖 Read Astronomical Methodology & FAQ';
+        });
+      }
+
+      var STEMS_EN = {
+        '\u7532': 'Jia', '\u4e59': 'Yi', '\u4e19': 'Bing', '\u4e01': 'Ding', '\u620a': 'Wu',
+        '\u5df1': 'Ji', '\u5e9a': 'Geng', '\u8f9b': 'Xin', '\u58ec': 'Ren', '\u7678': 'Gui'
+      };
+      var BRANCHES_EN = {
+        '\u5b50': 'Zi (Rat)', '\u4e11': 'Chou (Ox)', '\u5bc5': 'Yin (Tiger)', '\u536f': 'Mao (Rabbit)',
+        '\u8fb0': 'Chen (Dragon)', '\u5df3': 'Si (Snake)', '\u5348': 'Wu (Horse)', '\u672a': 'Wei (Goat)',
+        '\u7533': 'Shen (Monkey)', '\u9149': 'You (Rooster)', '\u620c': 'Xu (Dog)', '\u4ea5': 'Hai (Pig)'
+      };
+      var BRANCH_SHORT = {
+        '\u5b50': 'Zi', '\u4e11': 'Chou', '\u5bc5': 'Yin', '\u536f': 'Mao',
+        '\u8fb0': 'Chen', '\u5df3': 'Si', '\u5348': 'Wu', '\u672a': 'Wei',
+        '\u7533': 'Shen', '\u9149': 'You', '\u620c': 'Xu', '\u4ea5': 'Hai'
+      };
+      var ZODIAC_EN = {
+        '\u9f20': 'Rat', '\u725b': 'Ox', '\u864e': 'Tiger', '\u5154': 'Rabbit',
+        '\u9f99': 'Dragon', '\u86c7': 'Snake', '\u9a6c': 'Horse', '\u7f8a': 'Goat',
+        '\u7334': 'Monkey', '\u9e21': 'Rooster', '\u72d7': 'Dog', '\u732a': 'Pig'
+      };
+
+      var TERM_DEFS = [
+        { zh: '\u5c0f\u5bd2', name: 'Xiaohan (Minor Cold)', type: 'Node', lon: '285 deg', desc: 'Month 12 Start (Chou)' },
+        { zh: '\u5927\u5bd2', name: 'Dahan (Major Cold)', type: 'Mid', lon: '300 deg', desc: 'Late Winter Peak' },
+        { zh: '\u7acb\u6625', name: 'Lichun (Start of Spring)', type: 'Node', lon: '315 deg', desc: 'Solar Year Switch & Yin Month Start' },
+        { zh: '\u96e8\u6c34', name: 'Yushui (Rain Water)', type: 'Mid', lon: '330 deg', desc: 'Yin Mid-Term' },
+        { zh: '\u60ca\u86f0', name: 'Jingzhe (Awakening of Insects)', type: 'Node', lon: '345 deg', desc: 'Mao Month Start' },
+        { zh: '\u6625\u5206', name: 'Chunfen (Vernal Equinox)', type: 'Mid', lon: '0 deg', desc: 'Equal Day & Night' },
+        { zh: '\u6e05\u660e', name: 'Qingming (Pure Brightness)', type: 'Node', lon: '15 deg', desc: 'Chen Month Start' },
+        { zh: '\u8c37\u96e8', name: 'Guyu (Grain Rain)', type: 'Mid', lon: '30 deg', desc: 'Chen Mid-Term' },
+        { zh: '\u7acb\u590f', name: 'Lixia (Start of Summer)', type: 'Node', lon: '45 deg', desc: 'Si Month Start' },
+        { zh: '\u5c0f\u6ee1', name: 'Xiaoman (Grain Buds)', type: 'Mid', lon: '60 deg', desc: 'Si Mid-Term' },
+        { zh: '\u8292\u79cd', name: 'Mangzhong (Grain in Ear)', type: 'Node', lon: '75 deg', desc: 'Wu Month Start' },
+        { zh: '\u590f\u81f3', name: 'Xiazhi (Summer Solstice)', type: 'Mid', lon: '90 deg', desc: 'Northern Solstice' },
+        { zh: '\u5c0f\u6691', name: 'Xiaoshu (Minor Heat)', type: 'Node', lon: '105 deg', desc: 'Wei Month Start' },
+        { zh: '\u5927\u6691', name: 'Dashu (Major Heat)', type: 'Mid', lon: '120 deg', desc: 'Wei Mid-Term' },
+        { zh: '\u7acb\u79cb', name: 'Liqiu (Start of Autumn)', type: 'Node', lon: '135 deg', desc: 'Shen Month Start' },
+        { zh: '\u5904\u6691', name: 'Chushu (End of Heat)', type: 'Mid', lon: '150 deg', desc: 'Shen Mid-Term' },
+        { zh: '\u767d\u9732', name: 'Bailu (White Dew)', type: 'Node', lon: '165 deg', desc: 'You Month Start' },
+        { zh: '\u79cb\u5206', name: 'Qiufen (Autumn Equinox)', type: 'Mid', lon: '180 deg', desc: 'Equal Day & Night' },
+        { zh: '\u5bd2\u9732', name: 'Hanlu (Cold Dew)', type: 'Node', lon: '195 deg', desc: 'Xu Month Start' },
+        { zh: '\u971c\u964d', name: 'Shuangjiang (Frost Descent)', type: 'Mid', lon: '210 deg', desc: 'Xu Mid-Term' },
+        { zh: '\u7acb\u51ac', name: 'Lidong (Start of Winter)', type: 'Node', lon: '225 deg', desc: 'Hai Month Start' },
+        { zh: '\u5c0f\u96ea', name: 'Xiaoxue (Minor Snow)', type: 'Mid', lon: '240 deg', desc: 'Hai Mid-Term' },
+        { zh: '\u5927\u96ea', name: 'Daxue (Major Snow)', type: 'Node', lon: '255 deg', desc: 'Zi Month Start' },
+        { zh: '\u51ac\u81f3', name: 'Dongzhi (Winter Solstice)', type: 'Mid', lon: '270 deg', desc: 'Southern Solstice' }
+      ];
+
+      function termZhToEn(zhName) {
+        var found = TERM_DEFS.find(function (t) { return t.zh === zhName; });
+        return found ? found.name : zhName;
+      }
+
+      function gzToEn(gz) {
+        if (!gz || gz.length < 2) return '--';
+        var s = STEMS_EN[gz[0]] || gz[0];
+        var b = BRANCH_SHORT[gz[1]] || gz[1];
+        return s + '-' + b;
+      }
+
+      function gzBranchDesc(gz) {
+        if (!gz || gz.length < 2) return '';
+        return BRANCHES_EN[gz[1]] || '';
+      }
+
+      var selCity = document.getElementById('sel-city');
+      var inpLng = document.getElementById('inp-lng');
+      var inpDate = document.getElementById('inp-date');
+      var inpTime = document.getElementById('inp-time');
+      var selTermYear = document.getElementById('sel-term-year');
+
+      var curCity = SolarEngine.CITIES.find(function (c) { return c.id === 'chengdu'; }) || SolarEngine.CITIES[0];
+
+      SolarEngine.CITIES.forEach(function (c) {
+        var opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.en + ' (' + c.lng.toFixed(2) + (c.lng >= 0 ? 'E)' : 'W)');
+        if (c.id === 'chengdu') opt.selected = true;
+        selCity.appendChild(opt);
+      });
+
+      function formatOffsetMin(minVal) {
+        var sign = minVal >= 0 ? '+' : '-';
+        var absSec = Math.round(Math.abs(minVal) * 60);
+        var m = Math.floor(absSec / 60);
+        var s = absSec % 60;
+        return sign + m + 'm ' + String(s).padStart(2, '0') + 's';
+      }
+
+      function getHourNameEn(h) {
+        var map = ['Zi', 'Chou', 'Chou', 'Yin', 'Yin', 'Mao', 'Mao', 'Chen', 'Chen', 'Si', 'Si', 'Wu', 'Wu', 'Wei', 'Wei', 'Shen', 'Shen', 'You', 'You', 'Xu', 'Xu', 'Hai', 'Hai', 'Zi'];
+        return map[h] + ' Hour';
+      }
+
+      function parseYmdHms(dateStr, timeStr) {
+        var dParts = (dateStr || '2027-02-04').split('-').map(Number);
+        var tParts = (timeStr || '09:30:00').split(':').map(Number);
+        return {
+          y: dParts[0] || 2027,
+          m: dParts[1] || 2,
+          d: dParts[2] || 4,
+          hh: tParts[0] || 0,
+          mm: tParts[1] || 0,
+          ss: tParts[2] || 0
+        };
+      }
+
+      function getYearSolarTerms(year) {
+        var map = {};
+        [year, year + 1].forEach(function (yy) {
+          var jq = Solar.fromYmdHms(yy, 6, 15, 12, 0, 0).getLunar().getJieQiTable();
+          Object.keys(jq).forEach(function (k) {
+            var s = jq[k];
+            if (s && s.getYear() === year && !map[k]) {
+              map[k] = s;
+            }
+          });
+        });
+        return TERM_DEFS.map(function (info, idx) {
+          var s = map[info.zh] || map[info.zh.toUpperCase()];
+          return {
+            idx: idx + 1,
+            zh: info.zh,
+            name: info.name,
+            type: info.type,
+            lon: info.lon,
+            desc: info.desc,
+            solar: s
+          };
+        });
+      }
+
+      function calculateAll() {
+        var dt = parseYmdHms(inpDate.value, inpTime.value);
+        var lng = parseFloat(inpLng.value);
+        if (isNaN(lng)) lng = curCity.lng;
+
+        var tzOffsetMin = SolarEngine.getTimeZoneOffsetMinutes(curCity.tz, dt.y, dt.m, dt.d);
+        var stdMeridian = (tzOffsetMin / 60) * 15;
+        var stdTotalMin = dt.hh * 60 + dt.mm + dt.ss / 60;
+        var utcTotalMin = stdTotalMin - tzOffsetMin;
+
+        var sunPos = SolarEngine.getSolarPosition(dt.y, dt.m, dt.d, utcTotalMin, curCity.lat, lng);
+        var lngDiffMin = (lng - stdMeridian) * 4;
+        var eotMin = sunPos.eqTimeMin;
+        var totalCorrMin = lngDiffMin + eotMin;
+
+        var inputUtcMs = Date.UTC(dt.y, dt.m - 1, dt.d, dt.hh, dt.mm, dt.ss) - tzOffsetMin * 60000;
+        var cstMs = inputUtcMs + 480 * 60000;
+        var cstD = new Date(cstMs);
+
+        var tstMs = Date.UTC(dt.y, dt.m - 1, dt.d, dt.hh, dt.mm, dt.ss) + Math.round(totalCorrMin * 60) * 1000;
+        var tstD = new Date(tstMs);
+
+        var tstY = tstD.getUTCFullYear();
+        var tstM = tstD.getUTCMonth() + 1;
+        var tstDay = tstD.getUTCDate();
+        var tstHH = tstD.getUTCHours();
+        var tstMM = tstD.getUTCMinutes();
+        var tstSS = tstD.getUTCSeconds();
+
+        var sect = parseInt((document.querySelector('input[name="zi-sect"]:checked') || { value: '1' }).value, 10) || 1;
+
+        var cstSolar = Solar.fromYmdHms(cstD.getUTCFullYear(), cstD.getUTCMonth() + 1, cstD.getUTCDate(), cstD.getUTCHours(), cstD.getUTCMinutes(), cstD.getUTCSeconds());
+        var cstLunar = cstSolar.getLunar();
+
+        var tstSolar = Solar.fromYmdHms(tstY, tstM, tstDay, tstHH, tstMM, tstSS);
+        var tstLunar = tstSolar.getLunar();
+        var tstEc = tstLunar.getEightChar();
+        tstEc.setSect(sect);
+
+        document.getElementById('gz-city-tag').textContent = curCity.en + ' (' + lng.toFixed(2) + ' deg · Meridian ' + stdMeridian.toFixed(0) + ' deg)';
+        document.getElementById('val-tst').textContent = String(tstHH).padStart(2, '0') + ':' + String(tstMM).padStart(2, '0') + ':' + String(tstSS).padStart(2, '0');
+        document.getElementById('val-tst-date').textContent = tstY + '-' + String(tstM).padStart(2, '0') + '-' + String(tstDay).padStart(2, '0') + ' (' + getHourNameEn(tstHH) + ')';
+        document.getElementById('val-lng-diff').textContent = formatOffsetMin(lngDiffMin);
+        document.getElementById('val-meridian').textContent = 'Meridian ' + stdMeridian.toFixed(1) + ' deg';
+        document.getElementById('val-eot').textContent = formatOffsetMin(eotMin);
+        document.getElementById('val-total-diff').textContent = formatOffsetMin(totalCorrMin);
+
+        var clockZhi = getHourNameEn(dt.hh);
+        var tstZhi = getHourNameEn(tstHH);
+        document.getElementById('val-hour-compare').textContent = (clockZhi !== tstZhi)
+          ? ('Shift: ' + clockZhi + ' -> ' + tstZhi)
+          : ('Aligned (' + tstZhi + ')');
+
+        var lichunY = cstLunar.getYearInGanZhiExact();
+        var folkY = cstLunar.getYearInGanZhi();
+        var lichunZodiac = ZODIAC_EN[cstLunar.getYearShengXiaoExact()] || cstLunar.getYearShengXiaoExact();
+        var folkZodiac = ZODIAC_EN[cstLunar.getYearShengXiao()] || cstLunar.getYearShengXiao();
+
+        var alertEl = document.getElementById('gz-boundary-alert');
+        var msgs = [];
+        if (lichunY !== folkY) {
+          msgs.push('⚡ <strong>Lichun vs Lunar New Year Window:</strong> Past Lichun (solar spring) but prior to Lunar New Year! Solar calendar year is already <strong>' + gzToEn(lichunY) + ' (' + lichunZodiac + ')</strong> while civil lunar year stays <strong>' + gzToEn(folkY) + ' (' + folkZodiac + ')</strong>.');
+        }
+        if (clockZhi !== tstZhi) {
+          msgs.push('🧭 <strong>True Solar Hour Shift:</strong> Clock shows <strong>' + clockZhi + '</strong>, but longitude &amp; Equation of Time place the sun in <strong>' + tstZhi + '</strong>.');
+        }
+        if (msgs.length) {
+          alertEl.innerHTML = msgs.join('<br>');
+          alertEl.classList.add('show');
+        } else {
+          alertEl.classList.remove('show');
+        }
+
+        document.getElementById('gz-lunar-date').textContent = 'Lunar M' + Math.abs(cstLunar.getMonth()) + '-D' + cstLunar.getDay() + ' · Zodiac: ' + lichunZodiac;
+
+        var mGZ = cstLunar.getMonthInGanZhiExact();
+        var dGZ = tstEc.getDay();
+        var tGZ = tstEc.getTime();
+
+        document.getElementById('gz-y').textContent = gzToEn(lichunY);
+        document.getElementById('gz-y-meta').textContent = gzBranchDesc(lichunY);
+        document.getElementById('gz-m').textContent = gzToEn(mGZ);
+        document.getElementById('gz-m-meta').textContent = gzBranchDesc(mGZ);
+        document.getElementById('gz-d').textContent = gzToEn(dGZ);
+        document.getElementById('gz-d-meta').textContent = gzBranchDesc(dGZ);
+        document.getElementById('gz-t').textContent = gzToEn(tGZ);
+        document.getElementById('gz-t-meta').textContent = gzBranchDesc(tGZ);
+
+        document.getElementById('gz-year-compare').textContent = gzToEn(lichunY) + ' (' + lichunZodiac + ') vs ' + gzToEn(folkY) + ' (' + folkZodiac + ')';
+        var prevJieQi = cstLunar.getPrevJieQi(true);
+        var nextJieQi = cstLunar.getNextJieQi(true);
+        document.getElementById('gz-term-window').textContent = (prevJieQi ? termZhToEn(prevJieQi.getName()) : '-') + ' -> ' + (nextJieQi ? termZhToEn(nextJieQi.getName()) : '-');
+        document.getElementById('gz-sun-elev').textContent = sunPos.elevationDeg.toFixed(1) + ' deg / Az ' + sunPos.azimuthDeg.toFixed(0) + ' deg';
+      }
+
+      function renderSolarTermsTable() {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        document.getElementById('terms-year-title').textContent = yr;
+        var terms = getYearSolarTerms(yr);
+        var tbody = document.getElementById('gz-terms-tbody');
+        tbody.innerHTML = '';
+
+        var lng = parseFloat(inpLng.value);
+        if (isNaN(lng)) lng = curCity.lng;
+
+        terms.forEach(function (t) {
+          var tr = document.createElement('tr');
+          if (t.zh === '\u7acb\u6625') tr.className = 'row-lichun';
+          var s = t.solar;
+          var cstStr = s ? s.toYmdHms() : '-';
+          var localTstStr = '-';
+          if (s) {
+            var tzOff = SolarEngine.getTimeZoneOffsetMinutes(curCity.tz, s.getYear(), s.getMonth(), s.getDay());
+            var cstMs = Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(), s.getSecond());
+            var utcMin = (s.getHour() * 60 + s.getMinute() + s.getSecond() / 60) - 480;
+            var pos = SolarEngine.getSolarPosition(s.getYear(), s.getMonth(), s.getDay(), utcMin, curCity.lat, lng);
+            var localClockMs = cstMs + (tzOff - 480) * 60000;
+            var mer = (tzOff / 60) * 15;
+            var corrMs = Math.round(((lng - mer) * 4 + pos.eqTimeMin) * 60) * 1000;
+            var ld = new Date(localClockMs + corrMs);
+            localTstStr = ld.getUTCFullYear() + '-' + String(ld.getUTCMonth() + 1).padStart(2, '0') + '-' + String(ld.getUTCDate()).padStart(2, '0')
+              + ' ' + String(ld.getUTCHours()).padStart(2, '0') + ':' + String(ld.getUTCMinutes()).padStart(2, '0') + ':' + String(ld.getUTCSeconds()).padStart(2, '0');
+          }
+
+          tr.innerHTML = '<td>' + String(t.idx).padStart(2, '0') + '</td>'
+            + '<td><strong>' + t.name + '</strong></td>'
+            + '<td><span class="' + (t.type === 'Node' ? 'gz-badge-jie' : 'gz-badge-qi') + '">' + t.type + '</span></td>'
+            + '<td><code>' + t.lon + '</code></td>'
+            + '<td><code>' + cstStr + '</code></td>'
+            + '<td><code>' + localTstStr + '</code></td>'
+            + '<td style="color:var(--text-muted);">' + t.desc + '</td>';
+          tbody.appendChild(tr);
+        });
+      }
+
+      selCity.addEventListener('change', function () {
+        var found = SolarEngine.CITIES.find(function (c) { return c.id === selCity.value; });
+        if (found) {
+          curCity = found;
+          inpLng.value = found.lng;
+          calculateAll();
+          renderSolarTermsTable();
+        }
+      });
+
+      [inpDate, inpTime, inpLng].forEach(function (el) {
+        el.addEventListener('input', function () {
+          document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+          calculateAll();
+          if (el === inpLng) renderSolarTermsTable();
+        });
+      });
+
+      document.querySelectorAll('input[name="zi-sect"]').forEach(function (el) {
+        el.addEventListener('change', calculateAll);
+      });
+
+      selTermYear.addEventListener('change', renderSolarTermsTable);
+
+      document.getElementById('btn-set-now').addEventListener('click', function () {
+        var now = new Date();
+        inpDate.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        inpTime.value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+        calculateAll();
+      });
+
+      var PRESET_VALS = {
+        'before-lichun': ['2027-02-04', '09:30:00'],
+        'after-lichun': ['2027-02-04', '10:00:00'],
+        'spring-fest': ['2027-02-06', '12:00:00'],
+        'late-zi': ['2027-02-03', '23:30:00']
+      };
+      document.querySelectorAll('.gz-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.gz-chip').forEach(function (c) { c.classList.remove('active'); });
+          chip.classList.add('active');
+          var pair = PRESET_VALS[chip.getAttribute('data-preset')];
+          if (pair) {
+            inpDate.value = pair[0];
+            inpTime.value = pair[1];
+            calculateAll();
+          }
+        });
+      });
+
+      window.copySolarTermsTable = async function () {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        var terms = getYearSolarTerms(yr);
+        var lines = ['| # | Solar Term | Type | Lon | UTC+8 Time | Note |', '| --- | --- | --- | --- | --- | --- |'];
+        terms.forEach(function (t) {
+          lines.push('| ' + t.idx + ' | ' + t.name + ' | ' + t.type + ' | ' + t.lon + ' | ' + (t.solar ? t.solar.toYmdHms() : '-') + ' | ' + t.desc + ' |');
+        });
+        try {
+          await navigator.clipboard.writeText(lines.join('\n'));
+          CleanTools.showToast('Copied ' + yr + ' Solar Terms Markdown table');
+        } catch (err) {}
+      };
+
+      window.downloadSolarTermsIcs = function () {
+        var yr = parseInt(selTermYear.value, 10) || 2027;
+        var terms = getYearSolarTerms(yr);
+        var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NoHeartburn Tools//Solar Terms Calendar//EN'];
+        terms.forEach(function (t) {
+          if (!t.solar) return;
+          var s = t.solar;
+          var utcMs = Date.UTC(s.getYear(), s.getMonth() - 1, s.getDay(), s.getHour(), s.getMinute(), s.getSecond()) - 480 * 60000;
+          var dStart = new Date(utcMs).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          var dEnd = new Date(utcMs + 1800000).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:solarterm-' + yr + '-' + t.idx + '@tools.ucncn.cn');
+          lines.push('DTSTAMP:' + dStart);
+          lines.push('DTSTART:' + dStart);
+          lines.push('DTEND:' + dEnd);
+          lines.push('SUMMARY:' + t.name + ' (' + t.lon + ')');
+          lines.push('DESCRIPTION:' + t.desc + ' - UTC+8 ' + s.toYmdHms());
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'solar-terms-' + yr + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        CleanTools.showToast('Downloaded ' + yr + ' Solar Terms .ics calendar');
+      };
+
+      calculateAll();
+      renderSolarTermsTable();
+    })();
+  </script>
+</body>
+</html>
