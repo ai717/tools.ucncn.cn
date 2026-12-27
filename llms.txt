@@ -33,6 +33,6 @@ Privacy Policy: https://tools.ucncn.cn/privacy
 ## Finance, Daily & Typography Tools
 
 - [人民币金额转大写](https://tools.ucncn.cn/rmb-capital) | [这b班上得值不值计算器](https://tools.ucncn.cn/job-worth) | [咖啡因代谢曲线与睡前余量](https://tools.ucncn.cn/caffeine) | [多功能单位转换器](https://tools.ucncn.cn/unit-converter)
-- [中文文本差异对比与去重](https://tools.ucncn.cn/text-diff) | [Markdown 微信公众号排版](https://tools.ucncn.cn/markdown-wechat) | [中文字数统计与朗读时长](https://tools.ucncn.cn/word-counter) | [安全随机密码生成器](https://tools.ucncn.cn/password)
+- [中文文本差异对比与去重](https://tools.ucncn.cn/text-diff) | [Markdown 微信公众号排版](https://tools.ucncn.cn/markdown-wechat) | [网页快照转 Markdown / 长图 / PDF](https://tools.ucncn.cn/snapshot-converter) | [中文字数统计与朗读时长](https://tools.ucncn.cn/word-counter) | [安全随机密码生成器](https://tools.ucncn.cn/password)
 - [JSON 转表格 / Excel](https://tools.ucncn.cn/json-to-table) | [HTML 转 Markdown](https://tools.ucncn.cn/html-to-markdown) | [打印机测试页 CMYK 校准](https://tools.ucncn.cn/print-test-page) | [全屏大字报 GiantSign](https://tools.ucncn.cn/dazi)
 - [社交花体字](https://tools.ucncn.cn/fancy-text) | [摩斯密码翻译器](https://tools.ucncn.cn/morse-code) | [倒立与镜像字](https://tools.ucncn.cn/upside-down-text) | [倒序文本](https://tools.ucncn.cn/backwards-text) | [诅咒文本](https://tools.ucncn.cn/cursed-text) | [Zalgo 文本](https://tools.ucncn.cn/zalgo-text) | [流媒体电台播放器](https://tools.ucncn.cn/streaming-music-player)
