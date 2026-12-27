@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Google 代码 (GTM-W435M5M8) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W435M5M8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google 代码 -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2027 可打印空白月历 / 习惯打卡表 / 周计划生成器 — A4/A5/B5·SVG·300DPI·PDF | 不烧心免费工具</title>
+  <meta name="description" content="免费无水印、免登录的纯前端可打印空白月历与打卡计划表生成器。内置 2027 中国法定节假日与调休「休/班」标注开关、A4/A5/B5 手帐尺寸、周一起始、右侧复盘备注栏、习惯打卡格及教师周计划/值班表模板，一键导出矢量 SVG、300 DPI 高清 PNG 与打印级 PDF。">
+  <meta name="keywords" content="2027空白月历A4打印,可打印空白月历,习惯打卡表模板,值班表生成器,教师周计划表,A5B5手帐内页打印,2027节假日日历打印,无水印日历PDF">
+  <meta name="author" content="不烧心免费工具 (tools.ucncn.cn)">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#386641">
+
+  <link rel="canonical" href="https://tools.ucncn.cn/blank-calendar">
+  <link rel="alternate" hreflang="zh-CN" href="https://tools.ucncn.cn/blank-calendar">
+  <link rel="alternate" hreflang="en" href="https://tools.ucncn.cn/en/blank-calendar">
+  <link rel="alternate" hreflang="x-default" href="https://tools.ucncn.cn/en/blank-calendar">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 可打印空白月历 / 习惯打卡表 / 周计划生成器 — 无水印直打 | 不烧心免费工具">
+  <meta property="og:description" content="定制 A4/A5/B5 空白月历、2027 法定节假日与调休标注、习惯打卡表与教师周计划，导出纯矢量 SVG、300 DPI PNG 与打印 PDF。">
+  <meta property="og:url" content="https://tools.ucncn.cn/blank-calendar">
+  <meta property="og:site_name" content="不烧心免费工具">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23386641'/%3E%3Cpath d='M30 70 C30 42 50 30 70 30 C70 58 50 70 30 70 Z' fill='%23ffffff'/%3E%3Cpath d='M30 70 L52 48' stroke='%23386641' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='32' r='5' fill='%23dbebe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261125_2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 可打印空白月历与打卡计划表生成器",
+        "alternateName": "Printable Blank Calendar & Habit Tracker Generator",
+        "url": "https://tools.ucncn.cn/blank-calendar",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "支持现代 JavaScript 与 SVG 的浏览器",
+        "inLanguage": "zh-CN",
+        "description": "纯本地无水印可打印空白月历、习惯打卡表、教师周计划与值班表生成器，支持 2027 法定节假日与调休标注、A4/A5/B5 手帐尺寸、周一起始及右侧复盘栏，支持导出矢量 SVG、300 DPI 高清 PNG 与 PDF。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何直接打印成 A5 或 B5 手帐内页尺寸？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在左侧纸张尺寸中选择 A5（148×210mm）或 B5（176×250mm），工具会按严格物理比例生成 SVG、300 DPI PNG 与标准物理尺寸 PDF。用 A4 打印机印 A5 时，在 PDF 打印设置里勾选“实际大小”并配合裁纸刀沿边裁切即可完美装订进活页本。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2027 年法定节假日和调休补班标注依据什么标准？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "内置 2027 年元旦、春节（2月5日-13日休、1月31日/2月14日补班）、清明、劳动节、端午、中秋、国庆节假日与调休参照《国务院办公厅关于2027年部分节假日安排的通知》整理；您也可以随时关闭开关得到纯白无字极简格子，实际假期请以官方最新公告为准。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么建议黑白激光打印机选择“极简墨黑”+“纯白留白”？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "极简墨黑配色配合纯白留白单元格能极大节省打印碳粉与墨水，避免大片灰底印出斑驳网纹，写字时铅笔、中性笔与荧光笔批注也更清晰易读。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tool-header { padding: 32px 0 20px; }
+    .back-link {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--primary); }
+    .tool-page-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px 0;
+      letter-spacing: -0.02em;
+      flex-wrap: wrap;
+    }
+    .tool-page-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 940px;
+      margin: 0;
+    }
+
+    .bc-workbench {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 980px) {
+      .bc-workbench { grid-template-columns: 1fr; }
+    }
+
+    .bc-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bc-sec-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .bc-tab-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-subtle);
+      color: var(--text-regular);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .bc-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .bc-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bc-field-full { grid-column: 1 / -1; }
+    .bc-mini-lbl {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .bc-input, .bc-select, .bc-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.81rem;
+      font-family: inherit;
+    }
+    .bc-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .bc-input:focus, .bc-select:focus, .bc-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .bc-group {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .bc-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--text-regular);
+    }
+    .bc-toggle-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .bc-toggle-lbl input { accent-color: var(--primary); }
+
+    .bc-themes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .bc-theme-btn {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 2px solid var(--border-light);
+      background: var(--bg-surface);
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+    .bc-theme-btn.active {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    .bc-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bc-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bc-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-regular);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .bc-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .bc-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .bc-btn.primary:hover { background: var(--primary-hover, #2d5335); color: #ffffff; }
+
+    .bc-paper-desk {
+      background: #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      border: 1px solid var(--border-light);
+      overflow: auto;
+    }
+    .bc-paper-sheet {
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      max-width: 100%;
+      line-height: 0;
+    }
+    .bc-paper-sheet svg {
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      display: block;
+    }
+
+    .guide-collapse-wrapper {
+      position: relative;
+      margin-top: 32px;
+      border-radius: var(--radius-lg, 16px);
+      background: var(--bg-card, #ffffff);
+      border: 1px solid var(--border-color, #e5e7eb);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .guide-collapse-wrapper.collapsed .guide-article { max-height: 220px; overflow: hidden; }
+    .guide-collapse-wrapper:not(.collapsed) .guide-article { max-height: none; }
+    .guide-collapse-overlay {
+      display: none;
+      position: absolute;
+      bottom: 52px;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, var(--bg-card, #ffffff) 92%);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .guide-collapse-wrapper.collapsed .guide-collapse-overlay { display: block; }
+    .btn-guide-toggle {
+      width: 100%;
+      padding: 16px;
+      background: var(--bg-subtle, #f9fafb);
+      border: none;
+      border-top: 1px solid var(--border-color, #e5e7eb);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary, #386641);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+    .btn-guide-toggle:hover { background: #f0fdf4; }
+    .guide-collapse-wrapper:not(.collapsed) .toggle-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" title="返回不烧心免费工具大厅">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12A10 10 0 0 1 12 2z"></path>
+            <path d="M12 6v6l4 2"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">不烧心免费工具</span>
+          <span class="brand-subtitle">tools.ucncn.cn · 免费、免登录、不上传、无广告</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="en/blank-calendar" class="lang-switch-btn" title="Switch to English version">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>English</span>
+        </a>
+        <div class="header-badge" title="安全沙盒运作中：纯浏览器本地绘制导出">
+          <span class="pulse-dot"></span>
+          <span>纯本地沙盒已就绪</span>
+        </div>
+        <a href="./" class="nav-link">
+          <span>🏠 工具大厅</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-bottom: 60px;">
+    <div class="container">
+      <div class="tool-header">
+        <a href="./" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          返回工具大厅
+        </a>
+        <h1 class="tool-page-title">
+          <span>🗓️ 可打印空白月历与打卡计划表</span>
+          <span style="font-size: 0.8rem; font-weight: 500; background: var(--bg-subtle); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-color); color: var(--text-muted);">
+            2027 休/班调休标注 · A4/A5/B5 · 矢量SVG / 300DPI PNG / PDF
+          </span>
+        </h1>
+        <p class="tool-page-desc">
+          不用注册、零水印，在线定制一张拿来就能打印的高颜值 <strong>2027 空白月历、习惯打卡表、值班表或教师周计划表</strong>。专为中文手帐与打印场景打造：支持 <strong>2027 法定节假日与调休「休/班」标注</strong>、<strong>A4 / A5 / B5 纸张</strong>、<strong>周一起始</strong> 及<strong>右侧复盘备注栏</strong>。
+        </p>
+      </div>
+
+      <section class="bc-workbench">
+        <div class="bc-panel">
+          <div class="bc-sec-title">
+            <span>1. 选择打印计划表模板</span>
+          </div>
+
+          <div class="bc-tabs">
+            <button type="button" class="bc-tab-btn active" data-tpl="monthly">📅 空白月历</button>
+            <button type="button" class="bc-tab-btn" data-tpl="habit">✅ 习惯打卡表</button>
+            <button type="button" class="bc-tab-btn" data-tpl="weekly">📋 周计划/排班</button>
+          </div>
+
+          <div class="bc-form-row">
+            <div>
+              <label class="bc-mini-lbl" for="sel-year">年份</label>
+              <select id="sel-year" class="bc-select">
+                <option value="2026">2026 年</option>
+                <option value="2027" selected>2027 年</option>
+                <option value="2028">2028 年</option>
+                <option value="2029">2029 年</option>
+              </select>
+            </div>
+            <div>
+              <label class="bc-mini-lbl" for="sel-month">月份</label>
+              <select id="sel-month" class="bc-select">
+                <option value="1" selected>1 月</option>
+                <option value="2">2 月 (春节9天假)</option>
+                <option value="3">3 月</option>
+                <option value="4">4 月 (清明)</option>
+                <option value="5">5 月 (五一)</option>
+                <option value="6">6 月 (端午)</option>
+                <option value="7">7 月</option>
+                <option value="8">8 月</option>
+                <option value="9">9 月 (中秋)</option>
+                <option value="10">10 月 (国庆)</option>
+                <option value="11">11 月</option>
+                <option value="12">12 月</option>
+              </select>
+            </div>
+            <div class="bc-field-full">
+              <label class="bc-mini-lbl" for="inp-heading">顶部自定义标题（留空则自动生成年月标题）</label>
+              <input type="text" id="inp-heading" class="bc-input" placeholder="例如：2027年1月 · 高效工作与生活复盘表" maxlength="40">
+            </div>
+          </div>
+
+          <div id="bc-custom-list-wrap" style="display:none; margin-bottom:12px;">
+            <label class="bc-mini-lbl" for="txt-rows" id="lbl-rows">打卡习惯项目（每行一项，最多 14 项）</label>
+            <textarea id="txt-rows" class="bc-textarea"></textarea>
+          </div>
+
+          <div class="bc-group">
+            <div class="bc-sec-title">
+              <span>2. 纸张尺寸与中文细节开关</span>
+            </div>
+            <div class="bc-form-row">
+              <div>
+                <label class="bc-mini-lbl" for="sel-paper">纸张规格 (手帐常用)</label>
+                <select id="sel-paper" class="bc-select">
+                  <option value="A4" selected>A4 标准办公 (210×297mm)</option>
+                  <option value="A5">A5 手帐内页 (148×210mm)</option>
+                  <option value="B5">B5 活页笔记本 (176×250mm)</option>
+                </select>
+              </div>
+              <div>
+                <label class="bc-mini-lbl" for="sel-orient">纸张方向</label>
+                <select id="sel-orient" class="bc-select">
+                  <option value="landscape" selected>横版 (推荐月历/打卡)</option>
+                  <option value="portrait">竖版 (适合装订/桌立)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bc-toggles">
+              <label class="bc-toggle-lbl"><input type="checkbox" id="opt-mon-start" checked> 周一起始（周一至周日排列）</label>
+              <label class="bc-toggle-lbl"><input type="checkbox" id="opt-holidays" checked> 2027 中国法定节假日与调休「休/班」标注</label>
+              <label class="bc-toggle-lbl"><input type="checkbox" id="opt-lunar" checked> 格子角落附注极简农历与二十四节气</label>
+              <label class="bc-toggle-lbl"><input type="checkbox" id="opt-notes" checked> 右侧留出「本月复盘 &amp; 待办备注栏」</label>
+              <label class="bc-toggle-lbl"><input type="checkbox" id="opt-dotgrid"> 格内铺设淡点阵防歪辅助点</label>
+            </div>
+          </div>
+
+          <div class="bc-group">
+            <div class="bc-sec-title">
+              <span>3. 打印色彩方案</span>
+            </div>
+            <div class="bc-themes">
+              <button type="button" class="bc-theme-btn active" data-theme="mono">🖤 省墨黑</button>
+              <button type="button" class="bc-theme-btn" data-theme="forest">🌿 森系绿</button>
+              <button type="button" class="bc-theme-btn" data-theme="navy">📘 海军蓝</button>
+              <button type="button" class="bc-theme-btn" data-theme="warm">📜 暖茶棕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-panel bc-stage">
+          <div class="bc-stage-bar">
+            <div>
+              <strong style="font-size:0.96rem;">实时打印排版预览</strong>
+              <span id="bc-spec-badge" style="font-size:0.78rem; color:var(--text-muted); margin-left:8px;"></span>
+            </div>
+            <div class="bc-actions">
+              <button type="button" class="bc-btn primary" onclick="exportPdf()">📄 下载打印级 PDF</button>
+              <button type="button" class="bc-btn" onclick="exportPng300()">🖼️ 300 DPI PNG</button>
+              <button type="button" class="bc-btn" onclick="exportSvg()">📐 矢量 SVG</button>
+              <button type="button" class="bc-btn" onclick="printDirect()">🖨️ 直接打印</button>
+            </div>
+          </div>
+
+          <div class="bc-paper-desk">
+            <div class="bc-paper-sheet" id="bc-svg-host"></div>
+          </div>
+
+          <div style="font-size:0.77rem; color:var(--text-muted);">
+            📌 提示：2027 法定节假日与调休标注根据《国务院办公厅关于2027年部分节假日安排的通知》整理，仅供参考，实际放假调休以官方最新通知为准；如需极简纯白格子以便手写自定义日期，取消勾选左侧“节假日/农历”即可。
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-collapse-wrapper collapsed" id="guideCollapseWrapper">
+        <article class="guide-article" style="padding: 24px 20px; background: transparent; border: none; box-shadow: none;">
+          <h2>📖 2027 空白月历、习惯打卡表与 A4/A5/B5 手帐打印设置指南</h2>
+          <p>
+            很多办公族、学生党、考研备考者与中小学老师每个月都要去网上找“<strong>2027 空白月历 A4 打印</strong>”、“<strong>习惯打卡表模板</strong>”或“<strong>教师周计划/排班表</strong>”，结果下到的不是带满屏网站广告大水印的 JPG，就是星期排列从周日开始、缺少中国调休休/班标注的英文素表格，甚至还强制注册付费会员才让下载 PDF。
+          </p>
+          <p>
+            本工具全程在您浏览器本地生成<strong>纯矢量 SVG 与 300 DPI 高清打印级图像</strong>，无任何水印也不收集数据。针对中文打印习惯，我们特别强化了三项实用细节：① **周一起始网格**与 **右侧复盘备注栏**（左侧记录日程，右侧写本月 Top 3 目标与总结）；② **2027 中国法定节假日与补班「休/班」小角标**（含 2027 年 2 月春节 9 天连休、1月31日/2月14日补班，以及清明、五一、端午、中秋、国庆调休标记），一目了然不误事；③ **A4 / A5 / B5 三种手帐常见物理尺寸**：导出 300 DPI PNG（如 A4 横版达 `3508×2480` 像素）或本地封装的物理尺寸 PDF，打印出来的线条和文字如原版印刷品般锐利。
+          </p>
+
+          <div class="faq-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px;">
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 打印 A4 / A5 / B5 月历时，打印机缩放怎么选才不裁边？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">工具在四周已预留舒适的白边安全区。普通 A4 打印直接点击“下载打印级 PDF”，在打印对话框中选择「适合纸张 (Fit)」或「实际大小 100%」并关闭页眉页脚即可满版清晰输出。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 怎么把周计划表改成门店值班表或教师备课周历？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">顶部切到「📋 周计划/排班」，在左侧行标题文本框里改成「早班 / 中班 / 晚班」或「第一节 ~ 第六节」并自定义顶部标题，立即变成专用排班或备课周历。</p>
+            </div>
+            <div class="faq-item" style="padding: 16px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-subtle);">
+              <h4 style="margin: 0 0 8px 0; font-size: 0.95rem; font-weight: 700;">❓ 导出矢量 SVG 有什么用？</h4>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">SVG 文件可以用浏览器、Illustrator、Figma 或 Inkscape 打开，无限放大不失真，方便设计师二次修改字体或导入 GoodNotes/Notability 做电子手帐模板。</p>
+            </div>
+          </div>
+        </article>
+        <div class="guide-collapse-overlay" id="guideCollapseOverlay"></div>
+        <button type="button" class="btn-guide-toggle" id="btnToggleGuide">
+          <span id="guideToggleText">📖 展开手帐打印设置与模板使用指南</span>
+          <svg class="toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-friend-links">
+        <span class="friend-links-label">友情链接：</span>
+        <div class="friend-links-list">
+          <a href="https://www.moyunews.com/" target="_blank" rel="noopener" class="footer-link">摸鱼杂货店</a>
+          <span class="footer-sep">·</span>
+          <a href="https://muse.itis.chat/" target="_blank" rel="noopener" class="footer-link">Muse实战案例库</a>
+          <span class="footer-sep">·</span>
+          <a href="https://free.itis.chat/" target="_blank" rel="noopener" class="footer-link">免费开源数字资源</a>
+          <span class="footer-sep">·</span>
+          <a href="https://m.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">搞钱实验室</a>
+          <span class="footer-sep">·</span>
+          <a href="https://doin.win/" target="_blank" rel="noopener" class="footer-link">小游戏大全</a>
+          <span class="footer-sep">·</span>
+          <a href="https://itis.chat/" target="_blank" rel="noopener" class="footer-link">AI资源导航</a>
+          <span class="footer-sep">·</span>
+          <a href="https://hao.itis.chat/" target="_blank" rel="noopener" class="footer-link">薅羊毛日报</a>
+          <span class="footer-sep">·</span>
+          <a href="https://grokbot.itis.chat/" target="_blank" rel="noopener" class="footer-link">GrokBot实战案例</a>
+          <span class="footer-sep">·</span>
+          <a href="https://time.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">专注时钟&amp;倒计时</a>
+          <span class="footer-sep">·</span>
+          <a href="https://star.ucncn.cn/" target="_blank" rel="noopener" class="footer-link">太空偷窥局</a>
+          <span class="footer-sep">·</span>
+          <a href="https://xianyu.itis.chat/" target="_blank" rel="noopener" class="footer-link">AI小微产品雷达</a>
+        </div>
+      </div>
+      <div class="footer-bottom" style="justify-content: center; text-align: center;">
+        <div class="footer-desc">&copy; 2026 tools.ucncn.cn · 用着不烧心的免费在线工具箱。免费、免登录、不上传、无广告。</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/lunar.min.js"></script>
+  <script src="assets/js/pdf-lib.min.js"></script>
+  <script>
+    (function () {
+      var wrap = document.getElementById('guideCollapseWrapper');
+      var btnToggle = document.getElementById('btnToggleGuide');
+      var txtToggle = document.getElementById('guideToggleText');
+      if (btnToggle && wrap) {
+        btnToggle.addEventListener('click', function () {
+          var collapsed = wrap.classList.contains('collapsed');
+          wrap.classList.toggle('collapsed', !collapsed);
+          txtToggle.textContent = collapsed ? '🔼 收起打印与手帐指南' : '📖 展开手帐打印设置与模板使用指南';
+        });
+      }
+
+      // Official 2027 China State Council Holiday Notice (国办发明电〔2026〕10号)
+      var CN_HOLIDAYS = {
+        '2027-01-01': { tag: '休', name: '元旦' },
+        '2027-01-02': { tag: '休', name: '元旦' },
+        '2027-01-03': { tag: '休', name: '元旦' },
+        '2027-01-31': { tag: '班', name: '调休补班' },
+        '2027-02-05': { tag: '休', name: '除夕' },
+        '2027-02-06': { tag: '休', name: '春节' },
+        '2027-02-07': { tag: '休', name: '春节' },
+        '2027-02-08': { tag: '休', name: '春节' },
+        '2027-02-09': { tag: '休', name: '春节' },
+        '2027-02-10': { tag: '休', name: '春节' },
+        '2027-02-11': { tag: '休', name: '春节' },
+        '2027-02-12': { tag: '休', name: '春节' },
+        '2027-02-13': { tag: '休', name: '春节' },
+        '2027-02-14': { tag: '班', name: '调休补班' },
+        '2027-04-03': { tag: '休', name: '清明' },
+        '2027-04-04': { tag: '休', name: '清明' },
+        '2027-04-05': { tag: '休', name: '清明' },
+        '2027-05-01': { tag: '休', name: '劳动节' },
+        '2027-05-02': { tag: '休', name: '劳动节' },
+        '2027-05-03': { tag: '休', name: '劳动节' },
+        '2027-05-04': { tag: '休', name: '劳动节' },
+        '2027-05-05': { tag: '休', name: '劳动节' },
+        '2027-05-08': { tag: '班', name: '调休补班' },
+        '2027-06-09': { tag: '休', name: '端午节' },
+        '2027-09-15': { tag: '休', name: '中秋节' },
+        '2027-09-26': { tag: '班', name: '调休补班' },
+        '2027-10-01': { tag: '休', name: '国庆节' },
+        '2027-10-02': { tag: '休', name: '国庆节' },
+        '2027-10-03': { tag: '休', name: '国庆节' },
+        '2027-10-04': { tag: '休', name: '国庆节' },
+        '2027-10-05': { tag: '休', name: '国庆节' },
+        '2027-10-06': { tag: '休', name: '国庆节' },
+        '2027-10-07': { tag: '休', name: '国庆节' },
+        '2027-10-09': { tag: '班', name: '调休补班' }
+      };
+
+      var PAPER_MM = {
+        A4: [210, 297],
+        A5: [148, 210],
+        B5: [176, 250]
+      };
+
+      var THEMES = {
+        mono: { accent: '#111827', line: '#CBD5E1', boldLine: '#1E293B', headBg: '#F8FAFC', restBg: '#DCFCE7', restTxt: '#166534', workBg: '#FEE2E2', workTxt: '#991B1B', muted: '#64748B' },
+        forest: { accent: '#2D5A3F', line: '#CBD5E1', boldLine: '#2D5A3F', headBg: '#F0FDF4', restBg: '#DCFCE7', restTxt: '#166534', workBg: '#FEE2E2', workTxt: '#991B1B', muted: '#4B5563' },
+        navy: { accent: '#1E3A8A', line: '#CBD5E1', boldLine: '#1E3A8A', headBg: '#EFF6FF', restBg: '#DBEAFE', restTxt: '#1E40AF', workBg: '#FEE2E2', workTxt: '#991B1B', muted: '#475569' },
+        warm: { accent: '#5C4033', line: '#D6CFC2', boldLine: '#5C4033', headBg: '#FAF6F0', restBg: '#FEF3C7', restTxt: '#92400E', workBg: '#FEE2E2', workTxt: '#991B1B', muted: '#78716C' }
+      };
+
+      var DEFAULT_HABITS = [
+        '早起喝温水',
+        '有氧运动 30 分钟',
+        '深度阅读 / 学习 45 分钟',
+        '控糖戒奶茶',
+        '复盘当日待办清单',
+        '晚上 23:00 前放下手机',
+        '记录日常开销与账本',
+        '专业输出 / 写笔记'
+      ].join('\n');
+
+      var DEFAULT_WEEKLY_SLOTS = [
+        '08:00 - 10:00  晨间 / 第一节',
+        '10:00 - 12:00  上午 / 第二节',
+        '14:00 - 16:00  午后 / 第三节',
+        '16:00 - 18:00  傍晚 / 第四节',
+        '19:30 - 21:30  晚间 / 复盘'
+      ].join('\n');
+
+      var state = {
+        tpl: 'monthly',
+        theme: 'mono',
+        lastSvg: '',
+        viewW: 1122,
+        viewH: 794,
+        mmW: 297,
+        mmH: 210
+      };
+
+      var selYear = document.getElementById('sel-year');
+      var selMonth = document.getElementById('sel-month');
+      var inpHeading = document.getElementById('inp-heading');
+      var selPaper = document.getElementById('sel-paper');
+      var selOrient = document.getElementById('sel-orient');
+      var optMonStart = document.getElementById('opt-mon-start');
+      var optHolidays = document.getElementById('opt-holidays');
+      var optLunar = document.getElementById('opt-lunar');
+      var optNotes = document.getElementById('opt-notes');
+      var optDotgrid = document.getElementById('opt-dotgrid');
+      var txtRows = document.getElementById('txt-rows');
+
+      function escXml(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c];
+        });
+      }
+
+      function getPaperDimensions() {
+        var mm = PAPER_MM[selPaper.value] || PAPER_MM.A4;
+        var isLand = selOrient.value === 'landscape';
+        var mmW = isLand ? mm[1] : mm[0];
+        var mmH = isLand ? mm[0] : mm[1];
+        // SVG logical coordinate scale ~ 3.78 px per mm (96 DPI equivalent)
+        var vw = Math.round(mmW * 4);
+        var vh = Math.round(mmH * 4);
+        state.mmW = mmW;
+        state.mmH = mmH;
+        state.viewW = vw;
+        state.viewH = vh;
+        return { vw: vw, vh: vh, mmW: mmW, mmH: mmH };
+      }
+
+      function buildDotPatternDef(id, color) {
+        return '<defs><pattern id="' + id + '" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="0.9" fill="' + color + '" opacity="0.42"/></pattern></defs>';
+      }
+
+      function renderCalendarSvg() {
+        var dim = getPaperDimensions();
+        var W = dim.vw, H = dim.vh;
+        var th = THEMES[state.theme] || THEMES.mono;
+        var yr = parseInt(selYear.value, 10) || 2027;
+        var mo = parseInt(selMonth.value, 10) || 1;
+        var monthNames = ['', '一月 January', '二月 February', '三月 March', '四月 April', '五月 May', '六月 June', '七月 July', '八月 August', '九月 September', '十月 October', '十一月 November', '十二月 December'];
+
+        var pad = Math.round(Math.min(W, H) * 0.05);
+        var headerH = Math.round(H * 0.095);
+        var footerH = 26;
+        var showNotes = optNotes.checked;
+        var notesW = showNotes ? Math.round((W - pad * 2) * 0.22) : 0;
+        var notesGap = showNotes ? Math.round(W * 0.018) : 0;
+        var mainW = W - pad * 2 - notesW - notesGap;
+        var bodyY = pad + headerH;
+        var bodyH = H - pad - bodyY - footerH;
+
+        var defaultTitle = state.tpl === 'monthly'
+          ? (yr + ' 年 ' + mo + ' 月 · 空白计划月历')
+          : (state.tpl === 'habit'
+            ? (yr + ' 年 ' + mo + ' 月 · 习惯坚持打卡表')
+            : (yr + ' 年 ' + mo + ' 月 · 周计划 / 值班排班表'));
+        var titleText = (inpHeading.value || '').trim() || defaultTitle;
+        var subText = state.tpl === 'monthly'
+          ? (monthNames[mo] + ' · ' + selPaper.value + (selOrient.value === 'landscape' ? ' 横版' : ' 竖版'))
+          : ('GOAL / HABIT / SCHEDULE  ·  ' + selPaper.value + (selOrient.value === 'landscape' ? ' 横版' : ' 竖版'));
+
+        var parts = [];
+        parts.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">');
+        parts.push(buildDotPatternDef('dotPat', th.line));
+        parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FFFFFF"/>');
+
+        // Header
+        parts.push('<text x="' + pad + '" y="' + (pad + Math.round(headerH * 0.48)) + '" font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif" font-size="' + Math.round(Math.min(W, H) * 0.033) + '" font-weight="800" fill="' + th.accent + '">' + escXml(titleText) + '</text>');
+        parts.push('<text x="' + (W - pad) + '" y="' + (pad + Math.round(headerH * 0.48)) + '" text-anchor="end" font-family="ui-monospace, PingFang SC, sans-serif" font-size="' + Math.round(Math.min(W, H) * 0.017) + '" font-weight="600" fill="' + th.muted + '">' + escXml(subText) + '</text>');
+        parts.push('<line x1="' + pad + '" y1="' + (pad + Math.round(headerH * 0.72)) + '" x2="' + (W - pad) + '" y2="' + (pad + Math.round(headerH * 0.72)) + '" stroke="' + th.boldLine + '" stroke-width="2"/>');
+
+        if (state.tpl === 'monthly') {
+          var daysInMonth = new Date(yr, mo, 0).getDate();
+          var firstDow = new Date(yr, mo - 1, 1).getDay(); // 0=Sun..6=Sat
+          var monStart = optMonStart.checked;
+          var startOffset = monStart ? ((firstDow + 6) % 7) : firstDow;
+          var totalCells = startOffset + daysInMonth;
+          var rows = Math.ceil(totalCells / 7);
+          var headRowH = 34;
+          var gridY = bodyY + headRowH;
+          var gridH = bodyH - headRowH;
+          var cellW = mainW / 7;
+          var cellH = gridH / rows;
+
+          var weekLabels = monStart
+            ? ['星期一 MON', '星期二 TUE', '星期三 WED', '星期四 THU', '星期五 FRI', '星期六 SAT', '星期日 SUN']
+            : ['星期日 SUN', '星期一 MON', '星期二 TUE', '星期三 WED', '星期四 THU', '星期五 FRI', '星期六 SAT'];
+
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + headRowH + '" fill="' + th.headBg + '" stroke="' + th.boldLine + '" stroke-width="1.4"/>');
+          for (var c = 0; c < 7; c++) {
+            var cx = pad + c * cellW;
+            if (c > 0) parts.push('<line x1="' + cx.toFixed(2) + '" y1="' + bodyY + '" x2="' + cx.toFixed(2) + '" y2="' + (bodyY + bodyH) + '" stroke="' + th.line + '" stroke-width="1"/>');
+            var isWknd = monStart ? (c >= 5) : (c === 0 || c === 6);
+            parts.push('<text x="' + (cx + cellW / 2).toFixed(2) + '" y="' + (bodyY + 22) + '" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="' + (isWknd ? th.accent : '#334155') + '">' + weekLabels[c] + '</text>');
+          }
+
+          if (optDotgrid.checked) {
+            parts.push('<rect x="' + pad + '" y="' + gridY + '" width="' + mainW + '" height="' + gridH + '" fill="url(#dotPat)"/>');
+          }
+
+          for (var r = 1; r <= rows; r++) {
+            var ry = gridY + r * cellH;
+            parts.push('<line x1="' + pad + '" y1="' + ry.toFixed(2) + '" x2="' + (pad + mainW) + '" y2="' + ry.toFixed(2) + '" stroke="' + th.line + '" stroke-width="1"/>');
+          }
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + bodyH + '" fill="none" stroke="' + th.boldLine + '" stroke-width="1.6"/>');
+
+          for (var day = 1; day <= daysInMonth; day++) {
+            var idx = startOffset + (day - 1);
+            var colIdx = idx % 7;
+            var rowIdx = Math.floor(idx / 7);
+            var x0 = pad + colIdx * cellW;
+            var y0 = gridY + rowIdx * cellH;
+            var iso = yr + '-' + String(mo).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+            var hol = optHolidays.checked ? CN_HOLIDAYS[iso] : null;
+
+            parts.push('<text x="' + (x0 + 8).toFixed(2) + '" y="' + (y0 + 23).toFixed(2) + '" font-family="ui-monospace, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="800" fill="' + th.accent + '">' + day + '</text>');
+
+            if (optLunar.checked && typeof Solar !== 'undefined') {
+              var lu = Solar.fromYmd(yr, mo, day).getLunar();
+              var jqName = lu.getJieQi();
+              var luTxt = jqName || (lu.getDay() === 1 ? (lu.getMonthInChinese() + '月') : lu.getDayInChinese());
+              var luColor = jqName ? th.accent : th.muted;
+              parts.push('<text x="' + (x0 + 34).toFixed(2) + '" y="' + (y0 + 21).toFixed(2) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="10.5" font-weight="' + (jqName ? '700' : '500') + '" fill="' + luColor + '">' + escXml(luTxt) + '</text>');
+            }
+
+            if (hol) {
+              var isRest = hol.tag === '休';
+              var bx = x0 + cellW - 26;
+              var by = y0 + 7;
+              parts.push('<rect x="' + bx.toFixed(2) + '" y="' + by.toFixed(2) + '" width="19" height="19" rx="4" fill="' + (isRest ? th.restBg : th.workBg) + '"/>');
+              parts.push('<text x="' + (bx + 9.5).toFixed(2) + '" y="' + (by + 13.5).toFixed(2) + '" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11" font-weight="800" fill="' + (isRest ? th.restTxt : th.workTxt) + '">' + hol.tag + '</text>');
+              if (hol.name) {
+                parts.push('<text x="' + (x0 + cellW - 30).toFixed(2) + '" y="' + (y0 + 21).toFixed(2) + '" text-anchor="end" font-family="PingFang SC, sans-serif" font-size="10" font-weight="600" fill="' + (isRest ? th.restTxt : th.workTxt) + '">' + escXml(hol.name) + '</text>');
+              }
+            }
+          }
+        } else if (state.tpl === 'habit') {
+          var daysM = new Date(yr, mo, 0).getDate();
+          var items = (txtRows.value || DEFAULT_HABITS).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 14);
+          if (!items.length) items = ['习惯 1'];
+          var labelColW = Math.max(150, Math.round(mainW * 0.24));
+          var statColW = 54;
+          var gridAreaW = mainW - labelColW - statColW;
+          var dayW = gridAreaW / daysM;
+          var headH = 38;
+          var rH = (bodyH - headH) / items.length;
+
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + headH + '" fill="' + th.headBg + '" stroke="' + th.boldLine + '" stroke-width="1.4"/>');
+          parts.push('<text x="' + (pad + 12) + '" y="' + (bodyY + 24) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="' + th.accent + '">每日习惯 / 追踪项</text>');
+          parts.push('<text x="' + (pad + mainW - statColW / 2) + '" y="' + (bodyY + 24) + '" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="11.5" font-weight="700" fill="' + th.accent + '">合计</text>');
+
+          for (var d2 = 1; d2 <= daysM; d2++) {
+            var dx = pad + labelColW + (d2 - 1) * dayW;
+            var dow2 = new Date(yr, mo - 1, d2).getDay();
+            var wk = (dow2 === 0 || dow2 === 6);
+            parts.push('<line x1="' + dx.toFixed(2) + '" y1="' + bodyY + '" x2="' + dx.toFixed(2) + '" y2="' + (bodyY + bodyH) + '" stroke="' + th.line + '" stroke-width="0.9"/>');
+            parts.push('<text x="' + (dx + dayW / 2).toFixed(2) + '" y="' + (bodyY + 23) + '" text-anchor="middle" font-family="ui-monospace, sans-serif" font-size="' + (daysM > 29 ? '10.5' : '11.5') + '" font-weight="700" fill="' + (wk ? th.accent : '#475569') + '">' + d2 + '</text>');
+          }
+          parts.push('<line x1="' + (pad + mainW - statColW) + '" y1="' + bodyY + '" x2="' + (pad + mainW - statColW) + '" y2="' + (bodyY + bodyH) + '" stroke="' + th.line + '" stroke-width="1"/>');
+
+          for (var hi = 0; hi < items.length; hi++) {
+            var ry2 = bodyY + headH + hi * rH;
+            parts.push('<line x1="' + pad + '" y1="' + ry2.toFixed(2) + '" x2="' + (pad + mainW) + '" y2="' + ry2.toFixed(2) + '" stroke="' + th.line + '" stroke-width="1"/>');
+            parts.push('<text x="' + (pad + 12) + '" y="' + (ry2 + rH * 0.57).toFixed(2) + '" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600" fill="#1e293b">' + escXml((hi + 1) + '. ' + items[hi]) + '</text>');
+          }
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + bodyH + '" fill="none" stroke="' + th.boldLine + '" stroke-width="1.6"/>');
+        } else {
+          // Weekly / Shift / Teacher Schedule
+          var slots = (txtRows.value || DEFAULT_WEEKLY_SLOTS).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 10);
+          if (!slots.length) slots = ['时段 1'];
+          var timeColW = Math.max(130, Math.round(mainW * 0.19));
+          var colCount = 7;
+          var wColW = (mainW - timeColW) / colCount;
+          var wHeadH = 38;
+          var wRowH = (bodyH - wHeadH) / slots.length;
+          var wNames = optMonStart.checked
+            ? ['周一 MON', '周二 TUE', '周三 WED', '周四 THU', '周五 FRI', '周六 SAT', '周日 SUN']
+            : ['周日 SUN', '周一 MON', '周二 TUE', '周三 WED', '周四 THU', '周五 FRI', '周六 SAT'];
+
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + wHeadH + '" fill="' + th.headBg + '" stroke="' + th.boldLine + '" stroke-width="1.4"/>');
+          parts.push('<text x="' + (pad + 12) + '" y="' + (bodyY + 24) + '" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="' + th.accent + '">时段 / 节次</text>');
+          if (optDotgrid.checked) {
+            parts.push('<rect x="' + (pad + timeColW) + '" y="' + (bodyY + wHeadH) + '" width="' + (mainW - timeColW) + '" height="' + (bodyH - wHeadH) + '" fill="url(#dotPat)"/>');
+          }
+          for (var wc = 0; wc < colCount; wc++) {
+            var wx = pad + timeColW + wc * wColW;
+            parts.push('<line x1="' + wx.toFixed(2) + '" y1="' + bodyY + '" x2="' + wx.toFixed(2) + '" y2="' + (bodyY + bodyH) + '" stroke="' + th.line + '" stroke-width="1"/>');
+            parts.push('<text x="' + (wx + wColW / 2).toFixed(2) + '" y="' + (bodyY + 24) + '" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12.5" font-weight="700" fill="' + th.accent + '">' + wNames[wc] + '</text>');
+          }
+          for (var wr = 0; wr < slots.length; wr++) {
+            var wy = bodyY + wHeadH + wr * wRowH;
+            parts.push('<line x1="' + pad + '" y1="' + wy.toFixed(2) + '" x2="' + (pad + mainW) + '" y2="' + wy.toFixed(2) + '" stroke="' + th.line + '" stroke-width="1"/>');
+            parts.push('<text x="' + (pad + 10) + '" y="' + (wy + wRowH * 0.54).toFixed(2) + '" font-family="PingFang SC, sans-serif" font-size="12" font-weight="700" fill="#334155">' + escXml(slots[wr].slice(0, 18)) + '</text>');
+          }
+          parts.push('<rect x="' + pad + '" y="' + bodyY + '" width="' + mainW + '" height="' + bodyH + '" fill="none" stroke="' + th.boldLine + '" stroke-width="1.6"/>');
+        }
+
+        // Right Review / Notes Sidebar
+        if (showNotes) {
+          var nx = pad + mainW + notesGap;
+          parts.push('<rect x="' + nx + '" y="' + bodyY + '" width="' + notesW + '" height="' + bodyH + '" fill="#FFFFFF" stroke="' + th.boldLine + '" stroke-width="1.6"/>');
+          parts.push('<rect x="' + nx + '" y="' + bodyY + '" width="' + notesW + '" height="34" fill="' + th.headBg + '" stroke="' + th.boldLine + '" stroke-width="1.4"/>');
+          parts.push('<text x="' + (nx + 12) + '" y="' + (bodyY + 22) + '" font-family="PingFang SC, sans-serif" font-size="13" font-weight="700" fill="' + th.accent + '">本月目标 &amp; 复盘备注 (NOTES)</text>');
+          var lineStep = 28;
+          for (var ly = bodyY + 62; ly < bodyH + bodyY - 12; ly += lineStep) {
+            parts.push('<line x1="' + (nx + 12) + '" y1="' + ly + '" x2="' + (nx + notesW - 12) + '" y2="' + ly + '" stroke="' + th.line + '" stroke-width="0.9" stroke-dasharray="3,3"/>');
+          }
+        }
+
+        // Subtle minimal footer line (zero promotional watermark clutter)
+        parts.push('<text x="' + (W - pad) + '" y="' + (H - Math.round(pad * 0.4)) + '" text-anchor="end" font-family="ui-monospace, sans-serif" font-size="10" fill="#94a3b8">' + escXml(yr + ' · ' + selPaper.value + ' (' + dim.mmW + 'x' + dim.mmH + 'mm)') + '</text>');
+        parts.push('</svg>');
+
+        var svgStr = parts.join('');
+        state.lastSvg = svgStr;
+        document.getElementById('bc-svg-host').innerHTML = svgStr;
+
+        var px300W = Math.round((dim.mmW / 25.4) * 300);
+        var px300H = Math.round((dim.mmH / 25.4) * 300);
+        document.getElementById('bc-spec-badge').textContent = selPaper.value + ' (' + dim.mmW + '×' + dim.mmH + 'mm) · 300 DPI: ' + px300W + '×' + px300H + ' px';
+      }
+
+      document.querySelectorAll('.bc-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.bc-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.tpl = btn.getAttribute('data-tpl');
+          var listWrap = document.getElementById('bc-custom-list-wrap');
+          var lbl = document.getElementById('lbl-rows');
+          if (state.tpl === 'monthly') {
+            listWrap.style.display = 'none';
+          } else if (state.tpl === 'habit') {
+            listWrap.style.display = 'block';
+            lbl.textContent = '打卡习惯项目（每行一项，最多 14 项）';
+            txtRows.value = DEFAULT_HABITS;
+          } else {
+            listWrap.style.display = 'block';
+            lbl.textContent = '周计划时段 / 值班班次 / 教师节次（每行一项）';
+            txtRows.value = DEFAULT_WEEKLY_SLOTS;
+          }
+          renderCalendarSvg();
+        });
+      });
+
+      document.querySelectorAll('.bc-theme-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.bc-theme-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.theme = btn.getAttribute('data-theme');
+          renderCalendarSvg();
+        });
+      });
+
+      [selYear, selMonth, inpHeading, selPaper, selOrient, txtRows, optMonStart, optHolidays, optLunar, optNotes, optDotgrid].forEach(function (el) {
+        el.addEventListener((el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input', renderCalendarSvg);
+      });
+
+      function svgTo300DpiCanvas() {
+        return new Promise(function (resolve, reject) {
+          var pxW = Math.round((state.mmW / 25.4) * 300);
+          var pxH = Math.round((state.mmH / 25.4) * 300);
+          var blob = new Blob([state.lastSvg], { type: 'image/svg+xml;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var img = new Image();
+          img.onload = function () {
+            var c = document.createElement('canvas');
+            c.width = pxW;
+            c.height = pxH;
+            var g = c.getContext('2d');
+            g.fillStyle = '#ffffff';
+            g.fillRect(0, 0, pxW, pxH);
+            g.drawImage(img, 0, 0, pxW, pxH);
+            URL.revokeObjectURL(url);
+            resolve(c);
+          };
+          img.onerror = function (err) {
+            URL.revokeObjectURL(url);
+            reject(err);
+          };
+          img.src = url;
+        });
+      }
+
+      function fileSlug() {
+        return 'calendar-' + selYear.value + '-' + String(selMonth.value).padStart(2, '0') + '-' + selPaper.value.toLowerCase();
+      }
+
+      window.exportSvg = function () {
+        var blob = new Blob([state.lastSvg], { type: 'image/svg+xml;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileSlug() + '.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        CleanTools.showToast('已导出纯矢量 SVG 文件');
+      };
+
+      window.exportPng300 = async function () {
+        var c = await svgTo300DpiCanvas();
+        c.toBlob(function (blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = fileSlug() + '-300dpi.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          CleanTools.showToast('已导出 300 DPI 高清打印 PNG (' + c.width + '×' + c.height + ')');
+        }, 'image/png');
+      };
+
+      window.exportPdf = async function () {
+        var c = await svgTo300DpiCanvas();
+        var pngBytes = await new Promise(function (resolve) {
+          c.toBlob(function (b) { b.arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }); }, 'image/png');
+        });
+        var pdfDoc = await PDFLib.PDFDocument.create();
+        var ptW = (state.mmW / 25.4) * 72;
+        var ptH = (state.mmH / 25.4) * 72;
+        var page = pdfDoc.addPage([ptW, ptH]);
+        var imgEmbed = await pdfDoc.embedPng(pngBytes);
+        page.drawImage(imgEmbed, { x: 0, y: 0, width: ptW, height: ptH });
+        var pdfBytes = await pdfDoc.save();
+        var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileSlug() + '.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        CleanTools.showToast('已生成 ' + selPaper.value + ' 物理尺寸打印级 PDF');
+      };
+
+      window.printDirect = function () {
+        var win = window.open('', '_blank', 'width=980,height=720');
+        if (!win) {
+          CleanTools.showToast('请允许弹出窗口后直接打印');
+          return;
+        }
+        var pageCss = '@page { size: ' + selPaper.value + ' ' + selOrient.value + '; margin: 0; } body { margin: 0; display: flex; justify-content: center; align-items: center; } svg { width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; }';
+        win.document.open();
+        win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + fileSlug() + '</title><style>' + pageCss + '</style></head><body>' + state.lastSvg + '<script>window.onload=function(){window.print();};<\/script></body></html>');
+        win.document.close();
+      };
+
+      renderCalendarSvg();
+    })();
+  </script>
+</body>
+</html>
